@@ -5,11 +5,14 @@ import { ALL_CRITERIA, buildCriteriaPairIndex, getPairKey } from './data/criteri
 import { generateBoard } from './utils/boardGenerator.js';
 import { checkWinner, validateGuess } from './utils/gameLogic.js';
 import { chooseCpuMove } from './utils/cpuAI.js';
+import Navbar from './components/Navbar.jsx';
 import HeaderControls from './components/HeaderControls.jsx';
 import ScoreboardBar from './components/ScoreboardBar.jsx';
 import GameGrid from './components/GameGrid.jsx';
 import SearchModal from './components/SearchModal.jsx';
 import AnswerRevealModal from './components/AnswerRevealModal.jsx';
+import HowToPlayModal from './components/HowToPlayModal.jsx';
+import Footer from './components/Footer.jsx';
 
 const TURN_SECONDS = 30;
 
@@ -54,6 +57,7 @@ export default function App() {
   const [activeCellIndex, setActiveCellIndex] = useState(null);
   const [revealMode, setRevealMode] = useState(false);
   const [revealCellIndex, setRevealCellIndex] = useState(null);
+  const [helpOpen, setHelpOpen] = useState(false);
 
   const cpuTimeoutRef = useRef(null);
   const toastTimeoutRef = useRef(null);
@@ -289,25 +293,30 @@ export default function App() {
     revealRow && revealCol ? pairIndex.get(getPairKey(revealRow.id, revealCol.id)) || [] : [];
 
   return (
-    <div className="min-h-screen px-4 py-6 sm:py-8 flex flex-col gap-4">
-      <HeaderControls
+    <div className="min-h-screen flex flex-col">
+      <Navbar
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-        mode={mode}
-        onModeChange={handleModeChange}
-        difficulty={difficulty}
-        onDifficultyChange={setDifficulty}
-        preset={preset}
-        onPresetChange={handlePresetChange}
-        soloMaxGuesses={soloMaxGuesses}
-        onSoloMaxGuessesChange={handleSoloMaxGuessesChange}
-        timerEnabled={timerEnabled}
-        onToggleTimer={() => {
-          setTimerEnabled((v) => !v);
-          setTimeLeft(TURN_SECONDS);
-        }}
-        onNewBoard={() => resetBoard(preset, soloMaxGuesses)}
+        onOpenHelp={() => setHelpOpen(true)}
       />
+
+      <main className="flex-1 w-full px-4 py-5 sm:py-7 flex flex-col gap-4">
+        <HeaderControls
+          mode={mode}
+          onModeChange={handleModeChange}
+          difficulty={difficulty}
+          onDifficultyChange={setDifficulty}
+          preset={preset}
+          onPresetChange={handlePresetChange}
+          soloMaxGuesses={soloMaxGuesses}
+          onSoloMaxGuessesChange={handleSoloMaxGuessesChange}
+          timerEnabled={timerEnabled}
+          onToggleTimer={() => {
+            setTimerEnabled((v) => !v);
+            setTimeLeft(TURN_SECONDS);
+          }}
+          onNewBoard={() => resetBoard(preset, soloMaxGuesses)}
+        />
 
       <ScoreboardBar
         mode={mode}
@@ -411,6 +420,11 @@ export default function App() {
         claimedPlayerId={revealCellIndex !== null ? cells[revealCellIndex]?.player?.id : null}
         onClose={() => setRevealCellIndex(null)}
       />
+
+      <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
+      </main>
+
+      <Footer onOpenHelp={() => setHelpOpen(true)} />
     </div>
   );
 }
