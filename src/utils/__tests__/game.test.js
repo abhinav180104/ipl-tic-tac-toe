@@ -5,6 +5,11 @@ import { generateBoard } from '../boardGenerator.js';
 import { searchPlayers } from '../search.js';
 import { checkWinner, validateGuess } from '../gameLogic.js';
 import { chooseCpuMove } from '../cpuAI.js';
+import {
+  generateRoomCode,
+  serializeOnlineState,
+  hydrateOnlineState,
+} from '../multiplayer.js';
 
 const pairIndex = buildCriteriaPairIndex(ALL_CRITERIA, playersData);
 
@@ -120,5 +125,34 @@ describe('cpuAI', () => {
     expect(move.missed).toBe(false);
     expect(move.cellIndex).toBe(2);
     expect(used.has(move.player.id)).toBe(false);
+  });
+});
+
+describe('multiplayer serialization', () => {
+  it('generates 5-char room codes and round-trips online state', () => {
+    const code = generateRoomCode();
+    expect(code).toMatch(/^[A-Z2-9]{5}$/);
+
+    const board = generateBoard(pairIndex, 'active-teams');
+    const p0 = pairIndex.get(getPairKey(board.rowCriteria[0].id, board.colCriteria[0].id))[0];
+    const cells = Array(9).fill(null);
+    cells[0] = { owner: 'X', player: p0 };
+
+    const criteriaById = new Map(ALL_CRITERIA.map((c) => [c.id, c]));
+    const playerById = new Map(playersData.map((p) => [p.id, p]));
+
+    const serialized = serializeOnlineState({
+      board,
+      cells,
+      currentTurn: 'O',
+      gameResult: null,
+      scores: { X: 1, O: 0, draws: 0 },
+      preset: 'active-teams',
+    });
+    const hydrated = hydrateOnlineState(serialized, criteriaById, playerById);
+
+    expect(hydrated.board.rowCriteria.map((c) => c.id)).toEqual(board.rowCriteria.map((c) => c.id));
+    expect(hydrated.cells[0].player.id).toBe(p0.id);
+    expect(hydrated.currentTurn).toBe('O');
   });
 });

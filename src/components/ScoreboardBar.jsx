@@ -2,6 +2,7 @@ import { SkipForward, Loader2 } from 'lucide-react';
 
 export default function ScoreboardBar({
   mode,
+  onlineRole,
   scores,
   currentTurn,
   cpuThinking,
@@ -100,6 +101,10 @@ export default function ScoreboardBar({
                 <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
                   {mode === 'solo'
                     ? 'Select any empty square'
+                    : mode === 'online'
+                    ? currentTurn === onlineRole
+                      ? `Your Turn (${onlineRole})`
+                      : `Opponent's Turn (${currentTurn})`
                     : currentTurn === 'X'
                     ? 'Player X’s Turn'
                     : 'Player O’s Turn'}
@@ -120,7 +125,7 @@ export default function ScoreboardBar({
                 {timeLeft}s
               </span>
             )}
-            {!cpuThinking && mode !== 'solo' && (
+            {!cpuThinking && mode !== 'solo' && (mode !== 'online' || currentTurn === onlineRole) && (
               <button
                 type="button"
                 onClick={onSkipTurn}

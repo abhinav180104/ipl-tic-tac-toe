@@ -5,8 +5,15 @@ import { ALL_CRITERIA, buildCriteriaPairIndex, getPairKey } from './data/criteri
 import { generateBoard } from './utils/boardGenerator.js';
 import { checkWinner, validateGuess } from './utils/gameLogic.js';
 import { chooseCpuMove } from './utils/cpuAI.js';
+import {
+  createHostSession,
+  joinGuestSession,
+  serializeOnlineState,
+  hydrateOnlineState,
+} from './utils/multiplayer.js';
 import Navbar from './components/Navbar.jsx';
 import HeaderControls from './components/HeaderControls.jsx';
+import OnlineLobby from './components/OnlineLobby.jsx';
 import ScoreboardBar from './components/ScoreboardBar.jsx';
 import GameGrid from './components/GameGrid.jsx';
 import SearchModal from './components/SearchModal.jsx';
@@ -21,6 +28,11 @@ export default function App() {
   const playerById = useMemo(() => {
     const map = new Map();
     for (const p of playersData) map.set(p.id, p);
+    return map;
+  }, []);
+  const criteriaById = useMemo(() => {
+    const map = new Map();
+    for (const c of ALL_CRITERIA) map.set(c.id, c);
     return map;
   }, []);
 
@@ -59,6 +71,14 @@ export default function App() {
   const [revealCellIndex, setRevealCellIndex] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
 
+  const [onlineState, setOnlineState] = useState({
+    status: 'idle', // 'idle' | 'waiting' | 'joining' | 'connected' | 'disconnected'
+    role: null, // 'X' | 'O' | null
+    code: '',
+    error: null,
+  });
+
+  const onlineSessionRef = useRef(null);
   const cpuTimeoutRef = useRef(null);
   const toastTimeoutRef = useRef(null);
 
@@ -102,6 +122,11 @@ export default function App() {
   );
 
   const handleModeChange = (nextMode) => {
+    if (mode === 'online' && nextMode !== 'online') {
+      onlineSessionRef.current?.destroy();
+      onlineSessionRef.current = null;
+      setOnlineState({ status: 'idle', role: null, code: '', error: null });
+    }
     setMode(nextMode);
     resetBoard(preset, soloMaxGuesses);
   };
@@ -131,13 +156,275 @@ export default function App() {
     [mode]
   );
 
+  const broadcastOnlineState = useCallback(
+    (nextState, extra = {}) => {
+      if (onlineSessionRef.current) {
+        onlineSessionRef.current.send({
+          type: 'SYNC_STATE',
+          state: serializeOnlineState(nextState),
+          ...extra,
+        });
+      }
+    },
+    []
+  );
+
+  const handleLeaveRoom = useCallback(() => {
+    onlineSessionRef.current?.destroy();
+    onlineSessionRef.current = null;
+    setOnlineState({ status: 'idle', role: null, code: '', error: null });
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('room')) {
+      url.searchParams.delete('room');
+      window.history.replaceState({}, '', url.toString());
+    }
+  }, []);
+
+  const handleCreateRoom = useCallback(() => {
+    onlineSessionRef.current?.destroy();
+    const freshBoard = generateBoard(pairIndex, preset);
+    const freshCells = Array(9).fill(null);
+    setBoard(freshBoard);
+    setCells(freshCells);
+    setCurrentTurn('X');
+    setGameResult(null);
+    setScores({ X: 0, O: 0, draws: 0 });
+    setRevealMode(false);
+    setRevealCellIndex(null);
+
+    const session = createHostSession({
+      onRoomReady: (code) => {
+        setOnlineState({ status: 'waiting', role: 'X', code, error: null });
+      },
+      onGuestConnected: () => {
+        setOnlineState((prev) => ({ ...prev, status: 'connected', error: null }));
+        session.send({
+          type: 'SYNC_STATE',
+          state: serializeOnlineState({
+            board: freshBoard,
+            cells: freshCells,
+            currentTurn: 'X',
+            gameResult: null,
+            scores: { X: 0, O: 0, draws: 0 },
+            preset,
+          }),
+        });
+      },
+      onMessage: (msg) => {
+        if (msg?.type === 'GUEST_NEW_BOARD') {
+          const nb = generateBoard(pairIndex, preset);
+          const nc = Array(9).fill(null);
+          setBoard(nb);
+          setCells(nc);
+          setCurrentTurn('X');
+          setGameResult(null);
+          setRevealMode(false);
+          setRevealCellIndex(null);
+          setScores((prevScores) => {
+            session.send({
+              type: 'SYNC_STATE',
+              state: serializeOnlineState({
+                board: nb,
+                cells: nc,
+                currentTurn: 'X',
+                gameResult: null,
+                scores: prevScores,
+                preset,
+              }),
+            });
+            return prevScores;
+          });
+        } else if (msg?.type === 'GUEST_SKIP') {
+          setCurrentTurn((prevTurn) => {
+            if (prevTurn !== 'O') return prevTurn;
+            setCells((currCells) => {
+              setBoard((currBoard) => {
+                setScores((currScores) => {
+                  session.send({
+                    type: 'SYNC_STATE',
+                    state: serializeOnlineState({
+                      board: currBoard,
+                      cells: currCells,
+                      currentTurn: 'X',
+                      gameResult: null,
+                      scores: currScores,
+                      preset,
+                    }),
+                    toast: { message: 'Player O forfeited their turn.', tone: 'info' },
+                  });
+                  return currScores;
+                });
+                return currBoard;
+              });
+              return currCells;
+            });
+            return 'X';
+          });
+        } else if (msg?.type === 'GUEST_GUESS') {
+          const { cellIndex, playerId } = msg;
+          setBoard((currBoard) => {
+            setCells((currCells) => {
+              const r = Math.floor(cellIndex / 3);
+              const c = cellIndex % 3;
+              const player = playerById.get(playerId);
+              const used = new Set(currCells.filter(Boolean).map((cell) => cell.player.id));
+              const { valid, reason } = validateGuess(
+                player,
+                currBoard.rowCriteria[r],
+                currBoard.colCriteria[c],
+                used
+              );
+
+              if (!valid) {
+                triggerShake(cellIndex);
+                showToast(reason, 'error');
+                setCurrentTurn('X');
+                setScores((currScores) => {
+                  session.send({
+                    type: 'SYNC_STATE',
+                    state: serializeOnlineState({
+                      board: currBoard,
+                      cells: currCells,
+                      currentTurn: 'X',
+                      gameResult: null,
+                      scores: currScores,
+                      preset,
+                    }),
+                    toast: { message: reason, tone: 'error' },
+                    shakeCell: cellIndex,
+                  });
+                  return currScores;
+                });
+                return currCells;
+              }
+
+              const nextCells = [...currCells];
+              nextCells[cellIndex] = { owner: 'O', player };
+              const outcome = checkWinner(nextCells);
+              const nextTurn = outcome ? 'O' : 'X';
+              if (outcome) setGameResult(outcome);
+              else setCurrentTurn('X');
+
+              setScores((currScores) => {
+                const nextScores = outcome
+                  ? {
+                      ...currScores,
+                      X: outcome.winner === 'X' ? currScores.X + 1 : currScores.X,
+                      O: outcome.winner === 'O' ? currScores.O + 1 : currScores.O,
+                      draws: outcome.winner === 'DRAW' ? currScores.draws + 1 : currScores.draws,
+                    }
+                  : currScores;
+                session.send({
+                  type: 'SYNC_STATE',
+                  state: serializeOnlineState({
+                    board: currBoard,
+                    cells: nextCells,
+                    currentTurn: nextTurn,
+                    gameResult: outcome,
+                    scores: nextScores,
+                    preset,
+                  }),
+                });
+                return nextScores;
+              });
+              return nextCells;
+            });
+            return currBoard;
+          });
+        }
+      },
+      onDisconnect: () => {
+        setOnlineState((prev) => ({ ...prev, status: 'disconnected' }));
+      },
+      onError: (errMsg) => {
+        setOnlineState((prev) => ({ ...prev, status: 'idle', error: errMsg }));
+      },
+    });
+    onlineSessionRef.current = session;
+  }, [pairIndex, preset, playerById, triggerShake, showToast]);
+
+  const handleJoinRoom = useCallback(
+    (code) => {
+      onlineSessionRef.current?.destroy();
+      setOnlineState({ status: 'joining', role: 'O', code, error: null });
+
+      const session = joinGuestSession({
+        code,
+        onConnected: (normalizedCode) => {
+          setOnlineState({ status: 'connected', role: 'O', code: normalizedCode, error: null });
+        },
+        onMessage: (msg) => {
+          if (msg?.type === 'SYNC_STATE' && msg.state) {
+            const hydrated = hydrateOnlineState(msg.state, criteriaById, playerById);
+            setBoard(hydrated.board);
+            setCells(hydrated.cells);
+            setCurrentTurn(hydrated.currentTurn);
+            setGameResult(hydrated.gameResult);
+            setScores(hydrated.scores);
+            setPreset(hydrated.preset);
+            setTimeLeft(TURN_SECONDS);
+            if (!hydrated.gameResult) {
+              setRevealMode(false);
+              setRevealCellIndex(null);
+            }
+            if (msg.toast) showToast(msg.toast.message, msg.toast.tone);
+            if (msg.shakeCell !== undefined && msg.shakeCell !== null) {
+              triggerShake(msg.shakeCell);
+            }
+          }
+        },
+        onDisconnect: () => {
+          setOnlineState((prev) => ({ ...prev, status: 'disconnected' }));
+        },
+        onError: (errMsg) => {
+          setOnlineState({ status: 'idle', role: null, code: '', error: errMsg });
+        },
+      });
+      onlineSessionRef.current = session;
+    },
+    [criteriaById, playerById, showToast, triggerShake]
+  );
+
+  // Auto-join if ?room=CODE is in the URL
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const roomParam = params.get('room');
+    if (roomParam) {
+      setMode('online');
+      handleJoinRoom(roomParam);
+    }
+    return () => {
+      onlineSessionRef.current?.destroy();
+    };
+  }, [handleJoinRoom]);
+
   const handleSkipTurn = useCallback(() => {
     if (gameResult || cpuThinking || mode === 'solo') return;
+    if (mode === 'online') {
+      if (onlineState.status !== 'connected' || currentTurn !== onlineState.role) return;
+      if (onlineState.role === 'O') {
+        onlineSessionRef.current?.send({ type: 'GUEST_SKIP' });
+        return;
+      }
+      const nextTurn = 'O';
+      showToast('Player X forfeited their turn.', 'info');
+      setCurrentTurn(nextTurn);
+      setTimeLeft(TURN_SECONDS);
+      broadcastOnlineState({
+        board,
+        cells,
+        currentTurn: nextTurn,
+        gameResult: null,
+        scores,
+        preset,
+      }, { toast: { message: 'Player X forfeited their turn.', tone: 'info' } });
+      return;
+    }
     const nextTurn = currentTurn === 'X' ? 'O' : 'X';
     showToast(`Player ${currentTurn} forfeited their turn.`, 'info');
     setCurrentTurn(nextTurn);
     setTimeLeft(TURN_SECONDS);
-  }, [gameResult, cpuThinking, mode, currentTurn, showToast]);
+  }, [gameResult, cpuThinking, mode, onlineState, currentTurn, showToast, broadcastOnlineState, board, cells, scores, preset]);
 
   // Optional 30s turn timer
   useEffect(() => {
@@ -220,12 +507,20 @@ export default function App() {
     }
     if (cpuThinking || cells[idx] !== null) return;
     if (mode === 'cpu' && currentTurn === 'O') return;
+    if (mode === 'online' && (onlineState.status !== 'connected' || currentTurn !== onlineState.role)) return;
     setActiveCellIndex(idx);
   };
 
   const handleSelectPlayer = (playerId) => {
     if (activeCellIndex === null) return;
     const idx = activeCellIndex;
+
+    if (mode === 'online' && onlineState.role === 'O') {
+      setActiveCellIndex(null);
+      onlineSessionRef.current?.send({ type: 'GUEST_GUESS', cellIndex: idx, playerId });
+      return;
+    }
+
     const r = Math.floor(idx / 3);
     const c = idx % 3;
     const player = playerById.get(playerId);
@@ -250,8 +545,15 @@ export default function App() {
           finishGame({ winner: 'SOLO_LOSS', line: null });
         }
       } else {
-        setCurrentTurn(currentTurn === 'X' ? 'O' : 'X');
+        const nextTurn = currentTurn === 'X' ? 'O' : 'X';
+        setCurrentTurn(nextTurn);
         setTimeLeft(TURN_SECONDS);
+        if (mode === 'online' && onlineState.role === 'X') {
+          broadcastOnlineState(
+            { board, cells, currentTurn: nextTurn, gameResult: null, scores, preset },
+            { toast: { message: reason, tone: 'error' }, shakeCell: idx }
+          );
+        }
       }
       return;
     }
@@ -275,9 +577,36 @@ export default function App() {
       const outcome = checkWinner(nextCells);
       if (outcome) {
         finishGame(outcome);
+        if (mode === 'online' && onlineState.role === 'X') {
+          const nextScores = {
+            ...scores,
+            X: outcome.winner === 'X' ? scores.X + 1 : scores.X,
+            O: outcome.winner === 'O' ? scores.O + 1 : scores.O,
+            draws: outcome.winner === 'DRAW' ? scores.draws + 1 : scores.draws,
+          };
+          broadcastOnlineState({
+            board,
+            cells: nextCells,
+            currentTurn,
+            gameResult: outcome,
+            scores: nextScores,
+            preset,
+          });
+        }
       } else {
-        setCurrentTurn(currentTurn === 'X' ? 'O' : 'X');
+        const nextTurn = currentTurn === 'X' ? 'O' : 'X';
+        setCurrentTurn(nextTurn);
         setTimeLeft(TURN_SECONDS);
+        if (mode === 'online' && onlineState.role === 'X') {
+          broadcastOnlineState({
+            board,
+            cells: nextCells,
+            currentTurn: nextTurn,
+            gameResult: null,
+            scores,
+            preset,
+          });
+        }
       }
     }
   };
@@ -315,21 +644,59 @@ export default function App() {
             setTimerEnabled((v) => !v);
             setTimeLeft(TURN_SECONDS);
           }}
-          onNewBoard={() => resetBoard(preset, soloMaxGuesses)}
+          onNewBoard={() => {
+            if (mode === 'online') {
+              if (onlineState.status !== 'connected') return;
+              if (onlineState.role === 'O') {
+                onlineSessionRef.current?.send({ type: 'GUEST_NEW_BOARD' });
+                return;
+              }
+              const nb = generateBoard(pairIndex, preset);
+              const nc = Array(9).fill(null);
+              setBoard(nb);
+              setCells(nc);
+              setCurrentTurn('X');
+              setGameResult(null);
+              setRevealMode(false);
+              setRevealCellIndex(null);
+              broadcastOnlineState({
+                board: nb,
+                cells: nc,
+                currentTurn: 'X',
+                gameResult: null,
+                scores,
+                preset,
+              });
+              return;
+            }
+            resetBoard(preset, soloMaxGuesses);
+          }}
         />
 
-      <ScoreboardBar
-        mode={mode}
-        scores={scores}
-        currentTurn={currentTurn}
-        cpuThinking={cpuThinking}
-        gameOver={Boolean(gameResult)}
-        timerEnabled={timerEnabled}
-        timeLeft={timeLeft}
-        soloCellsFilled={soloCellsFilled}
-        soloGuessesLeft={soloGuessesLeft}
-        onSkipTurn={handleSkipTurn}
-      />
+        {mode === 'online' && (
+          <OnlineLobby
+            onlineState={onlineState}
+            onCreateRoom={handleCreateRoom}
+            onJoinRoom={handleJoinRoom}
+            onLeaveRoom={handleLeaveRoom}
+          />
+        )}
+
+        {(mode !== 'online' || onlineState.status === 'connected') && (
+          <ScoreboardBar
+            mode={mode}
+            onlineRole={onlineState.role}
+            scores={scores}
+            currentTurn={currentTurn}
+            cpuThinking={cpuThinking}
+            gameOver={Boolean(gameResult)}
+            timerEnabled={timerEnabled}
+            timeLeft={timeLeft}
+            soloCellsFilled={soloCellsFilled}
+            soloGuessesLeft={soloGuessesLeft}
+            onSkipTurn={handleSkipTurn}
+          />
+        )}
 
       {/* Toast Notification */}
       {toast && (
@@ -390,17 +757,19 @@ export default function App() {
         </div>
       )}
 
-      <GameGrid
-        rowCriteria={board.rowCriteria}
-        colCriteria={board.colCriteria}
-        cells={cells}
-        winLine={gameResult?.line}
-        gameOver={Boolean(gameResult)}
-        revealMode={revealMode}
-        shakingCell={shakingCell}
-        disabled={cpuThinking}
-        onCellClick={handleCellClick}
-      />
+      {(mode !== 'online' || onlineState.status === 'connected') && (
+        <GameGrid
+          rowCriteria={board.rowCriteria}
+          colCriteria={board.colCriteria}
+          cells={cells}
+          winLine={gameResult?.line}
+          gameOver={Boolean(gameResult)}
+          revealMode={revealMode}
+          shakingCell={shakingCell}
+          disabled={cpuThinking || (mode === 'online' && currentTurn !== onlineState.role)}
+          onCellClick={handleCellClick}
+        />
+      )}
 
       <SearchModal
         isOpen={activeCellIndex !== null}

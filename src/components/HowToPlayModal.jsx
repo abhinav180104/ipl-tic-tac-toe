@@ -41,7 +41,7 @@ export default function HowToPlayModal({ isOpen, onClose }) {
               <strong className="text-slate-900 dark:text-white">Wrong Guess:</strong> Naming a player who doesn&apos;t match both criteria forfeits your turn (or costs 1 guess in Solo Grid).
             </li>
             <li>
-              <strong className="text-slate-900 dark:text-white">Modes:</strong> Play <span className="font-semibold">vs. CPU</span> (Easy, Medium, Hard), <span className="font-semibold">2P Pass &amp; Play</span>, or <span className="font-semibold">Solo Grid</span> (fill all 9 squares in 9 or 12 guesses).
+              <strong className="text-slate-900 dark:text-white">Modes:</strong> Play <span className="font-semibold">vs. CPU</span> (Easy, Medium, Hard), <span className="font-semibold">2P Pass &amp; Play</span>, <span className="font-semibold">Online 2P</span> (share a room code or invite link across two devices), or <span className="font-semibold">Solo Grid</span> (9 or 12 guesses).
             </li>
             <li>
               <strong className="text-slate-900 dark:text-white">Post-Game Reveal:</strong> After any match ends, click <em>Reveal Possible Answers</em> to inspect all valid cricketers and their stats for each square.

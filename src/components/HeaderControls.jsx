@@ -16,10 +16,11 @@ export default function HeaderControls({
   return (
     <header className="w-full max-w-2xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-2">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 flex-wrap">
           {[
             { id: 'cpu', label: 'vs. CPU' },
             { id: '2p', label: '2P Pass & Play' },
+            { id: 'online', label: 'Online 2P' },
             { id: 'solo', label: 'Solo Grid' },
           ].map(({ id, label }) => (
             <button
