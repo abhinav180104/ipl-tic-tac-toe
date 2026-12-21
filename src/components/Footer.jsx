@@ -6,7 +6,7 @@ export default function Footer({ onOpenHelp }) {
           <span className="font-display text-sm font-bold uppercase tracking-tight text-slate-800 dark:text-slate-200 mr-2">
             IPL Grid
           </span>
-          <span>Data updated through IPL 2025</span>
+          <span>Data updated through IPL 2026</span>
         </div>
 
         <div className="flex items-center gap-4">

@@ -633,6 +633,7 @@ const IPL_AWARDS = {
     2023: ['shubman gill'],
     2024: ['virat kohli'],
     2025: ['sai sudharsan', 'b sai sudharsan'],
+    2026: ['vaibhav suryavanshi', 'vaibhav sooryavanshi'],
   },
   purpleCap: {
     2008: ['sohail tanvir'],
@@ -647,12 +648,13 @@ const IPL_AWARDS = {
     2017: ['bhuvneshwar kumar'],
     2018: ['andrew tye'],
     2019: ['imran tahir'],
-    2020: ['kagiso rabada'],
+    2020: ['kagiso rabada', 'k rabada'],
     2021: ['harshal patel'],
     2022: ['yuzvendra chahal'],
     2023: ['mohammed shami'],
     2024: ['harshal patel'],
     2025: ['prasidh krishna'],
+    2026: ['kagiso rabada', 'k rabada'],
   },
   mvp: {
     2008: ['shane watson'],
@@ -673,6 +675,7 @@ const IPL_AWARDS = {
     2023: ['shubman gill'],
     2024: ['sunil narine'],
     2025: ['suryakumar yadav'],
+    2026: ['vaibhav suryavanshi', 'vaibhav sooryavanshi'],
   },
 };
 

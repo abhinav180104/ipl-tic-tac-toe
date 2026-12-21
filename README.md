@@ -18,7 +18,7 @@ A responsive **IPL Tic-Tac-Toe** web app (inspired by Immaculate Grid / Tiki-Tak
 - **15 IPL Franchises**: All 10 active teams (`CSK`, `MI`, `RCB`, `KKR`, `SRH`, `RR`, `DC`, `PBKS`, `GT`, `LSG`) plus 5 classic/defunct franchises (`DCH`, `PWI`, `KTK`, `RPS`, `GL`).
 - **8 Nationalities**: `India`, `Australia`, `England`, `South Africa`, `West Indies`, `New Zealand`, `Sri Lanka`, `Afghanistan`.
 - **Stat Milestones**: `4000+ Runs`, `2000+ Runs`, `500+ Runs in a Season`, `IPL Century`, `100+ Sixes`, `100+ Wickets`, `50+ Wickets`, `20+ Wickets in a Season`, and `100+ Matches`.
-- **IPL Awards**: **Orange Cap**, **Purple Cap**, and **IPL MVP** winners (2008–2025).
+- **IPL Awards**: **Orange Cap**, **Purple Cap**, and **IPL MVP** winners (2008–2026).
 - **Board Presets**: **Mixed** (Teams + Countries + Stats + Awards), **All Teams**, and **Active Teams Only** — every generated board guarantees ≥ 3 valid players per cell.
 
 ### Gameplay & UI

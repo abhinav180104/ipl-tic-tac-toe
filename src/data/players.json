@@ -2669,7 +2669,10 @@
     },
     "awards": {
       "orangeCap": [],
-      "purpleCap": [],
+      "purpleCap": [
+        2020,
+        2026
+      ],
       "mvp": []
     }
   },
@@ -10629,9 +10632,13 @@
       "sixes": 96
     },
     "awards": {
-      "orangeCap": [],
+      "orangeCap": [
+        2026
+      ],
       "purpleCap": [],
-      "mvp": []
+      "mvp": [
+        2026
+      ]
     }
   },
   {

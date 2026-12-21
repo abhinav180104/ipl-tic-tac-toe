@@ -118,6 +118,10 @@ async function main() {
   assert(kohli.awards.mvp.includes(2016), 'Virat Kohli missing 2016 MVP');
   const narine = findPlayer('sunil narine');
   assert(narine.awards.mvp.includes(2012) && narine.awards.mvp.includes(2024), 'Sunil Narine missing MVP years');
+  const vaibhav = findPlayer('vaibhav suryavanshi');
+  assert(vaibhav.awards.orangeCap.includes(2026) && vaibhav.awards.mvp.includes(2026), 'Vaibhav Suryavanshi missing 2026 awards');
+  const rabada = findPlayer('kagiso rabada') || findPlayer('k rabada');
+  assert(rabada.awards.purpleCap.includes(2026), 'Kagiso Rabada missing 2026 Purple Cap');
   console.log(`✓ Verified IPL awards (${orangeWinners.length} Orange Cap, ${purpleWinners.length} Purple Cap, ${mvpWinners.length} MVP)`);
 
   // Verify board solvability across all 3 presets
