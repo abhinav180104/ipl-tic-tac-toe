@@ -1,11 +1,38 @@
 import { useState, useRef, useEffect } from 'react';
-import { RefreshCw, SlidersHorizontal, ChevronDown } from 'lucide-react';
+import { RefreshCw, SlidersHorizontal, Cpu, Wifi, Users, Grid3X3 } from 'lucide-react';
 
 const PRESET_SHORT = {
   mixed: 'Mixed',
   'all-teams': 'All Teams',
   'active-teams': 'Active Teams',
 };
+
+const MODE_TABS = [
+  {
+    id: 'cpu',
+    label: 'vs. CPU',
+    icon: Cpu,
+    activeClass: 'bg-[#166534] dark:bg-emerald-600 text-white shadow-xs',
+  },
+  {
+    id: 'online',
+    label: 'Online 2P',
+    icon: Wifi,
+    activeClass: 'bg-[#B91C1C] dark:bg-red-600 text-white shadow-xs',
+  },
+  {
+    id: '2p',
+    label: '2P Local',
+    icon: Users,
+    activeClass: 'bg-[#B45309] dark:bg-amber-600 text-white shadow-xs',
+  },
+  {
+    id: 'solo',
+    label: 'Solo Grid',
+    icon: Grid3X3,
+    activeClass: 'bg-[#1D4ED8] dark:bg-blue-600 text-white shadow-xs',
+  },
+];
 
 export default function HeaderControls({
   mode,
@@ -41,157 +68,155 @@ export default function HeaderControls({
     };
   }, [settingsOpen]);
 
-  const summaryParts = [];
-  if (mode === 'cpu') {
-    summaryParts.push(difficulty.charAt(0).toUpperCase() + difficulty.slice(1));
-  } else if (mode === 'solo') {
-    summaryParts.push(`${soloMaxGuesses} Guesses`);
-  }
-  summaryParts.push(PRESET_SHORT[preset] || 'Mixed');
-
   return (
-    <header className="w-full max-w-2xl mx-auto flex items-center justify-between gap-2">
-      {/* Compact Mode Switcher */}
-      <div className="relative">
-        <select
-          value={mode}
-          onChange={(e) => onModeChange(e.target.value)}
-          aria-label="Game Mode"
-          className="appearance-none h-9 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] pl-3 pr-8 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-slate-900 dark:focus:border-slate-400 cursor-pointer"
-        >
-          <option value="cpu">vs. CPU</option>
-          <option value="online">Online 2P</option>
-          <option value="2p">2P Pass &amp; Play</option>
-          <option value="solo">Solo Grid</option>
-        </select>
-        <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+    <header className="w-full max-w-2xl mx-auto space-y-2">
+      {/* Row 1: Color-Coded 4-Tab Mode Bar */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-1">
+        {MODE_TABS.map(({ id, label, icon: Icon, activeClass }) => {
+          const isActive = mode === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onModeChange(id)}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 px-2.5 text-xs font-bold transition cursor-pointer ${
+                isActive
+                  ? activeClass
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-[#F6F5F0] dark:hover:bg-[#0F1216] hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span>{label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Settings Popover + New Board */}
-      <div className="flex items-center gap-1.5">
-        <div className="relative" ref={popoverRef}>
-          <button
-            type="button"
-            onClick={() => setSettingsOpen((v) => !v)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] hover:bg-slate-50 dark:hover:bg-[#1E232B] px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
-            <span>{summaryParts.join(' · ')}</span>
-            {timerEnabled && (
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" title="30s timer active" />
-            )}
-          </button>
-
-          {settingsOpen && (
-            <div className="absolute right-0 mt-2 w-72 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 shadow-xl space-y-4 z-30">
-              {mode === 'cpu' && (
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    CPU Difficulty
-                  </div>
-                  <div className="grid grid-cols-3 gap-1 rounded-lg border border-[#E5E3DC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] p-1">
-                    {['easy', 'medium', 'hard'].map((lvl) => (
-                      <button
-                        key={lvl}
-                        type="button"
-                        onClick={() => onDifficultyChange(lvl)}
-                        className={`rounded-md py-1.5 text-xs font-semibold capitalize transition cursor-pointer ${
-                          difficulty === lvl
-                            ? 'bg-white dark:bg-[#1E232B] text-slate-900 dark:text-white shadow-xs'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                        }`}
-                      >
-                        {lvl}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {mode === 'solo' && (
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Max Guesses
-                  </div>
-                  <div className="grid grid-cols-2 gap-1 rounded-lg border border-[#E5E3DC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] p-1">
-                    {[9, 12].map((n) => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => onSoloMaxGuessesChange(n)}
-                        className={`rounded-md py-1.5 text-xs font-semibold transition cursor-pointer ${
-                          soloMaxGuesses === n
-                            ? 'bg-white dark:bg-[#1E232B] text-slate-900 dark:text-white shadow-xs'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                        }`}
-                      >
-                        {n} Guesses
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Board Mix
-                </div>
-                <div className="space-y-1">
-                  {[
-                    { id: 'mixed', label: 'Mixed (Teams + Countries + Stats)' },
-                    { id: 'all-teams', label: 'All Teams (Active + Classic)' },
-                    { id: 'active-teams', label: 'Active Teams Only' },
-                  ].map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => {
-                        onPresetChange(opt.id);
-                        setSettingsOpen(false);
-                      }}
-                      className={`w-full text-left rounded-lg px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                        preset === opt.id
-                          ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1E232B]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-[#E5E3DC] dark:border-[#2A303A] flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  30s Turn Timer
-                </span>
+      {/* Row 2: Slim Match Utility Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          {mode === 'cpu' && (
+            <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-0.5">
+              {['easy', 'medium', 'hard'].map((lvl) => (
                 <button
+                  key={lvl}
                   type="button"
-                  onClick={onToggleTimer}
-                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition cursor-pointer ${
-                    timerEnabled ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-700'
+                  onClick={() => onDifficultyChange(lvl)}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold capitalize transition cursor-pointer ${
+                    difficulty === lvl
+                      ? 'bg-[#166534] dark:bg-emerald-600 text-white'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
-                  aria-label="Toggle 30s Turn Timer"
                 >
-                  <span
-                    className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition ${
-                      timerEnabled ? 'translate-x-4.5' : 'translate-x-1'
-                    }`}
-                  />
+                  {lvl}
                 </button>
-              </div>
+              ))}
             </div>
+          )}
+
+          {mode === 'solo' && (
+            <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-0.5">
+              {[9, 12].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => onSoloMaxGuessesChange(n)}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                    soloMaxGuesses === n
+                      ? 'bg-[#1D4ED8] dark:bg-blue-600 text-white'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {n} Guesses
+                </button>
+              ))}
+            </div>
+          )}
+
+          {(mode === '2p' || mode === 'online') && (
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Board: <span className="text-slate-800 dark:text-slate-200">{PRESET_SHORT[preset] || 'Mixed'}</span>
+            </span>
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={onNewBoard}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 px-3 text-xs font-bold text-white dark:text-slate-950 transition cursor-pointer"
-        >
-          <RefreshCw className="h-3.5 w-3.5" />
-          <span>New Board</span>
-        </button>
+        <div className="flex items-center gap-1.5 ml-auto">
+          <div className="relative" ref={popoverRef}>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen((v) => !v)}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] hover:bg-slate-50 dark:hover:bg-[#1E232B] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+              <span>{PRESET_SHORT[preset] || 'Mixed'}</span>
+              {timerEnabled && (
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" title="30s timer active" />
+              )}
+            </button>
+
+            {settingsOpen && (
+              <div className="absolute right-0 mt-2 w-64 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-3.5 shadow-xl space-y-3.5 z-30">
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Board Mix
+                  </div>
+                  <div className="space-y-1">
+                    {[
+                      { id: 'mixed', label: 'Mixed (Teams + Countries + Stats)' },
+                      { id: 'all-teams', label: 'All Teams (Active + Classic)' },
+                      { id: 'active-teams', label: 'Active Teams Only' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          onPresetChange(opt.id);
+                          setSettingsOpen(false);
+                        }}
+                        className={`w-full text-left rounded-lg px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                          preset === opt.id
+                            ? 'bg-[#166534] dark:bg-emerald-600 text-white'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1E232B]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-[#E5E3DC] dark:border-[#2A303A] flex items-center justify-between">
+                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    30s Turn Timer
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onToggleTimer}
+                    className={`relative inline-flex h-5 w-9 items-center rounded-full transition cursor-pointer ${
+                      timerEnabled ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-700'
+                    }`}
+                    aria-label="Toggle 30s Turn Timer"
+                  >
+                    <span
+                      className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition ${
+                        timerEnabled ? 'translate-x-4.5' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={onNewBoard}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#166534] hover:bg-[#15803D] dark:bg-emerald-600 dark:hover:bg-emerald-500 px-3 text-xs font-bold text-white transition cursor-pointer"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>New Board</span>
+          </button>
+        </div>
       </div>
     </header>
   );
