@@ -100,13 +100,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode }) {
 
           <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-100">
             <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
-              811 Cricketers
-            </span>
-            <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
-              15 Franchises
-            </span>
-            <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
-              2008–Present
+              Data updated through IPL 2025
             </span>
           </div>
         </div>

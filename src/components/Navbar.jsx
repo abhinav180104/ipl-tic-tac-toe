@@ -1,4 +1,4 @@
-import { HelpCircle, Sun, Moon, Github, Home } from 'lucide-react';
+import { HelpCircle, Sun, Moon, Github, Home, Linkedin } from 'lucide-react';
 
 export default function Navbar({ theme, onToggleTheme, onOpenHelp, showHomeButton, onGoHome }) {
   return (
@@ -76,6 +76,17 @@ export default function Navbar({ theme, onToggleTheme, onOpenHelp, showHomeButto
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200 dark:hover:bg-[#1E232B] text-slate-700 dark:text-slate-200 transition"
           >
             <Github className="h-4 w-4" />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/kss-abhinav/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn Profile"
+            title="LinkedIn"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200 dark:hover:bg-[#1E232B] text-slate-700 dark:text-slate-200 transition"
+          >
+            <Linkedin className="h-4 w-4" />
           </a>
         </div>
       </div>

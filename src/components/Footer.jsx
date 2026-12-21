@@ -6,7 +6,7 @@ export default function Footer({ onOpenHelp }) {
           <span className="font-display text-sm font-bold uppercase tracking-tight text-slate-800 dark:text-slate-200 mr-2">
             IPL Grid
           </span>
-          <span>811 IPL cricketers · 15 active &amp; classic franchises · 2008–Present</span>
+          <span>Data updated through IPL 2025</span>
         </div>
 
         <div className="flex items-center gap-4">
@@ -25,7 +25,14 @@ export default function Footer({ onOpenHelp }) {
           >
             GitHub
           </a>
-          <span>Data: Cricsheet &amp; Wikidata</span>
+          <a
+            href="https://www.linkedin.com/in/kss-abhinav/"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-slate-900 dark:hover:text-white transition"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
     </footer>
