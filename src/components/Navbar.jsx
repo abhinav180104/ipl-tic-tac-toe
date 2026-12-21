@@ -1,11 +1,15 @@
-import { HelpCircle, Sun, Moon, Github } from 'lucide-react';
+import { HelpCircle, Sun, Moon, Github, Home } from 'lucide-react';
 
-export default function Navbar({ theme, onToggleTheme, onOpenHelp }) {
+export default function Navbar({ theme, onToggleTheme, onOpenHelp, showHomeButton, onGoHome }) {
   return (
     <nav className="w-full border-b border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21]">
       <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onGoHome}
+            className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition"
+          >
             <svg
               viewBox="0 0 24 24"
               className="h-5 w-5 text-slate-900 dark:text-white shrink-0"
@@ -25,7 +29,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenHelp }) {
             <span className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
               IPL Grid
             </span>
-          </div>
+          </button>
 
           <span className="hidden sm:inline-block h-4 w-px bg-[#D8D5CC] dark:bg-[#2A303A]" />
           <span className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -34,6 +38,16 @@ export default function Navbar({ theme, onToggleTheme, onOpenHelp }) {
         </div>
 
         <div className="flex items-center gap-1.5">
+          {showHomeButton && (
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200 dark:hover:bg-[#1E232B] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            >
+              <Home className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Modes</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onOpenHelp}

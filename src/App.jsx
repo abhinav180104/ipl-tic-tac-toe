@@ -12,6 +12,7 @@ import {
   hydrateOnlineState,
 } from './utils/multiplayer.js';
 import Navbar from './components/Navbar.jsx';
+import HomePage from './components/HomePage.jsx';
 import HeaderControls from './components/HeaderControls.jsx';
 import OnlineLobby from './components/OnlineLobby.jsx';
 import ScoreboardBar from './components/ScoreboardBar.jsx';
@@ -48,7 +49,13 @@ export default function App() {
     localStorage.setItem('ipl-grid-theme', theme);
   }, [theme]);
 
-  const [mode, setMode] = useState('cpu'); // 'cpu' | '2p' | 'solo'
+  const [view, setView] = useState(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {
+      return 'game';
+    }
+    return 'home';
+  });
+  const [mode, setMode] = useState('cpu'); // 'cpu' | '2p' | 'online' | 'solo'
   const [difficulty, setDifficulty] = useState('medium'); // 'easy' | 'medium' | 'hard'
   const [preset, setPreset] = useState('mixed'); // 'mixed' | 'all-teams' | 'active-teams'
   const [soloMaxGuesses, setSoloMaxGuesses] = useState(9);
@@ -119,6 +126,27 @@ export default function App() {
       setSoloGuessesLeft(nextSoloMax);
     },
     [pairIndex, preset, soloMaxGuesses]
+  );
+
+  const handleGoHome = useCallback(() => {
+    onlineSessionRef.current?.destroy();
+    onlineSessionRef.current = null;
+    setOnlineState({ status: 'idle', role: null, code: '', error: null });
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('room')) {
+      url.searchParams.delete('room');
+      window.history.replaceState({}, '', url.toString());
+    }
+    setView('home');
+  }, []);
+
+  const handleSelectModeFromHome = useCallback(
+    (selectedMode) => {
+      setMode(selectedMode);
+      setView('game');
+      resetBoard(preset, soloMaxGuesses);
+    },
+    [preset, soloMaxGuesses, resetBoard]
   );
 
   const handleModeChange = (nextMode) => {
@@ -627,10 +655,20 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         onOpenHelp={() => setHelpOpen(true)}
+        showHomeButton={view === 'game'}
+        onGoHome={handleGoHome}
       />
 
       <main className="flex-1 w-full px-4 py-5 sm:py-7 flex flex-col gap-4">
-        <HeaderControls
+        {view === 'home' ? (
+          <HomePage
+            preset={preset}
+            onPresetChange={setPreset}
+            onSelectMode={handleSelectModeFromHome}
+          />
+        ) : (
+          <>
+            <HeaderControls
           mode={mode}
           onModeChange={handleModeChange}
           difficulty={difficulty}
@@ -791,6 +829,8 @@ export default function App() {
       />
 
       <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
+          </>
+        )}
       </main>
 
       <Footer onOpenHelp={() => setHelpOpen(true)} />
