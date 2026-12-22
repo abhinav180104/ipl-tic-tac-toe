@@ -2642,11 +2642,12 @@
     }
   },
   {
-    "id": "k-rabada",
-    "name": "K Rabada",
+    "id": "kagiso-rabada",
+    "name": "Kagiso Rabada",
     "aliases": [
+      "kagiso rabada",
       "k rabada",
-      "k",
+      "kagiso",
       "rabada",
       "krabada"
     ],
@@ -4613,9 +4614,9 @@
     "name": "Morné Morkel",
     "aliases": [
       "morné morkel",
-      "morn morkel",
+      "morne morkel",
       "m morkel",
-      "morn",
+      "morne",
       "morkel",
       "mmorkel"
     ],
@@ -4638,7 +4639,9 @@
     },
     "awards": {
       "orangeCap": [],
-      "purpleCap": [],
+      "purpleCap": [
+        2012
+      ],
       "mvp": []
     }
   },
@@ -5215,9 +5218,9 @@
     "name": "Moisés Henriques",
     "aliases": [
       "moisés henriques",
-      "moiss henriques",
+      "moises henriques",
       "mc henriques",
-      "moiss",
+      "moises",
       "henriques",
       "m henriques",
       "mhenriques"
@@ -8222,6 +8225,40 @@
     }
   },
   {
+    "id": "navdeep-saini",
+    "name": "Navdeep Saini",
+    "aliases": [
+      "navdeep saini",
+      "na saini",
+      "navdeep",
+      "saini",
+      "n saini",
+      "nsaini"
+    ],
+    "country": "India",
+    "teams": [
+      "KKR",
+      "RCB",
+      "RR"
+    ],
+    "matches": 34,
+    "seasons": 6,
+    "stats": {
+      "runs": 33,
+      "wickets": 24,
+      "bestSeasonRuns": 27,
+      "bestSeasonWickets": 11,
+      "hundreds": 0,
+      "fifties": 0,
+      "sixes": 0
+    },
+    "awards": {
+      "orangeCap": [],
+      "purpleCap": [],
+      "mvp": []
+    }
+  },
+  {
     "id": "rajagopal-sathish",
     "name": "Rajagopal Sathish",
     "aliases": [
@@ -8339,39 +8376,6 @@
       "wickets": 47,
       "bestSeasonRuns": 0,
       "bestSeasonWickets": 19,
-      "hundreds": 0,
-      "fifties": 0,
-      "sixes": 0
-    },
-    "awards": {
-      "orangeCap": [],
-      "purpleCap": [],
-      "mvp": []
-    }
-  },
-  {
-    "id": "navdeep-saini",
-    "name": "Navdeep Saini",
-    "aliases": [
-      "navdeep saini",
-      "navdeep",
-      "saini",
-      "n saini",
-      "nsaini"
-    ],
-    "country": "India",
-    "teams": [
-      "KKR",
-      "RCB",
-      "RR"
-    ],
-    "matches": 33,
-    "seasons": 6,
-    "stats": {
-      "runs": 33,
-      "wickets": 24,
-      "bestSeasonRuns": 27,
-      "bestSeasonWickets": 11,
       "hundreds": 0,
       "fifties": 0,
       "sixes": 0
@@ -9505,6 +9509,40 @@
     }
   },
   {
+    "id": "arshad-khan",
+    "name": "Arshad Khan",
+    "aliases": [
+      "arshad khan",
+      "arshad khan (2)",
+      "arshad",
+      "khan",
+      "a khan",
+      "akhan"
+    ],
+    "country": "India",
+    "teams": [
+      "GT",
+      "LSG",
+      "MI"
+    ],
+    "matches": 27,
+    "seasons": 4,
+    "stats": {
+      "runs": 147,
+      "wickets": 18,
+      "bestSeasonRuns": 83,
+      "bestSeasonWickets": 6,
+      "hundreds": 0,
+      "fifties": 1,
+      "sixes": 11
+    },
+    "awards": {
+      "orangeCap": [],
+      "purpleCap": [],
+      "mvp": []
+    }
+  },
+  {
     "id": "dewald-brevis",
     "name": "Dewald Brevis",
     "aliases": [
@@ -9658,39 +9696,6 @@
       "hundreds": 0,
       "fifties": 0,
       "sixes": 1
-    },
-    "awards": {
-      "orangeCap": [],
-      "purpleCap": [],
-      "mvp": []
-    }
-  },
-  {
-    "id": "arshad-khan",
-    "name": "Arshad Khan",
-    "aliases": [
-      "arshad khan",
-      "arshad",
-      "khan",
-      "a khan",
-      "akhan"
-    ],
-    "country": "USA",
-    "teams": [
-      "GT",
-      "LSG",
-      "MI"
-    ],
-    "matches": 26,
-    "seasons": 4,
-    "stats": {
-      "runs": 142,
-      "wickets": 18,
-      "bestSeasonRuns": 78,
-      "bestSeasonWickets": 6,
-      "hundreds": 0,
-      "fifties": 1,
-      "sixes": 11
     },
     "awards": {
       "orangeCap": [],
@@ -9858,15 +9863,15 @@
     }
   },
   {
-    "id": "anukul-roy-priyansh-kumar",
-    "name": "Anukul Roy priyansh Kumar",
+    "id": "anukul-roy",
+    "name": "Anukul Roy",
     "aliases": [
-      "anukul roy priyansh kumar",
+      "anukul roy",
       "as roy",
       "anukul",
-      "kumar",
-      "a kumar",
-      "akumar"
+      "roy",
+      "a roy",
+      "aroy"
     ],
     "country": "India",
     "teams": [
@@ -12172,15 +12177,14 @@
     }
   },
   {
-    "id": "akash-mandwaal",
-    "name": "Akash Mandwaal",
+    "id": "akash-madhwal",
+    "name": "Akash Madhwal",
     "aliases": [
-      "akash mandwaal",
       "akash madhwal",
       "akash",
-      "mandwaal",
-      "a mandwaal",
-      "amandwaal"
+      "madhwal",
+      "a madhwal",
+      "amadhwal"
     ],
     "country": "India",
     "teams": [
@@ -13284,6 +13288,37 @@
     }
   },
   {
+    "id": "salil-arora",
+    "name": "Salil Arora",
+    "aliases": [
+      "salil arora",
+      "s arora",
+      "salil",
+      "arora",
+      "sarora"
+    ],
+    "country": "India",
+    "teams": [
+      "SRH"
+    ],
+    "matches": 14,
+    "seasons": 1,
+    "stats": {
+      "runs": 156,
+      "wickets": 0,
+      "bestSeasonRuns": 156,
+      "bestSeasonWickets": 0,
+      "hundreds": 0,
+      "fifties": 0,
+      "sixes": 11
+    },
+    "awards": {
+      "orangeCap": [],
+      "purpleCap": [],
+      "mvp": []
+    }
+  },
+  {
     "id": "shalabh-srivastava",
     "name": "Shalabh Srivastava",
     "aliases": [
@@ -13918,37 +13953,6 @@
       "hundreds": 0,
       "fifties": 0,
       "sixes": 1
-    },
-    "awards": {
-      "orangeCap": [],
-      "purpleCap": [],
-      "mvp": []
-    }
-  },
-  {
-    "id": "salil-arora",
-    "name": "Salil Arora",
-    "aliases": [
-      "salil arora",
-      "s arora",
-      "salil",
-      "arora",
-      "sarora"
-    ],
-    "country": "India",
-    "teams": [
-      "SRH"
-    ],
-    "matches": 13,
-    "seasons": 1,
-    "stats": {
-      "runs": 121,
-      "wickets": 0,
-      "bestSeasonRuns": 121,
-      "bestSeasonWickets": 0,
-      "hundreds": 0,
-      "fifties": 0,
-      "sixes": 9
     },
     "awards": {
       "orangeCap": [],
@@ -20063,9 +20067,9 @@
     "name": "Morné van Wyk",
     "aliases": [
       "morné van wyk",
-      "morn van wyk",
+      "morne van wyk",
       "mn van wyk",
-      "morn",
+      "morne",
       "wyk",
       "m wyk",
       "mwyk"
@@ -21647,37 +21651,6 @@
     }
   },
   {
-    "id": "he-van-der-dussen",
-    "name": "HE van der Dussen",
-    "aliases": [
-      "he van der dussen",
-      "he",
-      "dussen",
-      "h dussen",
-      "hdussen"
-    ],
-    "country": "India",
-    "teams": [
-      "RR"
-    ],
-    "matches": 3,
-    "seasons": 1,
-    "stats": {
-      "runs": 22,
-      "wickets": 0,
-      "bestSeasonRuns": 22,
-      "bestSeasonWickets": 0,
-      "hundreds": 0,
-      "fifties": 0,
-      "sixes": 0
-    },
-    "awards": {
-      "orangeCap": [],
-      "purpleCap": [],
-      "mvp": []
-    }
-  },
-  {
     "id": "j-arunkumar",
     "name": "J. Arunkumar",
     "aliases": [
@@ -22081,6 +22054,38 @@
       "hundreds": 0,
       "fifties": 0,
       "sixes": 2
+    },
+    "awards": {
+      "orangeCap": [],
+      "purpleCap": [],
+      "mvp": []
+    }
+  },
+  {
+    "id": "rassie-van-der-dussen",
+    "name": "Rassie van der Dussen",
+    "aliases": [
+      "rassie van der dussen",
+      "he van der dussen",
+      "rassie",
+      "dussen",
+      "r dussen",
+      "rdussen"
+    ],
+    "country": "South Africa",
+    "teams": [
+      "RR"
+    ],
+    "matches": 3,
+    "seasons": 1,
+    "stats": {
+      "runs": 22,
+      "wickets": 0,
+      "bestSeasonRuns": 22,
+      "bestSeasonWickets": 0,
+      "hundreds": 0,
+      "fifties": 0,
+      "sixes": 0
     },
     "awards": {
       "orangeCap": [],
@@ -24213,9 +24218,9 @@
     "name": "André Nel",
     "aliases": [
       "andré nel",
-      "andr nel",
+      "andre nel",
       "a nel",
-      "andr",
+      "andre",
       "nel",
       "anel"
     ],
@@ -24261,38 +24266,6 @@
       "runs": 12,
       "wickets": 0,
       "bestSeasonRuns": 12,
-      "bestSeasonWickets": 0,
-      "hundreds": 0,
-      "fifties": 0,
-      "sixes": 0
-    },
-    "awards": {
-      "orangeCap": [],
-      "purpleCap": [],
-      "mvp": []
-    }
-  },
-  {
-    "id": "arshad-khan",
-    "name": "Arshad Khan",
-    "aliases": [
-      "arshad khan",
-      "arshad khan (2)",
-      "arshad",
-      "khan",
-      "a khan",
-      "akhan"
-    ],
-    "country": "USA",
-    "teams": [
-      "LSG"
-    ],
-    "matches": 1,
-    "seasons": 1,
-    "stats": {
-      "runs": 5,
-      "wickets": 0,
-      "bestSeasonRuns": 5,
       "bestSeasonWickets": 0,
       "hundreds": 0,
       "fifties": 0,
@@ -25538,38 +25511,6 @@
     }
   },
   {
-    "id": "navdeep-saini",
-    "name": "Navdeep Saini",
-    "aliases": [
-      "navdeep saini",
-      "na saini",
-      "navdeep",
-      "saini",
-      "n saini",
-      "nsaini"
-    ],
-    "country": "India",
-    "teams": [
-      "RR"
-    ],
-    "matches": 1,
-    "seasons": 1,
-    "stats": {
-      "runs": 0,
-      "wickets": 0,
-      "bestSeasonRuns": 0,
-      "bestSeasonWickets": 0,
-      "hundreds": 0,
-      "fifties": 0,
-      "sixes": 0
-    },
-    "awards": {
-      "orangeCap": [],
-      "purpleCap": [],
-      "mvp": []
-    }
-  },
-  {
     "id": "padmanabhan-prasanth",
     "name": "Padmanabhan Prasanth",
     "aliases": [
@@ -25908,37 +25849,6 @@
       "hundreds": 0,
       "fifties": 0,
       "sixes": 0
-    },
-    "awards": {
-      "orangeCap": [],
-      "purpleCap": [],
-      "mvp": []
-    }
-  },
-  {
-    "id": "salil-arora",
-    "name": "Salil Arora",
-    "aliases": [
-      "salil arora",
-      "salil",
-      "arora",
-      "s arora",
-      "sarora"
-    ],
-    "country": "India",
-    "teams": [
-      "SRH"
-    ],
-    "matches": 1,
-    "seasons": 1,
-    "stats": {
-      "runs": 35,
-      "wickets": 0,
-      "bestSeasonRuns": 35,
-      "bestSeasonWickets": 0,
-      "hundreds": 0,
-      "fifties": 0,
-      "sixes": 2
     },
     "awards": {
       "orangeCap": [],

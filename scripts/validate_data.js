@@ -25,10 +25,19 @@ async function main() {
 
   const validTeams = new Set(ALL_TEAM_CODES);
   const byName = new Map();
+  const seenIds = new Set();
+  const NAME_PARTICLES = new Set([
+    'van', 'der', 'de', 'du', 'ul', 'al', 'ur', 'la', 'di', 'da', 'el', 'bin', 'ud', 'e', 'o', 'ten',
+  ]);
 
   for (const p of players) {
     assert(typeof p.id === 'string' && p.id.length > 0, `Invalid id for ${p.name}`);
+    assert(!seenIds.has(p.id), `Duplicate player id: ${p.id}`);
+    seenIds.add(p.id);
     assert(typeof p.name === 'string' && p.name.length > 0, 'Missing player name');
+    assert(!byName.has(p.name.toLowerCase()), `Duplicate player name: ${p.name}`);
+    const badWords = p.name.split(/\s+/).filter((w) => /^[a-z]/.test(w) && !NAME_PARTICLES.has(w));
+    assert(badWords.length === 0, `Suspicious lowercase word(s) [${badWords.join(', ')}] in "${p.name}"`);
     assert(Array.isArray(p.aliases) && p.aliases.length > 0, `Missing aliases for ${p.name}`);
     assert(typeof p.country === 'string' && p.country.length > 0, `Missing country for ${p.name}`);
     assert(Array.isArray(p.teams) && p.teams.length > 0, `Missing teams for ${p.name}`);
@@ -120,8 +129,13 @@ async function main() {
   assert(narine.awards.mvp.includes(2012) && narine.awards.mvp.includes(2024), 'Sunil Narine missing MVP years');
   const vaibhav = findPlayer('vaibhav suryavanshi');
   assert(vaibhav.awards.orangeCap.includes(2026) && vaibhav.awards.mvp.includes(2026), 'Vaibhav Suryavanshi missing 2026 awards');
-  const rabada = findPlayer('kagiso rabada') || findPlayer('k rabada');
-  assert(rabada.awards.purpleCap.includes(2026), 'Kagiso Rabada missing 2026 Purple Cap');
+  const rabada = findPlayer('kagiso rabada');
+  assert(rabada && rabada.awards.purpleCap.includes(2026), 'Kagiso Rabada missing 2026 Purple Cap');
+  assert(findPlayer('anukul roy')?.name === 'Anukul Roy', 'Anukul Roy name check failed');
+  assert(findPlayer('akash madhwal')?.name === 'Akash Madhwal', 'Akash Madhwal name check failed');
+  assert(findPlayer('rassie van der dussen')?.name === 'Rassie van der Dussen', 'Rassie van der Dussen name check failed');
+  assert(findPlayer('arshad khan')?.country === 'India', 'Arshad Khan country check failed');
+  assert(searchPlayers('morne', players, 5).some((r) => r.name === 'Morné Morkel'), 'Diacritic search for morne failed');
   console.log(`✓ Verified IPL awards (${orangeWinners.length} Orange Cap, ${purpleWinners.length} Purple Cap, ${mvpWinners.length} MVP)`);
 
   // Verify board solvability across all 3 presets

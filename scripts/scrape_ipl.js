@@ -117,9 +117,10 @@ const COMMON_ALIASES = {
 
 function buildAliases(name, extraAliases = []) {
   const lower = name.toLowerCase().trim();
-  const stripped = lower.replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  const ascii = lower.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const stripped = ascii.replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
   const parts = stripped.split(' ').filter(Boolean);
-  const aliases = new Set([lower, stripped, ...extraAliases.map((a) => a.toLowerCase().trim())]);
+  const aliases = new Set([lower, ascii, stripped, ...extraAliases.map((a) => a.toLowerCase().trim())]);
 
   if (parts.length >= 2) {
     aliases.add(parts[0]); // first name (e.g. "steve")
@@ -451,6 +452,7 @@ const OVERSEAS_COUNTRY_FALLBACK = {
   'ryan ten doeschate': 'Netherlands',
   'david wiese': 'Namibia',
   'ali khan': 'USA',
+  'arshad khan': 'India',
 };
 
 async function scrapeFromFeeds() {
@@ -679,6 +681,23 @@ const IPL_AWARDS = {
   },
 };
 
+const NAME_PARTICLES = new Set([
+  'van', 'der', 'de', 'du', 'ul', 'al', 'ur', 'la', 'di', 'da', 'el', 'bin', 'ud', 'e', 'o', 'ten',
+]);
+
+const FULL_NAME_OVERRIDES = {
+  'as roy': 'Anukul Roy',
+  'anukul roy priyansh kumar': 'Anukul Roy',
+  'akash madhwal': 'Akash Madhwal',
+  'akash mandwaal': 'Akash Madhwal',
+  'k rabada': 'Kagiso Rabada',
+  'he van der dussen': 'Rassie van der Dussen',
+};
+
+function isSuspiciousLabel(label) {
+  return label.split(/\s+/).some((w) => /^[a-z]/.test(w) && !NAME_PARTICLES.has(w));
+}
+
 function getPlayerAwards(fullName, shortName, aliases) {
   const candidates = new Set([
     fullName.toLowerCase().trim(),
@@ -806,21 +825,31 @@ async function fetchFullNamesAndCountries(registryIds) {
         SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
       }
     `;
+    let data = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        if (attempt > 0) await new Promise((r) => setTimeout(r, 1500));
+        const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`;
+        const { stdout } = await execFileAsync(
+          'curl',
+          [
+            '-s',
+            '-A',
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
+            '-H',
+            'Accept: application/sparql-results+json',
+            url,
+          ],
+          { maxBuffer: 10 * 1024 * 1024 }
+        );
+        data = JSON.parse(stdout);
+        break;
+      } catch (err) {
+        if (attempt === 1) console.warn(`Wikidata batch ${i} failed: ${err.message}`);
+      }
+    }
+    if (!data) continue;
     try {
-      const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`;
-      const { stdout } = await execFileAsync(
-        'curl',
-        [
-          '-s',
-          '-A',
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
-          '-H',
-          'Accept: application/sparql-results+json',
-          url,
-        ],
-        { maxBuffer: 10 * 1024 * 1024 }
-      );
-      const data = JSON.parse(stdout);
       for (const row of data.results?.bindings || []) {
         const cid = row.cricinfoId?.value;
         const rawLabel = row.itemLabel?.value;
@@ -828,6 +857,7 @@ async function fetchFullNamesAndCountries(registryIds) {
         if (!cid || !rawLabel || /^Q\d+$/.test(rawLabel)) continue;
 
         const cleanName = rawLabel.replace(/\s*\([^)]*cricketer[^)]*\)/i, '').trim();
+        if (isSuspiciousLabel(cleanName)) continue;
         const mappedCountry = mapWikidataCountry(rawCountry);
         const existing = cricinfoToMeta.get(cid);
         if (!existing) {
@@ -971,35 +1001,76 @@ async function scrapeFromCricsheet() {
       .filter(Boolean);
     const enriched = await fetchFullNamesAndCountries(regIds);
 
-    const players = [];
+    const mergedById = new Map();
     for (const [, p] of playerMap.entries()) {
       if (p.matches === 0 || p.teams.size === 0) continue;
-      for (const r of p.seasonRuns.values()) {
-        if (r > p.stats.bestSeasonRuns) p.stats.bestSeasonRuns = r;
-      }
-      for (const w of p.seasonWickets.values()) {
-        if (w > p.stats.bestSeasonWickets) p.stats.bestSeasonWickets = w;
-      }
 
       const meta = p.registryId ? enriched.get(p.registryId) : null;
-      const fullName = meta?.fullName || p.name;
+      const rawFull = meta?.fullName || p.name;
+      const fullName =
+        FULL_NAME_OVERRIDES[rawFull.toLowerCase()] ||
+        FULL_NAME_OVERRIDES[p.name.toLowerCase()] ||
+        rawFull;
+      const id = slugify(fullName);
       const country =
         resolveCountryFromFallback(fullName) ||
         resolveCountryFromFallback(p.name) ||
         meta?.country ||
         'India';
 
-      const aliases = buildAliases(fullName, [p.name]);
+      if (!mergedById.has(id)) {
+        mergedById.set(id, {
+          id,
+          name: fullName,
+          shortNames: new Set([p.name]),
+          country,
+          teams: new Set(p.teams),
+          seasonsSet: new Set(p.seasonsSet),
+          matches: p.matches,
+          seasonRuns: new Map(p.seasonRuns),
+          seasonWickets: new Map(p.seasonWickets),
+          stats: { ...p.stats },
+        });
+      } else {
+        const m = mergedById.get(id);
+        m.shortNames.add(p.name);
+        for (const t of p.teams) m.teams.add(t);
+        for (const s of p.seasonsSet) m.seasonsSet.add(s);
+        m.matches += p.matches;
+        m.stats.runs += p.stats.runs;
+        m.stats.wickets += p.stats.wickets;
+        m.stats.hundreds += p.stats.hundreds;
+        m.stats.fifties += p.stats.fifties;
+        m.stats.sixes += p.stats.sixes;
+        for (const [yr, r] of p.seasonRuns.entries()) {
+          m.seasonRuns.set(yr, (m.seasonRuns.get(yr) || 0) + r);
+        }
+        for (const [yr, w] of p.seasonWickets.entries()) {
+          m.seasonWickets.set(yr, (m.seasonWickets.get(yr) || 0) + w);
+        }
+      }
+    }
+
+    const players = [];
+    for (const m of mergedById.values()) {
+      for (const r of m.seasonRuns.values()) {
+        if (r > m.stats.bestSeasonRuns) m.stats.bestSeasonRuns = r;
+      }
+      for (const w of m.seasonWickets.values()) {
+        if (w > m.stats.bestSeasonWickets) m.stats.bestSeasonWickets = w;
+      }
+      const shortList = Array.from(m.shortNames);
+      const aliases = buildAliases(m.name, shortList);
       players.push({
-        id: slugify(fullName),
-        name: fullName,
+        id: m.id,
+        name: m.name,
         aliases,
-        country,
-        teams: Array.from(p.teams).sort(),
-        matches: p.matches,
-        seasons: Math.max(1, p.seasonsSet.size),
-        stats: p.stats,
-        awards: getPlayerAwards(fullName, p.name, aliases),
+        country: m.country,
+        teams: Array.from(m.teams).sort(),
+        matches: m.matches,
+        seasons: Math.max(1, m.seasonsSet.size),
+        stats: m.stats,
+        awards: getPlayerAwards(m.name, shortList[0], aliases),
       });
     }
 
