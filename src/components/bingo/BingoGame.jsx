@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, RotateCcw, SlidersHorizontal, Play, Shuffle } from 'lucide-react';
 import {
   DEFAULT_DECK_SIZE,
   applyBingoClaim,
@@ -75,7 +75,7 @@ export default function BingoGame({ players, onBackToHub }) {
       deckSize: DEFAULT_DECK_SIZE,
     });
     setBingoState(initial);
-    setPhase('playing');
+    setPhase('ready');
     setTimeLeft(TIMER_DURATION);
     setShakingTile(null);
     setLastClaimedTile(null);
@@ -140,7 +140,7 @@ export default function BingoGame({ players, onBackToHub }) {
         return;
       }
 
-      if (bingoState.status !== 'playing') return;
+      if (phase !== 'playing' || bingoState.status !== 'playing') return;
 
       const result = applyBingoClaim(bingoState, tileIndex);
       if (result.outcome === 'ignored') return;
@@ -254,8 +254,41 @@ export default function BingoGame({ players, onBackToHub }) {
         </div>
       )}
 
-      {/* Active player card or Post-game summary */}
-      {!isFinished ? (
+      {/* Ready preview card, Active player card, or Post-game summary */}
+      {phase === 'ready' ? (
+        <div className="rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-5 text-center space-y-3">
+          <div>
+            <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+              Board Ready — Scan the Grid
+            </h3>
+            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Study the 16 tiles below, then draw your first player.
+              {timerEnabled ? ' 15s shot clock starts when you draw.' : ''}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPhase('playing');
+                setTimeLeft(TIMER_DURATION);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#166534] hover:bg-[#15803D] dark:bg-emerald-600 dark:hover:bg-emerald-500 px-4 py-2 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
+            >
+              <Play className="h-4 w-4" />
+              Draw First Player
+            </button>
+            <button
+              type="button"
+              onClick={startNewGame}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200 dark:hover:bg-[#1F252E] px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            >
+              <Shuffle className="h-4 w-4" />
+              Shuffle Board
+            </button>
+          </div>
+        </div>
+      ) : !isFinished ? (
         <BingoPlayerCard
           currentPlayer={currentPlayer}
           remainingCount={remainingCount}
