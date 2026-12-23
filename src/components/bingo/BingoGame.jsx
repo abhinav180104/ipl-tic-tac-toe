@@ -168,7 +168,7 @@ export default function BingoGame({ players, onBackToHub }) {
         }
       }
     },
-    [bingoState, revealMode, recordOutcome, showToast]
+    [phase, bingoState, revealMode, recordOutcome, showToast]
   );
 
   if (phase === 'setup' || !bingoState) {
