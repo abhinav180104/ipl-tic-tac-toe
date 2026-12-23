@@ -1,13 +1,21 @@
 import { HelpCircle, Sun, Moon, Github, Home, Linkedin } from 'lucide-react';
 
-export default function Navbar({ theme, onToggleTheme, onOpenHelp, showHomeButton, onGoHome }) {
+export default function Navbar({
+  theme,
+  onToggleTheme,
+  onOpenHelp,
+  activeGame,
+  onSelectGame,
+  showModesButton,
+  onGoGridModes,
+}) {
   return (
     <nav className="w-full border-b border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21]">
       <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={onGoHome}
+            onClick={() => onSelectGame('hub')}
             className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition"
           >
             <svg
@@ -31,17 +39,49 @@ export default function Navbar({ theme, onToggleTheme, onOpenHelp, showHomeButto
             </span>
           </button>
 
-          <span className="hidden sm:inline-block h-4 w-px bg-[#D8D5CC] dark:bg-[#2A303A]" />
-          <span className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">
-            Cricket Tic-Tac-Toe
-          </span>
+          {activeGame !== 'hub' ? (
+            <>
+              <span className="hidden md:inline-block h-4 w-px bg-[#D8D5CC] dark:bg-[#2A303A]" />
+              <div className="hidden md:inline-flex items-center rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => onSelectGame('grid')}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                    activeGame === 'grid'
+                      ? 'bg-[#166534] dark:bg-emerald-600 text-white'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  IPL Grid
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectGame('bingo')}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                    activeGame === 'bingo'
+                      ? 'bg-[#7C3AED] dark:bg-violet-600 text-white'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  IPL Bingo
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <span className="hidden sm:inline-block h-4 w-px bg-[#D8D5CC] dark:bg-[#2A303A]" />
+              <span className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">
+                Cricket Trivia Games
+              </span>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5">
-          {showHomeButton && (
+          {activeGame === 'grid' && showModesButton && (
             <button
               type="button"
-              onClick={onGoHome}
+              onClick={onGoGridModes}
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200 dark:hover:bg-[#1E232B] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
             >
               <Home className="h-3.5 w-3.5" />
@@ -90,6 +130,35 @@ export default function Navbar({ theme, onToggleTheme, onOpenHelp, showHomeButto
           </a>
         </div>
       </div>
+
+      {activeGame !== 'hub' && (
+        <div className="md:hidden border-t border-[#D8D5CC] dark:border-[#2A303A] px-4 py-1.5 flex justify-center">
+          <div className="inline-flex items-center rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] p-0.5">
+            <button
+              type="button"
+              onClick={() => onSelectGame('grid')}
+              className={`rounded-md px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+                activeGame === 'grid'
+                  ? 'bg-[#166534] dark:bg-emerald-600 text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              IPL Grid
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectGame('bingo')}
+              className={`rounded-md px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+                activeGame === 'bingo'
+                  ? 'bg-[#7C3AED] dark:bg-violet-600 text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              IPL Bingo
+            </button>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

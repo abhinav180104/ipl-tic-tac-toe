@@ -12,6 +12,8 @@ import {
   hydrateOnlineState,
 } from './utils/multiplayer.js';
 import Navbar from './components/Navbar.jsx';
+import GameHub from './components/GameHub.jsx';
+import BingoGame from './components/bingo/BingoGame.jsx';
 import HomePage from './components/HomePage.jsx';
 import HeaderControls from './components/HeaderControls.jsx';
 import OnlineLobby from './components/OnlineLobby.jsx';
@@ -49,13 +51,24 @@ export default function App() {
     localStorage.setItem('ipl-grid-theme', theme);
   }, [theme]);
 
+  const [activeGame, setActiveGame] = useState(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {
+      return 'grid';
+    }
+    return 'hub';
+  });
   const [view, setView] = useState(() => {
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {
       return 'game';
     }
     return 'home';
   });
-  const [mode, setMode] = useState('cpu'); // 'cpu' | '2p' | 'online' | 'solo'
+  const [mode, setMode] = useState(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {
+      return 'online';
+    }
+    return 'cpu';
+  }); // 'cpu' | '2p' | 'online' | 'solo'
   const [difficulty, setDifficulty] = useState('medium'); // 'easy' | 'medium' | 'hard'
   const [preset, setPreset] = useState('mixed'); // 'mixed' | 'all-teams' | 'active-teams'
   const [soloMaxGuesses, setSoloMaxGuesses] = useState(9);
@@ -127,6 +140,20 @@ export default function App() {
     },
     [pairIndex, preset, soloMaxGuesses]
   );
+
+  const handleSelectGame = useCallback((nextGame) => {
+    if (nextGame !== 'grid') {
+      onlineSessionRef.current?.destroy();
+      onlineSessionRef.current = null;
+      setOnlineState({ status: 'idle', role: null, code: '', error: null });
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('room')) {
+        url.searchParams.delete('room');
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+    setActiveGame(nextGame);
+  }, []);
 
   const handleGoHome = useCallback(() => {
     onlineSessionRef.current?.destroy();
@@ -456,7 +483,7 @@ export default function App() {
 
   // Optional 30s turn timer
   useEffect(() => {
-    if (!timerEnabled || gameResult || cpuThinking) return;
+    if (activeGame !== 'grid' || view !== 'game' || !timerEnabled || gameResult || cpuThinking) return;
     const interval = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
@@ -480,11 +507,11 @@ export default function App() {
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [timerEnabled, gameResult, cpuThinking, mode, currentTurn, finishGame, showToast]);
+  }, [activeGame, view, timerEnabled, gameResult, cpuThinking, mode, currentTurn, finishGame, showToast]);
 
   // CPU Turn Effect
   useEffect(() => {
-    if (mode !== 'cpu' || currentTurn !== 'O' || gameResult) return;
+    if (activeGame !== 'grid' || view !== 'game' || mode !== 'cpu' || currentTurn !== 'O' || gameResult) return;
 
     setCpuThinking(true);
     const delay = 1000 + Math.floor(Math.random() * 500);
@@ -524,7 +551,7 @@ export default function App() {
     return () => {
       if (cpuTimeoutRef.current) clearTimeout(cpuTimeoutRef.current);
     };
-  }, [mode, currentTurn, gameResult, cells, board, usedPlayerIds, difficulty, pairIndex, finishGame, showToast]);
+  }, [activeGame, view, mode, currentTurn, gameResult, cells, board, usedPlayerIds, difficulty, pairIndex, finishGame, showToast]);
 
   const handleCellClick = (idx) => {
     if (gameResult) {
@@ -655,12 +682,18 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         onOpenHelp={() => setHelpOpen(true)}
-        showHomeButton={view === 'game'}
-        onGoHome={handleGoHome}
+        activeGame={activeGame}
+        onSelectGame={handleSelectGame}
+        showModesButton={view === 'game'}
+        onGoGridModes={handleGoHome}
       />
 
       <main className="flex-1 w-full px-4 py-5 sm:py-7 flex flex-col gap-4">
-        {view === 'home' ? (
+        {activeGame === 'hub' ? (
+          <GameHub onSelectGame={handleSelectGame} />
+        ) : activeGame === 'bingo' ? (
+          <BingoGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
+        ) : view === 'home' ? (
           <HomePage
             preset={preset}
             onPresetChange={setPreset}
@@ -828,11 +861,11 @@ export default function App() {
         onClose={() => setRevealCellIndex(null)}
       />
 
-      <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
           </>
         )}
       </main>
 
+      <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
       <Footer onOpenHelp={() => setHelpOpen(true)} />
     </div>
   );

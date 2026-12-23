@@ -1,0 +1,309 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import {
+  DEFAULT_DECK_SIZE,
+  applyBingoClaim,
+  applyBingoSkip,
+  createInitialBingoState,
+  loadBingoStats,
+  saveBingoStats,
+} from '../../utils/bingoEngine.js';
+import BingoSetup from './BingoSetup.jsx';
+import BingoBoard from './BingoBoard.jsx';
+import BingoPlayerCard from './BingoPlayerCard.jsx';
+import BingoSummary from './BingoSummary.jsx';
+
+const TIMER_DURATION = 15;
+
+export default function BingoGame({ players, onBackToHub }) {
+  const [phase, setPhase] = useState('setup');
+  const [preset, setPreset] = useState('mixed');
+  const [winMode, setWinMode] = useState('line');
+  const [timerEnabled, setTimerEnabled] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(TIMER_DURATION);
+  const [bingoState, setBingoState] = useState(null);
+  const [stats, setStats] = useState(() => loadBingoStats());
+  const [shakingTile, setShakingTile] = useState(null);
+  const [lastClaimedTile, setLastClaimedTile] = useState(null);
+  const [toast, setToast] = useState(null);
+  const [revealMode, setRevealMode] = useState(false);
+  const [revealTileIndex, setRevealTileIndex] = useState(null);
+
+  const shakeTimeoutRef = useRef(null);
+  const toastTimeoutRef = useRef(null);
+
+  const showToast = useCallback((message, tone = 'info') => {
+    setToast({ message, tone });
+    if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
+    toastTimeoutRef.current = setTimeout(() => {
+      setToast(null);
+    }, 1800);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (shakeTimeoutRef.current) clearTimeout(shakeTimeoutRef.current);
+      if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
+    };
+  }, []);
+
+  const recordOutcome = useCallback((nextState) => {
+    if (nextState.status !== 'won' && nextState.status !== 'lost') return;
+    const remaining = Math.max(0, nextState.deck.length - nextState.deckIndex);
+
+    setStats((prev) => {
+      const updated = {
+        wins: prev.wins + (nextState.status === 'won' ? 1 : 0),
+        losses: prev.losses + (nextState.status === 'lost' ? 1 : 0),
+        streak: nextState.status === 'won' ? prev.streak + 1 : 0,
+        bestRemaining:
+          nextState.status === 'won'
+            ? prev.bestRemaining === null
+              ? remaining
+              : Math.max(prev.bestRemaining, remaining)
+            : prev.bestRemaining,
+      };
+      saveBingoStats(updated);
+      return updated;
+    });
+  }, []);
+
+  const startNewGame = useCallback(() => {
+    const initial = createInitialBingoState(players, {
+      preset,
+      winMode,
+      deckSize: DEFAULT_DECK_SIZE,
+    });
+    setBingoState(initial);
+    setPhase('playing');
+    setTimeLeft(TIMER_DURATION);
+    setShakingTile(null);
+    setLastClaimedTile(null);
+    setToast(null);
+    setRevealMode(false);
+    setRevealTileIndex(null);
+  }, [players, preset, winMode]);
+
+  const handleSkip = useCallback(() => {
+    if (!bingoState || bingoState.status !== 'playing') return;
+    const result = applyBingoSkip(bingoState);
+    if (result.outcome === 'ignored') return;
+
+    setBingoState(result.state);
+    setTimeLeft(TIMER_DURATION);
+    showToast('Player skipped', 'info');
+    if (result.state.status !== 'playing') {
+      recordOutcome(result.state);
+    }
+  }, [bingoState, recordOutcome, showToast]);
+
+  // 15s shot clock auto-skip
+  useEffect(() => {
+    if (
+      phase !== 'playing' ||
+      !timerEnabled ||
+      !bingoState ||
+      bingoState.status !== 'playing'
+    ) {
+      return undefined;
+    }
+
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [phase, timerEnabled, bingoState?.status, bingoState?.deckIndex]);
+
+  useEffect(() => {
+    if (
+      phase === 'playing' &&
+      timerEnabled &&
+      bingoState?.status === 'playing' &&
+      timeLeft === 0
+    ) {
+      handleSkip();
+    }
+  }, [phase, timerEnabled, bingoState?.status, timeLeft, handleSkip]);
+
+  const handleTileClick = useCallback(
+    (tileIndex) => {
+      if (!bingoState) return;
+
+      if (revealMode) {
+        setRevealTileIndex(tileIndex);
+        return;
+      }
+
+      if (bingoState.status !== 'playing') return;
+
+      const result = applyBingoClaim(bingoState, tileIndex);
+      if (result.outcome === 'ignored') return;
+
+      if (result.outcome === 'correct') {
+        setBingoState(result.state);
+        setLastClaimedTile(tileIndex);
+        setTimeLeft(TIMER_DURATION);
+        showToast(
+          `${result.player?.name || 'Player'} placed!`,
+          'success'
+        );
+        if (result.state.status !== 'playing') {
+          recordOutcome(result.state);
+        }
+      } else if (result.outcome === 'wrong') {
+        setBingoState(result.state);
+        setShakingTile(tileIndex);
+        setTimeLeft(TIMER_DURATION);
+        showToast('Not a match — player discarded', 'error');
+        if (shakeTimeoutRef.current) clearTimeout(shakeTimeoutRef.current);
+        shakeTimeoutRef.current = setTimeout(() => setShakingTile(null), 380);
+        if (result.state.status !== 'playing') {
+          recordOutcome(result.state);
+        }
+      }
+    },
+    [bingoState, revealMode, recordOutcome, showToast]
+  );
+
+  if (phase === 'setup' || !bingoState) {
+    return (
+      <BingoSetup
+        preset={preset}
+        onPresetChange={setPreset}
+        winMode={winMode}
+        onWinModeChange={setWinMode}
+        timerEnabled={timerEnabled}
+        onToggleTimer={() => setTimerEnabled((v) => !v)}
+        stats={stats}
+        onStart={startNewGame}
+        onBackToHub={onBackToHub}
+      />
+    );
+  }
+
+  const currentPlayer =
+    bingoState.deckIndex < bingoState.deck.length
+      ? bingoState.deck[bingoState.deckIndex]
+      : null;
+  const remainingCount = Math.max(
+    0,
+    bingoState.deck.length - bingoState.deckIndex
+  );
+  const isFinished = bingoState.status !== 'playing';
+  const revealTile =
+    revealTileIndex !== null ? bingoState.tiles[revealTileIndex] : null;
+  const revealPlayers = revealTile
+    ? bingoState.deckMatchesByTile?.[revealTile.id] || []
+    : [];
+  const claimedPlayerId =
+    revealTileIndex !== null
+      ? bingoState.claimed[revealTileIndex]?.player?.id ?? null
+      : null;
+
+  return (
+    <div className="mx-auto w-full max-w-2xl px-3 sm:px-4 py-4 sm:py-6 space-y-3 sm:space-y-4">
+      {/* Top bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onBackToHub}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Games
+          </button>
+          <button
+            type="button"
+            onClick={() => setPhase('setup')}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            Setup
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={startNewGame}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          New Board
+        </button>
+      </div>
+
+      {/* Inline toast */}
+      {toast && (
+        <div
+          className={`rounded-xl border px-3.5 py-2 text-center text-xs font-bold transition ${
+            toast.tone === 'success'
+              ? 'border-emerald-500/30 bg-emerald-500/10 text-[#166534] dark:text-emerald-300'
+              : toast.tone === 'error'
+              ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+              : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-700 dark:text-slate-200'
+          }`}
+        >
+          {toast.message}
+        </div>
+      )}
+
+      {/* Active player card or Post-game summary */}
+      {!isFinished ? (
+        <BingoPlayerCard
+          currentPlayer={currentPlayer}
+          remainingCount={remainingCount}
+          totalDeck={bingoState.deck.length}
+          wrongGuesses={bingoState.wrongGuesses}
+          skippedCount={bingoState.skippedCount}
+          timerEnabled={timerEnabled}
+          timeLeft={timeLeft}
+          timerDuration={TIMER_DURATION}
+          disabled={false}
+          onSkip={handleSkip}
+        />
+      ) : (
+        <BingoSummary
+          status={bingoState.status}
+          winMode={bingoState.winMode}
+          remainingCount={remainingCount}
+          wrongGuesses={bingoState.wrongGuesses}
+          skippedCount={bingoState.skippedCount}
+          stats={stats}
+          revealMode={revealMode}
+          onToggleReveal={() => {
+            setRevealMode((prev) => {
+              const next = !prev;
+              if (!next) setRevealTileIndex(null);
+              return next;
+            });
+          }}
+          onNewBoard={startNewGame}
+          onBackToHub={onBackToHub}
+          revealTile={revealTile}
+          revealPlayers={revealPlayers}
+          claimedPlayerId={claimedPlayerId}
+          onCloseReveal={() => setRevealTileIndex(null)}
+        />
+      )}
+
+      {/* 4x4 Bingo Board */}
+      <BingoBoard
+        tiles={bingoState.tiles}
+        claimed={bingoState.claimed}
+        winningLine={bingoState.winningLine}
+        status={bingoState.status}
+        revealMode={revealMode}
+        shakingTile={shakingTile}
+        lastClaimedTile={lastClaimedTile}
+        onTileClick={handleTileClick}
+      />
+    </div>
+  );
+}
