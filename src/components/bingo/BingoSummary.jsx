@@ -51,20 +51,24 @@ export default function BingoSummary({
   return (
     <>
       <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm overflow-hidden">
-        {/* Win / Loss Banner */}
+        {/* Post-Match Presentation Banner */}
         <div
-          className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-[#D8D5CC] dark:border-[#2A303A] ${
+          className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 text-white border-b-2 ${
             isWon
-              ? 'bg-emerald-50 dark:bg-emerald-950/50'
-              : 'bg-rose-50 dark:bg-rose-950/40'
+              ? 'bg-[#14532D] dark:bg-[#0F2E1E] border-[#F59E0B]'
+              : 'bg-[#991B1B] dark:bg-[#4C1212] border-[#DC2626]'
           }`}
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 24px, transparent 24px, transparent 48px)',
+          }}
         >
           <div className="flex items-center gap-3">
             <div
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                 isWon
-                  ? 'bg-[#166534] dark:bg-emerald-600'
-                  : 'bg-rose-600 dark:bg-rose-700'
+                  ? 'bg-amber-400 text-slate-950'
+                  : 'bg-white/15 text-white'
               }`}
             >
               {isWon ? (
@@ -74,48 +78,37 @@ export default function BingoSummary({
               )}
             </div>
             <div>
-              <h2
-                className={`font-display text-2xl sm:text-3xl font-extrabold leading-none tracking-tight ${
-                  isWon
-                    ? 'text-[#166534] dark:text-emerald-300'
-                    : 'text-rose-700 dark:text-rose-300'
-                }`}
-              >
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-none tracking-tight text-white">
                 {isWon
                   ? winMode === 'full-house'
-                    ? 'FULL HOUSE!'
-                    : 'BINGO!'
-                  : 'DECK EMPTY'}
+                    ? 'Full House!'
+                    : 'Bingo!'
+                  : 'All Out — Deck Empty'}
               </h2>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-xs text-white/85">
                 {isWon
-                  ? `Won with ${remainingCount} player${remainingCount === 1 ? '' : 's'} left • ${wrongGuesses} wrong • ${skippedCount} skipped`
-                  : `Ran out of players • ${wrongGuesses} wrong • ${skippedCount} skipped`}
+                  ? `Won with ${remainingCount} card${remainingCount === 1 ? '' : 's'} left · ${wrongGuesses} wrong · ${skippedCount} skipped`
+                  : `Ran out of players · ${wrongGuesses} wrong · ${skippedCount} skipped`}
               </p>
             </div>
           </div>
         </div>
 
         <div className="p-4 sm:p-5 space-y-4">
-          {/* Separate Bingo stats */}
-          <div className="grid grid-cols-4 gap-2">
+          {/* Scoreboard Stats */}
+          <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] overflow-hidden rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70">
             {[
-              { label: 'Wins', value: safeStats.wins },
-              { label: 'Losses', value: safeStats.losses },
-              { label: 'Streak', value: safeStats.streak },
+              { label: 'Wins', value: safeStats.wins, color: 'text-[#166534] dark:text-emerald-400' },
+              { label: 'Losses', value: safeStats.losses, color: 'text-[#B91C1C] dark:text-red-400' },
+              { label: 'Streak', value: safeStats.streak, color: 'text-[#B45309] dark:text-amber-400' },
               {
                 label: 'Best Left',
-                value:
-                  safeStats.bestRemaining === null
-                    ? '—'
-                    : safeStats.bestRemaining,
+                value: safeStats.bestRemaining === null ? '—' : safeStats.bestRemaining,
+                color: 'text-slate-900 dark:text-white',
               },
             ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70 px-2 py-2.5 text-center"
-              >
-                <div className="font-display text-2xl font-extrabold leading-none text-slate-900 dark:text-white">
+              <div key={item.label} className="px-2 py-2.5 text-center">
+                <div className={`font-display text-2xl font-extrabold leading-none tabular-nums ${item.color}`}>
                   {item.value}
                 </div>
                 <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -132,7 +125,7 @@ export default function BingoSummary({
               onClick={onToggleReveal}
               className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
                 revealMode
-                  ? 'border-[#166534] dark:border-emerald-500 bg-[#166534]/10 dark:bg-emerald-500/15 text-[#166534] dark:text-emerald-300'
+                  ? 'border-[#166534] dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-[#14532D] dark:text-emerald-300'
                   : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] text-slate-800 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-[#1F252E]'
               }`}
             >
@@ -170,8 +163,7 @@ export default function BingoSummary({
 
           {revealMode && (
             <p className="text-center text-xs font-medium text-[#166534] dark:text-emerald-300">
-              Tap any tile on the board below to inspect matching players from
-              this deck.
+              Tap any tile on the board below to inspect matching players from this deck.
             </p>
           )}
         </div>
@@ -187,12 +179,12 @@ export default function BingoSummary({
             className="w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-5 py-3.5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#D8D5CC] dark:border-[#2A303A] bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-3.5 text-white">
               <div className="min-w-0">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
                   Matching Deck Players ({revealPlayers?.length || 0})
                 </div>
-                <h3 className="font-display text-2xl font-extrabold leading-tight text-slate-900 dark:text-white truncate">
+                <h3 className="font-display text-2xl font-extrabold leading-tight text-white truncate">
                   {revealTile.label || revealTile.code}
                 </h3>
               </div>
@@ -200,7 +192,7 @@ export default function BingoSummary({
                 type="button"
                 onClick={onCloseReveal}
                 aria-label="Close reveal modal"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1F252E] cursor-pointer"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -224,7 +216,7 @@ export default function BingoSummary({
                       key={player.id || player.name}
                       className={`rounded-xl px-3 py-2.5 ${
                         isClaimedPlayer
-                          ? 'bg-[#166534]/8 dark:bg-emerald-500/12'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40'
                           : ''
                       }`}
                     >

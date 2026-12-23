@@ -1,4 +1,26 @@
-import { AlertCircle, SkipForward, Timer, User } from 'lucide-react';
+import { AlertCircle, SkipForward, Timer } from 'lucide-react';
+
+function CricketBallIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#DC2626" />
+      <path
+        d="M6.5 4.8C10.5 8.8 10.5 15.2 6.5 19.2"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.4"
+        strokeDasharray="2 1.8"
+      />
+      <path
+        d="M17.5 4.8C13.5 8.8 13.5 15.2 17.5 19.2"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.4"
+        strokeDasharray="2 1.8"
+      />
+    </svg>
+  );
+}
 
 export default function BingoPlayerCard({
   currentPlayer,
@@ -15,41 +37,50 @@ export default function BingoPlayerCard({
   const safeDuration = timerDuration || 15;
   const pct = Math.max(0, Math.min(100, (timeLeft / safeDuration) * 100));
   const isLowTime = timerEnabled && timeLeft <= 5;
+  const isMidTime = timerEnabled && timeLeft > 5 && timeLeft <= 8;
+  const cardNumber = Math.min(totalDeck, totalDeck - remainingCount + 1);
 
   return (
     <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm overflow-hidden">
-      {/* Top status strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-4 py-2.5 text-xs">
-        <span className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-          {remainingCount} / {totalDeck} left
-        </span>
+      {/* Broadcast Top Ticker Strip */}
+      <div
+        className="flex flex-wrap items-center justify-between gap-2 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-2 text-xs text-white"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 22px, transparent 22px, transparent 44px)',
+        }}
+      >
+        <div className="flex items-center gap-2">
+          <CricketBallIcon className="h-4 w-4 shrink-0" />
+          <span className="font-display text-sm font-bold uppercase tracking-wider">
+            Card {cardNumber} / {totalDeck}
+          </span>
+          <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100 tabular-nums">
+            {remainingCount} left
+          </span>
+        </div>
 
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400">
-            <AlertCircle className="h-3.5 w-3.5" />
-            {wrongGuesses} wrong
+        <div className="flex items-center gap-2.5 text-[11px] font-semibold">
+          <span className="inline-flex items-center gap-1 rounded bg-black/25 px-2 py-0.5 text-red-200 tabular-nums">
+            <AlertCircle className="h-3 w-3" />
+            {wrongGuesses} Wrong
           </span>
           {skippedCount > 0 && (
-            <span className="font-semibold text-slate-500 dark:text-slate-400">
-              {skippedCount} skipped
+            <span className="rounded bg-black/20 px-2 py-0.5 text-emerald-100/90 tabular-nums">
+              {skippedCount} Skipped
             </span>
           )}
         </div>
       </div>
 
-      {/* Main player name area — intentionally shows NAME ONLY */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-4 sm:px-5">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#166534]/25 dark:border-emerald-500/30 bg-[#166534]/10 dark:bg-emerald-500/15 text-[#166534] dark:text-emerald-300">
-            <User className="h-5 w-5" />
+      {/* Main batter nameplate — intentionally shows NAME ONLY */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-4 sm:px-5 border-l-4 border-l-[#C4A26F]">
+        <div className="min-w-0">
+          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#92400E] dark:text-amber-400">
+            At the Crease
           </div>
-          <div className="min-w-0">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Place This Player
-            </div>
-            <div className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight truncate">
-              {currentPlayer ? currentPlayer.name : 'Deck Complete'}
-            </div>
+          <div className="mt-0.5 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none truncate">
+            {currentPlayer ? currentPlayer.name : 'Innings Complete'}
           </div>
         </div>
 
@@ -57,21 +88,23 @@ export default function BingoPlayerCard({
           type="button"
           onClick={onSkip}
           disabled={disabled || !currentPlayer}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 transition hover:bg-slate-200/70 dark:hover:bg-[#1F252E] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 transition hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-200/60 dark:hover:bg-[#1F252E] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
           <SkipForward className="h-3.5 w-3.5" />
           Skip Player
         </button>
       </div>
 
-      {/* Optional 15s countdown progress bar */}
+      {/* Optional 15s shot clock bar */}
       {timerEnabled && currentPlayer && (
-        <div className="border-t border-[#D8D5CC]/60 dark:border-[#2A303A]/60 px-4 pb-3 pt-2 sm:px-5">
+        <div className="border-t border-[#E5E3DC] dark:border-[#242933] px-4 pb-3 pt-2 sm:px-5 bg-[#FAF9F6] dark:bg-[#13171C]">
           <div className="mb-1 flex items-center justify-between text-[11px] font-bold">
             <span
-              className={`inline-flex items-center gap-1 ${
+              className={`inline-flex items-center gap-1 uppercase tracking-wider ${
                 isLowTime
-                  ? 'text-rose-600 dark:text-rose-400'
+                  ? 'text-red-600 dark:text-red-400'
+                  : isMidTime
+                  ? 'text-amber-700 dark:text-amber-400'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -79,20 +112,24 @@ export default function BingoPlayerCard({
               Shot Clock
             </span>
             <span
-              className={`tabular-nums ${
+              className={`font-display text-base leading-none tabular-nums ${
                 isLowTime
-                  ? 'text-rose-600 dark:text-rose-400'
-                  : 'text-slate-700 dark:text-slate-200'
+                  ? 'text-red-600 dark:text-red-400'
+                  : isMidTime
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-slate-800 dark:text-slate-200'
               }`}
             >
               {timeLeft}s
             </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
             <div
               className={`h-full rounded-full transition-all duration-300 ${
                 isLowTime
-                  ? 'bg-rose-500'
+                  ? 'bg-red-600'
+                  : isMidTime
+                  ? 'bg-amber-500'
                   : 'bg-[#166534] dark:bg-emerald-500'
               }`}
               style={{ width: `${pct}%` }}

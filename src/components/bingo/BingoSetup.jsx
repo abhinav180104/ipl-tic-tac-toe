@@ -1,6 +1,5 @@
 import {
   ArrowLeft,
-  Grid3x3,
   Layers,
   Play,
   Timer,
@@ -28,14 +27,14 @@ const PRESET_OPTIONS = [
 
 const WIN_MODE_OPTIONS = [
   {
-    id: 'line',
-    label: 'Line Bingo',
-    description: 'Any 4 in a row, column, or diagonal',
-  },
-  {
     id: 'full-house',
     label: 'Full House',
     description: 'Claim all 16 tiles on the board',
+  },
+  {
+    id: 'line',
+    label: 'Line Bingo',
+    description: 'Any 4 in a row, column, or diagonal',
   },
 ];
 
@@ -58,8 +57,8 @@ export default function BingoSetup({
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-3 sm:px-4 py-6 sm:py-8">
-      <div className="mb-4 flex items-center justify-between gap-3">
+    <div className="mx-auto w-full max-w-2xl py-2 sm:py-5 space-y-4">
+      <div className="flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBackToHub}
@@ -69,29 +68,70 @@ export default function BingoSetup({
           Back to Games
         </button>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#166534]/25 dark:border-emerald-500/30 bg-[#166534]/10 dark:bg-emerald-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#166534] dark:text-emerald-300">
-          <Grid3x3 className="h-3.5 w-3.5" />
-          4×4 IPL Bingo
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B45309]/25 dark:border-amber-500/30 bg-[#FEF3C7]/60 dark:bg-amber-950/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#92400E] dark:text-amber-300">
+          4×4 Card Matching
         </span>
       </div>
 
       <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm overflow-hidden">
-        {/* Header */}
-        <div className="border-b border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-5 py-5 sm:px-6">
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
-            IPL BINGO
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-            One cricketer at a time from a 40-player deck. Match them to a square
-            before the deck runs dry.
-          </p>
+        {/* Mowed-Turf Cricket Stadium Hero Header */}
+        <div
+          className="relative overflow-hidden bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-6 sm:px-7 sm:py-7 text-white border-b-2 border-[#C4A26F]"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 28px, transparent 28px, transparent 56px)',
+          }}
+        >
+          {/* Decorative overhead cricket pitch & boundary arc */}
+          <svg
+            viewBox="0 0 180 140"
+            className="pointer-events-none absolute -right-4 -bottom-4 h-36 w-44 opacity-25 hidden sm:block"
+            aria-hidden="true"
+          >
+            <circle cx="95" cy="70" r="64" fill="none" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="4 4" />
+            <rect x="80" y="24" width="30" height="92" rx="2" fill="#D6B88D" />
+            <line x1="76" y1="36" x2="114" y2="36" stroke="#FFFFFF" strokeWidth="1.5" />
+            <line x1="76" y1="104" x2="114" y2="104" stroke="#FFFFFF" strokeWidth="1.5" />
+            <circle cx="92" cy="33" r="1.5" fill="#FFFFFF" />
+            <circle cx="95" cy="33" r="1.5" fill="#FFFFFF" />
+            <circle cx="98" cy="33" r="1.5" fill="#FFFFFF" />
+            <circle cx="92" cy="107" r="1.5" fill="#FFFFFF" />
+            <circle cx="95" cy="107" r="1.5" fill="#FFFFFF" />
+            <circle cx="98" cy="107" r="1.5" fill="#FFFFFF" />
+          </svg>
+
+          <div className="relative z-10 space-y-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full bg-black/25 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
+              <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+              <span>4×4 Card Matching</span>
+            </div>
+
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-none text-white">
+              IPL Bingo
+            </h1>
+            <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed">
+              One cricketer at a time from a 40-player deck. Scan the pitch, match them to a square, and complete your innings before the deck runs dry.
+            </p>
+
+            <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-100">
+              <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
+                40-Player Deck
+              </span>
+              <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
+                16 Tiles
+              </span>
+              <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
+                ≥2 Matches / Tile
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div className="space-y-6 p-5 sm:p-6">
+        <div className="space-y-5 p-5 sm:p-6">
           {/* Preset picker */}
           <div>
             <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Layers className="h-3.5 w-3.5" />
+              <Layers className="h-3.5 w-3.5 text-[#166534] dark:text-emerald-400" />
               Board Preset
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -102,16 +142,16 @@ export default function BingoSetup({
                     key={option.id}
                     type="button"
                     onClick={() => onPresetChange(option.id)}
-                    className={`rounded-xl border p-3 text-left transition cursor-pointer ${
+                    className={`rounded-xl border border-t-[3px] p-3 text-left transition cursor-pointer ${
                       active
-                        ? 'border-[#166534] dark:border-emerald-500 bg-[#166534]/8 dark:bg-emerald-500/10 ring-1 ring-[#166534]/30 dark:ring-emerald-500/30'
-                        : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/60 dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-500'
+                        ? 'border-[#166534] dark:border-emerald-500 border-t-[#166534] dark:border-t-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40'
+                        : 'border-[#D8D5CC] dark:border-[#2A303A] border-t-transparent bg-[#F6F5F0]/60 dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-500'
                     }`}
                   >
                     <div
                       className={`text-sm font-bold ${
                         active
-                          ? 'text-[#166534] dark:text-emerald-300'
+                          ? 'text-[#14532D] dark:text-emerald-300'
                           : 'text-slate-900 dark:text-white'
                       }`}
                     >
@@ -129,7 +169,7 @@ export default function BingoSetup({
           {/* Win mode toggle */}
           <div>
             <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Trophy className="h-3.5 w-3.5" />
+              <Trophy className="h-3.5 w-3.5 text-[#B45309] dark:text-amber-400" />
               Win Mode
             </div>
             <div className="grid grid-cols-2 gap-2.5">
@@ -140,16 +180,16 @@ export default function BingoSetup({
                     key={option.id}
                     type="button"
                     onClick={() => onWinModeChange(option.id)}
-                    className={`rounded-xl border p-3 text-left transition cursor-pointer ${
+                    className={`rounded-xl border border-t-[3px] p-3 text-left transition cursor-pointer ${
                       active
-                        ? 'border-[#166534] dark:border-emerald-500 bg-[#166534]/8 dark:bg-emerald-500/10 ring-1 ring-[#166534]/30 dark:ring-emerald-500/30'
-                        : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/60 dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-500'
+                        ? 'border-[#B45309] dark:border-amber-500 border-t-[#B45309] dark:border-t-amber-400 bg-amber-50/70 dark:bg-amber-950/35'
+                        : 'border-[#D8D5CC] dark:border-[#2A303A] border-t-transparent bg-[#F6F5F0]/60 dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-500'
                     }`}
                   >
                     <div
                       className={`text-sm font-bold ${
                         active
-                          ? 'text-[#166534] dark:text-emerald-300'
+                          ? 'text-[#92400E] dark:text-amber-300'
                           : 'text-slate-900 dark:text-white'
                       }`}
                     >
@@ -164,13 +204,13 @@ export default function BingoSetup({
             </div>
           </div>
 
-          {/* 15s Timer toggle */}
-          <div className="flex items-center justify-between gap-4 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/60 dark:bg-[#0F1216]/60 px-4 py-3">
+          {/* 15s Shot Clock toggle */}
+          <div className="flex items-center justify-between gap-4 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70 px-4 py-3">
             <div className="flex items-center gap-3">
               <div
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                   timerEnabled
-                    ? 'border-[#166534]/30 dark:border-emerald-500/40 bg-[#166534]/10 dark:bg-emerald-500/15 text-[#166534] dark:text-emerald-300'
+                    ? 'border-[#B91C1C]/30 dark:border-red-500/40 bg-red-50 dark:bg-red-950/40 text-[#B91C1C] dark:text-red-300'
                     : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-500 dark:text-slate-400'
                 }`}
               >
@@ -197,7 +237,7 @@ export default function BingoSetup({
               onClick={onToggleTimer}
               className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition cursor-pointer ${
                 timerEnabled
-                  ? 'bg-[#166534] dark:bg-emerald-500'
+                  ? 'bg-[#B91C1C] dark:bg-red-500'
                   : 'bg-slate-300 dark:bg-slate-600'
               }`}
             >
@@ -209,29 +249,24 @@ export default function BingoSetup({
             </button>
           </div>
 
-          {/* Saved stats preview */}
-          <div>
-            <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          {/* Stadium Scoreboard Record Strip */}
+          <div className="overflow-hidden rounded-xl border border-[#D8D5CC] dark:border-[#2A303A]">
+            <div className="bg-[#14532D] dark:bg-[#0F2E1E] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
               Your Bingo Record
             </div>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70">
               {[
-                { label: 'Wins', value: safeStats.wins },
-                { label: 'Losses', value: safeStats.losses },
-                { label: 'Streak', value: safeStats.streak },
+                { label: 'Wins', value: safeStats.wins, color: 'text-[#166534] dark:text-emerald-400' },
+                { label: 'Losses', value: safeStats.losses, color: 'text-[#B91C1C] dark:text-red-400' },
+                { label: 'Streak', value: safeStats.streak, color: 'text-[#B45309] dark:text-amber-400' },
                 {
                   label: 'Best Left',
-                  value:
-                    safeStats.bestRemaining === null
-                      ? '—'
-                      : safeStats.bestRemaining,
+                  value: safeStats.bestRemaining === null ? '—' : safeStats.bestRemaining,
+                  color: 'text-slate-900 dark:text-white',
                 },
               ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70 px-2 py-2.5 text-center"
-                >
-                  <div className="font-display text-2xl font-extrabold leading-none text-slate-900 dark:text-white">
+                <div key={item.label} className="px-2 py-2.5 text-center">
+                  <div className={`font-display text-2xl font-extrabold leading-none tabular-nums ${item.color}`}>
                     {item.value}
                   </div>
                   <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -249,7 +284,7 @@ export default function BingoSetup({
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#166534] dark:bg-emerald-600 px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-[#14532D] dark:hover:bg-emerald-500 active:scale-[0.99] cursor-pointer"
           >
             <Play className="h-4 w-4 fill-current" />
-            Start Bingo
+            Take the Pitch
           </button>
         </div>
       </div>

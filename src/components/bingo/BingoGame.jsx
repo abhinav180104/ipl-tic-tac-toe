@@ -18,8 +18,8 @@ const TIMER_DURATION = 15;
 export default function BingoGame({ players, onBackToHub }) {
   const [phase, setPhase] = useState('setup');
   const [preset, setPreset] = useState('mixed');
-  const [winMode, setWinMode] = useState('line');
-  const [timerEnabled, setTimerEnabled] = useState(false);
+  const [winMode, setWinMode] = useState('full-house');
+  const [timerEnabled, setTimerEnabled] = useState(true);
   const [timeLeft, setTimeLeft] = useState(TIMER_DURATION);
   const [bingoState, setBingoState] = useState(null);
   const [stats, setStats] = useState(() => loadBingoStats());
@@ -254,16 +254,20 @@ export default function BingoGame({ players, onBackToHub }) {
         </div>
       )}
 
-      {/* Ready preview card, Active player card, or Post-game summary */}
+      {/* Ready preview card (Pitch Inspection), Active player card, or Post-game summary */}
       {phase === 'ready' ? (
-        <div className="rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-5 text-center space-y-3">
+        <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#C4A26F] bg-white dark:bg-[#171B21] p-5 text-center shadow-sm space-y-3">
           <div>
-            <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
-              Board Ready — Scan the Grid
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#92400E] dark:text-amber-400">
+              <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+              Pitch Inspection
+            </div>
+            <h3 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white leading-none">
+              Scan the 16 Tiles
             </h3>
-            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Study the 16 tiles below, then draw your first player.
-              {timerEnabled ? ' 15s shot clock starts when you draw.' : ''}
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Study the grid below before your innings begins.
+              {timerEnabled ? ' The 15s shot clock starts when you draw.' : ''}
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -273,15 +277,15 @@ export default function BingoGame({ players, onBackToHub }) {
                 setPhase('playing');
                 setTimeLeft(TIMER_DURATION);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#166534] hover:bg-[#15803D] dark:bg-emerald-600 dark:hover:bg-emerald-500 px-4 py-2 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#166534] hover:bg-[#14532D] dark:bg-emerald-600 dark:hover:bg-emerald-500 px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-sm transition cursor-pointer"
             >
-              <Play className="h-4 w-4" />
+              <Play className="h-4 w-4 fill-current" />
               Draw First Player
             </button>
             <button
               type="button"
               onClick={startNewGame}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200 dark:hover:bg-[#1F252E] px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200/70 dark:hover:bg-[#1F252E] px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
             >
               <Shuffle className="h-4 w-4" />
               Shuffle Board
@@ -303,7 +307,7 @@ export default function BingoGame({ players, onBackToHub }) {
         />
       ) : (
         <BingoSummary
-          status={bingoState.status}
+          status={phase === 'ready' ? 'ready' : bingoState.status}
           winMode={bingoState.winMode}
           remainingCount={remainingCount}
           wrongGuesses={bingoState.wrongGuesses}
@@ -331,7 +335,7 @@ export default function BingoGame({ players, onBackToHub }) {
         tiles={bingoState.tiles}
         claimed={bingoState.claimed}
         winningLine={bingoState.winningLine}
-        status={bingoState.status}
+        status={phase === 'ready' ? 'ready' : bingoState.status}
         revealMode={revealMode}
         shakingTile={shakingTile}
         lastClaimedTile={lastClaimedTile}
