@@ -131,10 +131,10 @@ export default function BingoSetup({
                 40-Player Deck
               </span>
               <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
-                16 Tiles
+                Skip: -1 Card
               </span>
-              <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
-                ≥2 Matches / Tile
+              <span className="rounded-md bg-red-600/40 border border-red-300/35 px-2.5 py-1 text-red-50">
+                Wrong: -2 Cards
               </span>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function BingoSetup({
           {/* Stadium Scoreboard Record Strip */}
           <div className="overflow-hidden rounded-xl border border-[#D8D5CC] dark:border-[#2A303A]">
             <div className="bg-[#14532D] dark:bg-[#0F2E1E] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
-              Your Bingo Record
+              {winMode === 'full-house' ? 'Full House' : 'Line Bingo'} Record
             </div>
             <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70">
               {[

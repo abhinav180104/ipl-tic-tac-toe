@@ -23,34 +23,49 @@ export const BINGO_LINES = [
 ];
 
 export const DEFAULT_DECK_SIZE = 40;
+export const WRONG_GUESS_EXTRA_BURN = 1;
 export const BINGO_STATS_STORAGE_KEY = 'ipl-bingo-stats';
 
-const DEFAULT_STATS = {
+const EMPTY_MODE_STATS = {
   wins: 0,
   losses: 0,
   streak: 0,
   bestRemaining: null,
 };
 
+function normalizeModeStats(raw) {
+  return {
+    wins: Number.isFinite(raw?.wins) ? raw.wins : 0,
+    losses: Number.isFinite(raw?.losses) ? raw.losses : 0,
+    streak: Number.isFinite(raw?.streak) ? raw.streak : 0,
+    bestRemaining: typeof raw?.bestRemaining === 'number' ? raw.bestRemaining : null,
+  };
+}
+
+function emptyAllStats() {
+  return {
+    'full-house': { ...EMPTY_MODE_STATS },
+    line: { ...EMPTY_MODE_STATS },
+  };
+}
+
 const FULL_HOUSE_INDICES = Array.from({ length: 16 }, (_, i) => i);
 
 export function loadBingoStats() {
   if (typeof localStorage === 'undefined') {
-    return { ...DEFAULT_STATS };
+    return emptyAllStats();
   }
   try {
     const raw = localStorage.getItem(BINGO_STATS_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_STATS };
+    if (!raw) return emptyAllStats();
     const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return emptyAllStats();
     return {
-      wins: Number.isFinite(parsed?.wins) ? parsed.wins : 0,
-      losses: Number.isFinite(parsed?.losses) ? parsed.losses : 0,
-      streak: Number.isFinite(parsed?.streak) ? parsed.streak : 0,
-      bestRemaining:
-        typeof parsed?.bestRemaining === 'number' ? parsed.bestRemaining : null,
+      'full-house': normalizeModeStats(parsed['full-house']),
+      line: normalizeModeStats(parsed.line),
     };
   } catch {
-    return { ...DEFAULT_STATS };
+    return emptyAllStats();
   }
 }
 
@@ -58,11 +73,8 @@ export function saveBingoStats(stats) {
   if (typeof localStorage === 'undefined') return;
   try {
     const normalized = {
-      wins: Number.isFinite(stats?.wins) ? stats.wins : 0,
-      losses: Number.isFinite(stats?.losses) ? stats.losses : 0,
-      streak: Number.isFinite(stats?.streak) ? stats.streak : 0,
-      bestRemaining:
-        typeof stats?.bestRemaining === 'number' ? stats.bestRemaining : null,
+      'full-house': normalizeModeStats(stats?.['full-house']),
+      line: normalizeModeStats(stats?.line),
     };
     localStorage.setItem(BINGO_STATS_STORAGE_KEY, JSON.stringify(normalized));
   } catch {
@@ -290,6 +302,7 @@ export function createInitialBingoState(
     claimed: Array(16).fill(null),
     wrongGuesses: 0,
     skippedCount: 0,
+    burnedCards: 0,
     status: 'playing',
     winningLine: null,
   };
@@ -363,15 +376,24 @@ export function applyBingoClaim(state, tileIndex) {
     };
   }
 
-  const nextStatus = nextDeckIndex >= state.deck.length ? 'lost' : 'playing';
+  const wrongDeckIndex = Math.min(
+    state.deck.length,
+    state.deckIndex + 1 + WRONG_GUESS_EXTRA_BURN
+  );
+  const actualExtraBurned = Math.max(0, wrongDeckIndex - state.deckIndex - 1);
+  const nextStatus = wrongDeckIndex >= state.deck.length ? 'lost' : 'playing';
   return {
     state: {
       ...state,
-      deckIndex: nextDeckIndex,
+      deckIndex: wrongDeckIndex,
       wrongGuesses: state.wrongGuesses + 1,
+      burnedCards: (state.burnedCards || 0) + actualExtraBurned,
       status: nextStatus,
     },
     outcome: 'wrong',
+    extraBurned: actualExtraBurned,
+    burnedPlayer:
+      actualExtraBurned > 0 ? state.deck[state.deckIndex + 1] || null : null,
     player: currentPlayer,
   };
 }

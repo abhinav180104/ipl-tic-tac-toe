@@ -28,6 +28,8 @@ export default function BingoPlayerCard({
   totalDeck,
   wrongGuesses,
   skippedCount,
+  burnedCards = 0,
+  burnedFlash = false,
   timerEnabled,
   timeLeft,
   timerDuration,
@@ -58,13 +60,23 @@ export default function BingoPlayerCard({
           <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100 tabular-nums">
             {remainingCount} left
           </span>
+          {burnedFlash && (
+            <span className="animate-pop rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+              -2 Cards
+            </span>
+          )}
         </div>
 
-        <div className="flex items-center gap-2.5 text-[11px] font-semibold">
+        <div className="flex items-center gap-2 text-[11px] font-semibold">
           <span className="inline-flex items-center gap-1 rounded bg-black/25 px-2 py-0.5 text-red-200 tabular-nums">
             <AlertCircle className="h-3 w-3" />
             {wrongGuesses} Wrong
           </span>
+          {burnedCards > 0 && (
+            <span className="rounded bg-red-600/40 px-2 py-0.5 text-red-100 tabular-nums">
+              {burnedCards} Burned
+            </span>
+          )}
           {skippedCount > 0 && (
             <span className="rounded bg-black/20 px-2 py-0.5 text-emerald-100/90 tabular-nums">
               {skippedCount} Skipped
@@ -84,15 +96,20 @@ export default function BingoPlayerCard({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onSkip}
-          disabled={disabled || !currentPlayer}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 transition hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-200/60 dark:hover:bg-[#1F252E] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-        >
-          <SkipForward className="h-3.5 w-3.5" />
-          Skip Player
-        </button>
+        <div className="flex flex-col items-stretch sm:items-end gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={onSkip}
+            disabled={disabled || !currentPlayer}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 transition hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-200/60 dark:hover:bg-[#1F252E] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <SkipForward className="h-3.5 w-3.5" />
+            Skip Player
+          </button>
+          <span className="text-center sm:text-right text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+            Skip: -1 · Wrong: -2 cards
+          </span>
+        </div>
       </div>
 
       {/* Optional 15s shot clock bar */}

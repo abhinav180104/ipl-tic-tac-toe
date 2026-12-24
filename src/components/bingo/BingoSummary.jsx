@@ -96,7 +96,11 @@ export default function BingoSummary({
 
         <div className="p-4 sm:p-5 space-y-4">
           {/* Scoreboard Stats */}
-          <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] overflow-hidden rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70">
+          <div className="overflow-hidden rounded-xl border border-[#D8D5CC] dark:border-[#2A303A]">
+            <div className="bg-[#F6F5F0] dark:bg-[#0F1216] border-b border-[#D8D5CC] dark:border-[#2A303A] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              {winMode === 'full-house' ? 'Full House' : 'Line Bingo'} Record
+            </div>
+            <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70">
             {[
               { label: 'Wins', value: safeStats.wins, color: 'text-[#166534] dark:text-emerald-400' },
               { label: 'Losses', value: safeStats.losses, color: 'text-[#B91C1C] dark:text-red-400' },
@@ -116,6 +120,7 @@ export default function BingoSummary({
                 </div>
               </div>
             ))}
+            </div>
           </div>
 
           {/* Action buttons */}

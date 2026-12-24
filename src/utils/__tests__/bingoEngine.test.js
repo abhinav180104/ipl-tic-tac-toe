@@ -31,10 +31,18 @@ describe('bingoEngine', () => {
 
     it('loadBingoStats returns defaults when localStorage is unavailable or empty', () => {
       expect(loadBingoStats()).toEqual({
-        wins: 0,
-        losses: 0,
-        streak: 0,
-        bestRemaining: null,
+        'full-house': {
+          wins: 0,
+          losses: 0,
+          streak: 0,
+          bestRemaining: null,
+        },
+        line: {
+          wins: 0,
+          losses: 0,
+          streak: 0,
+          bestRemaining: null,
+        },
       });
     });
 
@@ -190,9 +198,19 @@ describe('bingoEngine', () => {
       expect(rDupPlayer.outcome).toBe('ignored');
     });
 
-    it('handles wrong guess and deck-empty loss', () => {
-      const s0 = makeControlledState({ deckSize: 1 });
-      const r = applyBingoClaim(s0, 15);
+    it('handles wrong guess with 1 extra card burn and deck-empty loss', () => {
+      const s0 = makeControlledState({ deckSize: 4 });
+      const r1 = applyBingoClaim(s0, 15);
+      expect(r1.outcome).toBe('wrong');
+      expect(r1.extraBurned).toBe(1);
+      expect(r1.state.wrongGuesses).toBe(1);
+      expect(r1.state.burnedCards).toBe(1);
+      expect(r1.state.deckIndex).toBe(2);
+      expect(r1.state.status).toBe('playing');
+
+      // Clamps cleanly on final card
+      const sEnd = makeControlledState({ deckSize: 1 });
+      const r = applyBingoClaim(sEnd, 15);
       expect(r.outcome).toBe('wrong');
       expect(r.state.wrongGuesses).toBe(1);
       expect(r.state.deckIndex).toBe(1);

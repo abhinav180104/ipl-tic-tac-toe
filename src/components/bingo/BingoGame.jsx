@@ -25,43 +25,56 @@ export default function BingoGame({ players, onBackToHub }) {
   const [stats, setStats] = useState(() => loadBingoStats());
   const [shakingTile, setShakingTile] = useState(null);
   const [lastClaimedTile, setLastClaimedTile] = useState(null);
+  const [burnedFlash, setBurnedFlash] = useState(false);
   const [toast, setToast] = useState(null);
   const [revealMode, setRevealMode] = useState(false);
   const [revealTileIndex, setRevealTileIndex] = useState(null);
 
   const shakeTimeoutRef = useRef(null);
+  const burnTimeoutRef = useRef(null);
   const toastTimeoutRef = useRef(null);
 
-  const showToast = useCallback((message, tone = 'info') => {
+  const showToast = useCallback((message, tone = 'info', duration = 1800) => {
     setToast({ message, tone });
     if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
     toastTimeoutRef.current = setTimeout(() => {
       setToast(null);
-    }, 1800);
+    }, duration);
   }, []);
 
   useEffect(() => {
     return () => {
       if (shakeTimeoutRef.current) clearTimeout(shakeTimeoutRef.current);
+      if (burnTimeoutRef.current) clearTimeout(burnTimeoutRef.current);
       if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
     };
   }, []);
 
   const recordOutcome = useCallback((nextState) => {
     if (nextState.status !== 'won' && nextState.status !== 'lost') return;
+    const modeKey = nextState.winMode === 'line' ? 'line' : 'full-house';
     const remaining = Math.max(0, nextState.deck.length - nextState.deckIndex);
 
     setStats((prev) => {
+      const curr = prev?.[modeKey] || {
+        wins: 0,
+        losses: 0,
+        streak: 0,
+        bestRemaining: null,
+      };
       const updated = {
-        wins: prev.wins + (nextState.status === 'won' ? 1 : 0),
-        losses: prev.losses + (nextState.status === 'lost' ? 1 : 0),
-        streak: nextState.status === 'won' ? prev.streak + 1 : 0,
-        bestRemaining:
-          nextState.status === 'won'
-            ? prev.bestRemaining === null
-              ? remaining
-              : Math.max(prev.bestRemaining, remaining)
-            : prev.bestRemaining,
+        ...prev,
+        [modeKey]: {
+          wins: curr.wins + (nextState.status === 'won' ? 1 : 0),
+          losses: curr.losses + (nextState.status === 'lost' ? 1 : 0),
+          streak: nextState.status === 'won' ? curr.streak + 1 : 0,
+          bestRemaining:
+            nextState.status === 'won'
+              ? curr.bestRemaining === null
+                ? remaining
+                : Math.max(curr.bestRemaining, remaining)
+              : curr.bestRemaining,
+        },
       };
       saveBingoStats(updated);
       return updated;
@@ -160,7 +173,18 @@ export default function BingoGame({ players, onBackToHub }) {
         setBingoState(result.state);
         setShakingTile(tileIndex);
         setTimeLeft(activeDuration);
-        showToast('Not a match — player discarded', 'error');
+        if (result.extraBurned > 0) {
+          setBurnedFlash(true);
+          if (burnTimeoutRef.current) clearTimeout(burnTimeoutRef.current);
+          burnTimeoutRef.current = setTimeout(() => setBurnedFlash(false), 1800);
+        }
+        showToast(
+          result.burnedPlayer
+            ? `Wrong! Discarded ${result.player?.name || 'player'} + burned ${result.burnedPlayer.name} (-2 cards)`
+            : `Wrong! Discarded ${result.player?.name || 'player'} (-1 card)`,
+          'error',
+          3400
+        );
         if (shakeTimeoutRef.current) clearTimeout(shakeTimeoutRef.current);
         shakeTimeoutRef.current = setTimeout(() => setShakingTile(null), 380);
         if (result.state.status !== 'playing') {
@@ -180,7 +204,7 @@ export default function BingoGame({ players, onBackToHub }) {
         onWinModeChange={setWinMode}
         timerDuration={timerDuration}
         onTimerDurationChange={setTimerDuration}
-        stats={stats}
+        stats={stats[winMode]}
         onStart={startNewGame}
         onBackToHub={onBackToHub}
       />
@@ -299,6 +323,8 @@ export default function BingoGame({ players, onBackToHub }) {
           totalDeck={bingoState.deck.length}
           wrongGuesses={bingoState.wrongGuesses}
           skippedCount={bingoState.skippedCount}
+          burnedCards={bingoState.burnedCards || 0}
+          burnedFlash={burnedFlash}
           timerEnabled={timerEnabled}
           timeLeft={timeLeft}
           timerDuration={activeDuration}
@@ -312,7 +338,9 @@ export default function BingoGame({ players, onBackToHub }) {
           remainingCount={remainingCount}
           wrongGuesses={bingoState.wrongGuesses}
           skippedCount={bingoState.skippedCount}
-          stats={stats}
+          burnedCards={bingoState.burnedCards || 0}
+          burnedFlash={burnedFlash}
+          stats={stats[bingoState.winMode]}
           revealMode={revealMode}
           onToggleReveal={() => {
             setRevealMode((prev) => {
