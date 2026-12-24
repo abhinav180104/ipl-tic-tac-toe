@@ -1,11 +1,18 @@
 import {
   ArrowLeft,
+  Infinity as InfinityIcon,
   Layers,
   Play,
   Timer,
-  TimerOff,
   Trophy,
 } from 'lucide-react';
+
+const TIMER_STOPS = [
+  { value: 15, label: '15s' },
+  { value: 30, label: '30s' },
+  { value: 45, label: '45s' },
+  { value: null, label: '∞' },
+];
 
 const PRESET_OPTIONS = [
   {
@@ -43,12 +50,18 @@ export default function BingoSetup({
   onPresetChange,
   winMode,
   onWinModeChange,
-  timerEnabled,
-  onToggleTimer,
+  timerDuration,
+  onTimerDurationChange,
   stats,
   onStart,
   onBackToHub,
 }) {
+  const stopIndex = Math.max(
+    0,
+    TIMER_STOPS.findIndex((s) => s.value === timerDuration)
+  );
+  const currentStop = TIMER_STOPS[stopIndex];
+  const isUnlimited = timerDuration === null;
   const safeStats = {
     wins: stats?.wins ?? 0,
     losses: stats?.losses ?? 0,
@@ -204,49 +217,80 @@ export default function BingoSetup({
             </div>
           </div>
 
-          {/* 15s Shot Clock toggle */}
-          <div className="flex items-center justify-between gap-4 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70 px-4 py-3">
-            <div className="flex items-center gap-3">
-              <div
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
-                  timerEnabled
-                    ? 'border-[#B91C1C]/30 dark:border-red-500/40 bg-red-50 dark:bg-red-950/40 text-[#B91C1C] dark:text-red-300'
-                    : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-500 dark:text-slate-400'
+          {/* Shot Clock 4-stop slider */}
+          <div className="rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70 px-4 py-3.5 space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                    !isUnlimited
+                      ? 'border-[#B91C1C]/30 dark:border-red-500/40 bg-red-50 dark:bg-red-950/40 text-[#B91C1C] dark:text-red-300'
+                      : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  {isUnlimited ? (
+                    <InfinityIcon className="h-4 w-4" />
+                  ) : (
+                    <Timer className="h-4 w-4" />
+                  )}
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-slate-900 dark:text-white">
+                    Shot Clock
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    {isUnlimited
+                      ? 'No time limit per player'
+                      : `Auto-skips after ${timerDuration}s`}
+                  </div>
+                </div>
+              </div>
+
+              <span
+                className={`inline-flex min-w-[44px] items-center justify-center rounded-lg px-2.5 py-1 font-display text-base font-extrabold leading-none tabular-nums ${
+                  isUnlimited
+                    ? 'border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-700 dark:text-slate-300'
+                    : 'bg-[#B91C1C] dark:bg-red-600 text-white'
                 }`}
               >
-                {timerEnabled ? (
-                  <Timer className="h-4 w-4" />
-                ) : (
-                  <TimerOff className="h-4 w-4" />
-                )}
-              </div>
-              <div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
-                  15s Shot Clock
-                </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Auto-skips the current player when time hits 0
-                </div>
-              </div>
+                {currentStop.label}
+              </span>
             </div>
 
-            <button
-              type="button"
-              role="switch"
-              aria-checked={timerEnabled}
-              onClick={onToggleTimer}
-              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition cursor-pointer ${
-                timerEnabled
-                  ? 'bg-[#B91C1C] dark:bg-red-500'
-                  : 'bg-slate-300 dark:bg-slate-600'
-              }`}
-            >
-              <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition ${
-                  timerEnabled ? 'translate-x-6' : 'translate-x-1'
-                }`}
+            <div className="px-0.5">
+              <input
+                type="range"
+                min={0}
+                max={TIMER_STOPS.length - 1}
+                step={1}
+                value={stopIndex}
+                onChange={(e) => {
+                  const next = TIMER_STOPS[Number(e.target.value)];
+                  if (next) onTimerDurationChange(next.value);
+                }}
+                aria-label="Shot Clock Duration"
+                className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 accent-[#B91C1C] dark:accent-red-500 cursor-pointer"
               />
-            </button>
+              <div className="mt-1.5 flex items-center justify-between">
+                {TIMER_STOPS.map((stop, idx) => {
+                  const active = idx === stopIndex;
+                  return (
+                    <button
+                      key={stop.label}
+                      type="button"
+                      onClick={() => onTimerDurationChange(stop.value)}
+                      className={`min-w-[36px] rounded-md px-1.5 py-0.5 text-[11px] font-bold transition cursor-pointer ${
+                        active
+                          ? 'text-[#B91C1C] dark:text-red-400'
+                          : 'text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                      }`}
+                    >
+                      {stop.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Stadium Scoreboard Record Strip */}
