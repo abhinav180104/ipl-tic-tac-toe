@@ -6,23 +6,37 @@ import {
   ALL_CRITERIA,
 } from '../data/criteria.js';
 
-export const BINGO_LINES = [
-  // 4 rows
-  [0, 1, 2, 3],
-  [4, 5, 6, 7],
-  [8, 9, 10, 11],
-  [12, 13, 14, 15],
-  // 4 cols
-  [0, 4, 8, 12],
-  [1, 5, 9, 13],
-  [2, 6, 10, 14],
-  [3, 7, 11, 15],
-  // 2 diagonals
-  [0, 5, 10, 15],
-  [3, 6, 9, 12],
-];
+export const BINGO_DIFFICULTIES = {
+  easy: {
+    id: 'easy',
+    label: 'Easy',
+    description: '237 IPL stars · 48-card deck',
+    minMatches: 35,
+    deckSize: 48,
+    minMatchesPerTile: 3,
+    extraBurn: 1,
+  },
+  medium: {
+    id: 'medium',
+    label: 'Medium',
+    description: '389 regulars · 42-card deck',
+    minMatches: 15,
+    deckSize: 42,
+    minMatchesPerTile: 2,
+    extraBurn: 1,
+  },
+  hard: {
+    id: 'hard',
+    label: 'Hard',
+    description: 'All 808 players · 38-card deck',
+    minMatches: 0,
+    deckSize: 38,
+    minMatchesPerTile: 2,
+    extraBurn: 1,
+  },
+};
 
-export const DEFAULT_DECK_SIZE = 40;
+export const DEFAULT_DECK_SIZE = 42;
 export const WRONG_GUESS_EXTRA_BURN = 1;
 export const BINGO_STATS_STORAGE_KEY = 'ipl-bingo-stats';
 
@@ -44,8 +58,9 @@ function normalizeModeStats(raw) {
 
 function emptyAllStats() {
   return {
-    'full-house': { ...EMPTY_MODE_STATS },
-    line: { ...EMPTY_MODE_STATS },
+    easy: { ...EMPTY_MODE_STATS },
+    medium: { ...EMPTY_MODE_STATS },
+    hard: { ...EMPTY_MODE_STATS },
   };
 }
 
@@ -61,8 +76,9 @@ export function loadBingoStats() {
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return emptyAllStats();
     return {
-      'full-house': normalizeModeStats(parsed['full-house']),
-      line: normalizeModeStats(parsed.line),
+      easy: normalizeModeStats(parsed.easy),
+      medium: normalizeModeStats(parsed.medium),
+      hard: normalizeModeStats(parsed.hard),
     };
   } catch {
     return emptyAllStats();
@@ -73,8 +89,9 @@ export function saveBingoStats(stats) {
   if (typeof localStorage === 'undefined') return;
   try {
     const normalized = {
-      'full-house': normalizeModeStats(stats?.['full-house']),
-      line: normalizeModeStats(stats?.line),
+      easy: normalizeModeStats(stats?.easy),
+      medium: normalizeModeStats(stats?.medium),
+      hard: normalizeModeStats(stats?.hard),
     };
     localStorage.setItem(BINGO_STATS_STORAGE_KEY, JSON.stringify(normalized));
   } catch {
@@ -216,12 +233,20 @@ function buildDeckMatchesByTile(tiles, deck) {
 
 export function generateBingoBoardAndDeck(
   players,
-  { preset = 'mixed', deckSize = DEFAULT_DECK_SIZE, minMatchesPerTile = 2 } = {}
+  { preset = 'mixed', difficulty = 'medium', deckSize, minMatchesPerTile } = {}
 ) {
+  const cfg = BINGO_DIFFICULTIES[difficulty] || BINGO_DIFFICULTIES.medium;
+  const effectiveDeckSize = deckSize ?? cfg.deckSize;
+  const effectiveMinMatches = minMatchesPerTile ?? cfg.minMatchesPerTile;
+  const filteredPool = players.filter((p) => (p.matches || 0) >= cfg.minMatches);
+  const playerPool = filteredPool.length >= effectiveDeckSize ? filteredPool : players;
   const maxAttempts = 25;
 
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    const tiles = selectTiles(players, preset, minMatchesPerTile);
+    let tiles = selectTiles(playerPool, preset, effectiveMinMatches);
+    if (tiles.length !== 16) {
+      tiles = selectTiles(playerPool, preset, Math.min(2, effectiveMinMatches));
+    }
     if (tiles.length !== 16) continue;
 
     const chosenPlayers = [];
@@ -231,26 +256,32 @@ export function generateBingoBoardAndDeck(
     const tileOrder = [...tiles]
       .map((tile) => ({
         tile,
-        pool: players.filter((p) => tile.match(p)),
+        pool: playerPool.filter((p) => tile.match(p)),
       }))
       .sort((a, b) => a.pool.length - b.pool.length);
 
     let solvable = true;
     for (const { tile, pool } of tileOrder) {
+      const targetForTile = Math.min(effectiveMinMatches, pool.length);
+      if (targetForTile < 2) {
+        solvable = false;
+        break;
+      }
+
       // Reuse already-picked players that match this tile first
       let matchCount = chosenPlayers.filter((p) => tile.match(p)).length;
-      if (matchCount >= minMatchesPerTile) continue;
+      if (matchCount >= targetForTile) continue;
 
       const available = shuffle(pool.filter((p) => !chosenIds.has(p.id)));
       for (const candidate of available) {
-        if (matchCount >= minMatchesPerTile) break;
-        if (chosenPlayers.length >= deckSize) break;
+        if (matchCount >= targetForTile) break;
+        if (chosenPlayers.length >= effectiveDeckSize) break;
         chosenPlayers.push(candidate);
         chosenIds.add(candidate.id);
         matchCount++;
       }
 
-      if (matchCount < minMatchesPerTile) {
+      if (matchCount < targetForTile) {
         solvable = false;
         break;
       }
@@ -259,9 +290,9 @@ export function generateBingoBoardAndDeck(
     if (!solvable) continue;
 
     // Fill remaining deck slots with random unique players
-    const fillers = shuffle(players.filter((p) => !chosenIds.has(p.id)));
+    const fillers = shuffle(playerPool.filter((p) => !chosenIds.has(p.id)));
     for (const p of fillers) {
-      if (chosenPlayers.length >= deckSize) break;
+      if (chosenPlayers.length >= effectiveDeckSize) break;
       chosenPlayers.push(p);
       chosenIds.add(p.id);
     }
@@ -269,9 +300,9 @@ export function generateBingoBoardAndDeck(
     const deck = shuffle(chosenPlayers);
     const deckMatchesByTile = buildDeckMatchesByTile(tiles, deck);
 
-    // Final verification: every tile has >= minMatchesPerTile in deck
+    // Final verification: every tile has >= 2 matches in deck
     const allCovered = tiles.every(
-      (t) => (deckMatchesByTile[t.id]?.length || 0) >= minMatchesPerTile
+      (t) => (deckMatchesByTile[t.id]?.length || 0) >= 2
     );
     if (allCovered) {
       return { tiles, deck, deckMatchesByTile };
@@ -279,22 +310,22 @@ export function generateBingoBoardAndDeck(
   }
 
   throw new Error(
-    `Unable to generate solvable bingo board for preset "${preset}"`
+    `Unable to generate solvable bingo board for preset "${preset}" and difficulty "${difficulty}"`
   );
 }
 
 export function createInitialBingoState(
   players,
-  { preset = 'mixed', winMode = 'line', deckSize = DEFAULT_DECK_SIZE } = {}
+  { preset = 'mixed', difficulty = 'medium', deckSize } = {}
 ) {
   const { tiles, deck, deckMatchesByTile } = generateBingoBoardAndDeck(
     players,
-    { preset, deckSize }
+    { preset, difficulty, deckSize }
   );
 
   return {
     preset,
-    winMode,
+    difficulty,
     tiles,
     deck,
     deckMatchesByTile,
@@ -308,19 +339,10 @@ export function createInitialBingoState(
   };
 }
 
-export function checkBingoWin(claimed, winMode = 'line') {
-  if (winMode === 'full-house') {
-    return claimed.length === 16 && claimed.every(Boolean)
-      ? [...FULL_HOUSE_INDICES]
-      : null;
-  }
-
-  for (const line of BINGO_LINES) {
-    if (line.every((idx) => Boolean(claimed[idx]))) {
-      return line;
-    }
-  }
-  return null;
+export function checkBingoWin(claimed) {
+  return claimed.length === 16 && claimed.every(Boolean)
+    ? [...FULL_HOUSE_INDICES]
+    : null;
 }
 
 export function applyBingoClaim(state, tileIndex) {
@@ -354,7 +376,7 @@ export function applyBingoClaim(state, tileIndex) {
   if (tile.match(currentPlayer)) {
     const nextClaimed = [...state.claimed];
     nextClaimed[tileIndex] = { player: currentPlayer };
-    const winningLine = checkBingoWin(nextClaimed, state.winMode);
+    const winningLine = checkBingoWin(nextClaimed);
 
     let nextStatus = 'playing';
     if (winningLine) {

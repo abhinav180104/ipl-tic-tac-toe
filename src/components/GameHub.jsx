@@ -103,7 +103,7 @@ export default function GameHub({ onSelectGame }) {
               IPL Bingo
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Draw from a 40-player deck to complete <span className="font-semibold text-slate-800 dark:text-slate-200">Line Bingo</span> &amp; <span className="font-semibold text-slate-800 dark:text-slate-200">Full House</span>, with an optional 15s timer.
+              Match randomly drawn cricketers to fill all 16 tiles across <span className="font-semibold text-slate-800 dark:text-slate-200">Easy</span>, <span className="font-semibold text-slate-800 dark:text-slate-200">Medium</span>, and <span className="font-semibold text-slate-800 dark:text-slate-200">Hard</span> difficulties.
             </p>
           </div>
 

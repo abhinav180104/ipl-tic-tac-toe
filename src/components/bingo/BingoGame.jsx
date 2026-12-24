@@ -16,7 +16,7 @@ import BingoSummary from './BingoSummary.jsx';
 export default function BingoGame({ players, onBackToHub }) {
   const [phase, setPhase] = useState('setup');
   const [preset, setPreset] = useState('mixed');
-  const [winMode, setWinMode] = useState('full-house');
+  const [difficulty, setDifficulty] = useState('medium');
   const [timerDuration, setTimerDuration] = useState(15); // 15 | 30 | 45 | null
   const timerEnabled = timerDuration !== null;
   const activeDuration = timerDuration ?? 15;
@@ -52,7 +52,7 @@ export default function BingoGame({ players, onBackToHub }) {
 
   const recordOutcome = useCallback((nextState) => {
     if (nextState.status !== 'won' && nextState.status !== 'lost') return;
-    const modeKey = nextState.winMode === 'line' ? 'line' : 'full-house';
+    const modeKey = nextState.difficulty || 'medium';
     const remaining = Math.max(0, nextState.deck.length - nextState.deckIndex);
 
     setStats((prev) => {
@@ -84,8 +84,7 @@ export default function BingoGame({ players, onBackToHub }) {
   const startNewGame = useCallback(() => {
     const initial = createInitialBingoState(players, {
       preset,
-      winMode,
-      deckSize: DEFAULT_DECK_SIZE,
+      difficulty,
     });
     setBingoState(initial);
     setPhase('ready');
@@ -95,7 +94,7 @@ export default function BingoGame({ players, onBackToHub }) {
     setToast(null);
     setRevealMode(false);
     setRevealTileIndex(null);
-  }, [players, preset, winMode, activeDuration]);
+  }, [players, preset, difficulty, activeDuration]);
 
   const handleSkip = useCallback(() => {
     if (!bingoState || bingoState.status !== 'playing') return;
@@ -200,11 +199,11 @@ export default function BingoGame({ players, onBackToHub }) {
       <BingoSetup
         preset={preset}
         onPresetChange={setPreset}
-        winMode={winMode}
-        onWinModeChange={setWinMode}
+        difficulty={difficulty}
+        onDifficultyChange={setDifficulty}
         timerDuration={timerDuration}
         onTimerDurationChange={setTimerDuration}
-        stats={stats[winMode]}
+        stats={stats[difficulty]}
         onStart={startNewGame}
         onBackToHub={onBackToHub}
       />
@@ -334,13 +333,11 @@ export default function BingoGame({ players, onBackToHub }) {
       ) : (
         <BingoSummary
           status={phase === 'ready' ? 'ready' : bingoState.status}
-          winMode={bingoState.winMode}
+          difficulty={bingoState.difficulty}
           remainingCount={remainingCount}
           wrongGuesses={bingoState.wrongGuesses}
           skippedCount={bingoState.skippedCount}
-          burnedCards={bingoState.burnedCards || 0}
-          burnedFlash={burnedFlash}
-          stats={stats[bingoState.winMode]}
+          stats={stats[bingoState.difficulty]}
           revealMode={revealMode}
           onToggleReveal={() => {
             setRevealMode((prev) => {

@@ -66,10 +66,10 @@ export default function HowToPlayModal({ isOpen, onClose }) {
                 <strong className="text-slate-900 dark:text-white">Hidden Team Info:</strong> Player cards hide franchise and stat clues — rely on your IPL memory!
               </li>
               <li>
-                <strong className="text-slate-900 dark:text-white">Skip / 15s Timer:</strong> Skip a player if they don&apos;t match any square, or enable the optional 15-second turn timer for an extra challenge.
+                <strong className="text-slate-900 dark:text-white">Skip vs Wrong Guess:</strong> Skipping discards 1 card safely. A wrong guess discards the player <strong className="text-slate-900 dark:text-white">plus burns 1 extra card</strong> (-2 cards total).
               </li>
               <li>
-                <strong className="text-slate-900 dark:text-white">Line Bingo &amp; Full House:</strong> Complete any row, column, or diagonal for a <span className="font-semibold">Line Bingo</span>, or stamp all 16 squares for a <span className="font-semibold">Full House</span>.
+                <strong className="text-slate-900 dark:text-white">Difficulty &amp; Shot Clock:</strong> Choose <span className="font-semibold">Easy</span> (48-card star pool), <span className="font-semibold">Medium</span> (42-card regulars), or <span className="font-semibold">Hard</span> (38-card full archive) to complete a <span className="font-semibold">Full House</span>.
               </li>
               <li>
                 <strong className="text-slate-900 dark:text-white">Reveal Matching Players:</strong> After the game ends, inspect which players in the deck could have matched any square.

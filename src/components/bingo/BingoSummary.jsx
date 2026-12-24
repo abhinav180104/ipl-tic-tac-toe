@@ -26,7 +26,7 @@ function getAwardBadges(player) {
 
 export default function BingoSummary({
   status,
-  winMode,
+  difficulty = 'medium',
   remainingCount,
   wrongGuesses,
   skippedCount,
@@ -41,6 +41,8 @@ export default function BingoSummary({
   onCloseReveal,
 }) {
   const isWon = status === 'won';
+  const difficultyLabel =
+    difficulty === 'easy' ? 'Easy' : difficulty === 'hard' ? 'Hard' : 'Medium';
   const safeStats = {
     wins: stats?.wins ?? 0,
     losses: stats?.losses ?? 0,
@@ -79,11 +81,7 @@ export default function BingoSummary({
             </div>
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-none tracking-tight text-white">
-                {isWon
-                  ? winMode === 'full-house'
-                    ? 'Full House!'
-                    : 'Bingo!'
-                  : 'All Out — Deck Empty'}
+                {isWon ? 'Full House!' : 'All Out — Deck Empty'}
               </h2>
               <p className="mt-1 text-xs text-white/85">
                 {isWon
@@ -98,7 +96,7 @@ export default function BingoSummary({
           {/* Scoreboard Stats */}
           <div className="overflow-hidden rounded-xl border border-[#D8D5CC] dark:border-[#2A303A]">
             <div className="bg-[#F6F5F0] dark:bg-[#0F1216] border-b border-[#D8D5CC] dark:border-[#2A303A] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              {winMode === 'full-house' ? 'Full House' : 'Line Bingo'} Record
+              {difficultyLabel} Record
             </div>
             <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70">
             {[

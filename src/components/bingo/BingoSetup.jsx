@@ -32,30 +32,44 @@ const PRESET_OPTIONS = [
   },
 ];
 
-const WIN_MODE_OPTIONS = [
+import { BINGO_DIFFICULTIES } from '../../utils/bingoEngine.js';
+
+const DIFFICULTY_OPTIONS = [
   {
-    id: 'full-house',
-    label: 'Full House',
-    description: 'Claim all 16 tiles on the board',
+    id: 'easy',
+    ...BINGO_DIFFICULTIES.easy,
+    activeClass:
+      'border-[#166534] dark:border-emerald-500 border-t-[#166534] dark:border-t-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40',
+    labelClass: 'text-[#14532D] dark:text-emerald-300',
   },
   {
-    id: 'line',
-    label: 'Line Bingo',
-    description: 'Any 4 in a row, column, or diagonal',
+    id: 'medium',
+    ...BINGO_DIFFICULTIES.medium,
+    activeClass:
+      'border-[#B45309] dark:border-amber-500 border-t-[#B45309] dark:border-t-amber-400 bg-amber-50/70 dark:bg-amber-950/35',
+    labelClass: 'text-[#92400E] dark:text-amber-300',
+  },
+  {
+    id: 'hard',
+    ...BINGO_DIFFICULTIES.hard,
+    activeClass:
+      'border-[#B91C1C] dark:border-red-500 border-t-[#B91C1C] dark:border-t-red-400 bg-red-50/70 dark:bg-red-950/35',
+    labelClass: 'text-[#991B1B] dark:text-red-300',
   },
 ];
 
 export default function BingoSetup({
   preset,
   onPresetChange,
-  winMode,
-  onWinModeChange,
+  difficulty,
+  onDifficultyChange,
   timerDuration,
   onTimerDurationChange,
   stats,
   onStart,
   onBackToHub,
 }) {
+  const activeDifficulty = BINGO_DIFFICULTIES[difficulty] || BINGO_DIFFICULTIES.medium;
   const stopIndex = Math.max(
     0,
     TIMER_STOPS.findIndex((s) => s.value === timerDuration)
@@ -123,14 +137,17 @@ export default function BingoSetup({
               IPL Bingo
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed">
-              One cricketer at a time from a 40-player deck. Scan the pitch, match them to a square, and complete your innings before the deck runs dry.
+              One cricketer at a time from a {activeDifficulty.deckSize}-player deck. Scan the pitch, match them to a square, and complete your innings before the deck runs dry.
             </p>
 
-            <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-100">
-              <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
-                40-Player Deck
+            <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+              <span className="rounded-md bg-emerald-500/25 border border-emerald-300/35 px-2.5 py-1 text-emerald-50">
+                {activeDifficulty.deckSize}-Player Deck
               </span>
-              <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
+              <span className="rounded-md bg-amber-500/30 border border-amber-300/35 px-2.5 py-1 text-amber-50">
+                Full House · 16 Tiles
+              </span>
+              <span className="rounded-md bg-sky-500/25 border border-sky-300/35 px-2.5 py-1 text-sky-50">
                 Skip: -1 Card
               </span>
               <span className="rounded-md bg-red-600/40 border border-red-300/35 px-2.5 py-1 text-red-50">
@@ -179,30 +196,30 @@ export default function BingoSetup({
             </div>
           </div>
 
-          {/* Win mode toggle */}
+          {/* Difficulty selector */}
           <div>
             <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <Trophy className="h-3.5 w-3.5 text-[#B45309] dark:text-amber-400" />
-              Win Mode
+              Difficulty
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              {WIN_MODE_OPTIONS.map((option) => {
-                const active = winMode === option.id;
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {DIFFICULTY_OPTIONS.map((option) => {
+                const active = difficulty === option.id;
                 return (
                   <button
                     key={option.id}
                     type="button"
-                    onClick={() => onWinModeChange(option.id)}
+                    onClick={() => onDifficultyChange(option.id)}
                     className={`rounded-xl border border-t-[3px] p-3 text-left transition cursor-pointer ${
                       active
-                        ? 'border-[#B45309] dark:border-amber-500 border-t-[#B45309] dark:border-t-amber-400 bg-amber-50/70 dark:bg-amber-950/35'
+                        ? option.activeClass
                         : 'border-[#D8D5CC] dark:border-[#2A303A] border-t-transparent bg-[#F6F5F0]/60 dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-500'
                     }`}
                   >
                     <div
                       className={`text-sm font-bold ${
                         active
-                          ? 'text-[#92400E] dark:text-amber-300'
+                          ? option.labelClass
                           : 'text-slate-900 dark:text-white'
                       }`}
                     >
@@ -296,7 +313,7 @@ export default function BingoSetup({
           {/* Stadium Scoreboard Record Strip */}
           <div className="overflow-hidden rounded-xl border border-[#D8D5CC] dark:border-[#2A303A]">
             <div className="bg-[#14532D] dark:bg-[#0F2E1E] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
-              {winMode === 'full-house' ? 'Full House' : 'Line Bingo'} Record
+              {activeDifficulty.label} Record
             </div>
             <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70">
               {[
