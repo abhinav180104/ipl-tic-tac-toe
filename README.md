@@ -1,6 +1,6 @@
-# IPL Games — IPL Grid & IPL Bingo
+# IPL Games — Grid, Bingo, Tenable & Contexto
 
-A responsive cricket trivia web app featuring **two standalone IPL games** sharing a single dataset (updated through **IPL 2026**), franchise crests, Light & Dark themes, and an editorial cricket-ground aesthetic.
+A responsive cricket trivia web app featuring **four standalone IPL games** sharing a single dataset (updated through **IPL 2026**), franchise crests, Light & Dark themes, a desktop left sidebar / mobile slide-out drawer switcher, and an editorial cricket-ground aesthetic.
 
 **Live Demo:** https://abhinav180104.github.io/ipl-tic-tac-toe/
 
@@ -16,17 +16,29 @@ Claim squares on a 3×3 grid by naming an IPL cricketer who matches both the int
 - **Solo Grid**: Fill all 9 squares within 9 or 12 guesses.
 
 ### 2. IPL Bingo (4×4 Card Matching)
-Match a stream of randomly drawn IPL cricketers to a 4×4 grid of 16 unique condition tiles:
-- **Guaranteed Solvable**: Every 4×4 board (`Mixed`, `All Teams`, or `Active Teams Only`) comes with a shuffled **40-unique-player deck** where every tile matches at least 2 players in the deck.
-- **Pre-Draw Board Preview**: Scan all 16 tiles first (**Shuffle Board** if you want a fresh layout), then click **Draw First Player** to start the deck and timer.
-- **Hint-Free Player Card**: Shows only the cricketer's full name and deck progress (no teams, nationality, stats, or awards revealed).
-- **Win Modes**: Toggle between **Line Bingo** (first 4-in-a-row) and **Full House** (all 16 tiles filled).
-- **Controls & Stats**: Skip Player button, optional **15s shot clock** (auto-skips on timeout), separate `localStorage` stats (`Wins`, `Losses`, `Streak`, `Best Cards Left`), and post-game **Reveal Matching Players** modal.
+Match a stream of randomly drawn IPL cricketers to fill all 16 tiles (**Full House**) on a 4×4 grid:
+- **Difficulty Tiers**: **Easy** (48-card star pool), **Medium** (42-card regulars), and **Hard** (38-card full archive).
+- **Guaranteed Solvable**: Every 4×4 board (`Mixed`, `All Teams`, or `Active Teams Only`) guarantees every tile matches multiple players in the deck.
+- **Pre-Draw Board Preview**: Inspect all 16 tiles first (**Shuffle Board** for a fresh layout), then click **Draw First Player** to start.
+- **Risk/Reward & Shot Clock**: **Skip** safely discards 1 card, while a **Wrong Guess** burns **-2 cards** total. Includes a 4-stop Shot Clock slider (`15s` / `30s` / `45s` / `∞`).
+- **Separate Stats & Reveal**: Per-difficulty `localStorage` records (`Wins`, `Losses`, `Streak`, `Best Cards Left`) and post-game **Reveal Matching Players** modal.
+
+### 3. IPL Tenable (Top-10 Trivia · 3 Wickets)
+Test your IPL memory across **45 tie-free ranked Top-10 lists**:
+- **Categories**: **All-Time Records** (7), **Country Leaders** (18), and **Franchise Alumni** (20).
+- **3 Wickets (Lives)**: Guess players in the Top 10 before losing all 3 wickets; duplicate guesses never cost a wicket.
+- **Progress Tracking**: Fuzzy autocomplete without spoilers, Give Up / Replay / Next Puzzle controls, and `localStorage` completion tracking.
+
+### 4. IPL Contexto (Similarity Hunt · 3 Tiers)
+A *Contextinho*-inspired IPL player guessing game where you hunt down the secret cricketer (**Rank `#1`**) with unlimited guesses:
+- **3 Difficulty Pools**: **Superstars** (`85+ matches` or Orange/Purple Cap / MVP winner, 119 players), **Stars** (`35+ matches`, 237 players), and **Hard** (`15+ matches`, 389 players). All 808 players remain guessable in every tier.
+- **Teammate & Era Similarity Ranking**: Ranks all 808 players `#1..#808` using direct **teammate seasons** (`TEAM:YEAR`), shared franchises, active era overlap, IDF-weighted nationality, playing role (`Batter` / `Bowler` / `All-Rounder`), and career stats/awards.
+- **Temperature Bars & Hints**: Color-coded proximity feedback (*Scorching / Hot / Warm / Cool / Cold*), a **Hint** button that reveals a player ranked halfway closer to `#1` (`x/2` or `(x+1)/2`), inline Rules toggle, emoji **Share** summary, and post-game **Top 15 Closest Cricketers** reveal.
 
 ---
 
 ## Shared Criteria & Dataset
-Data is updated through **IPL 2026** (808 deduplicated players enriched via [Cricsheet](https://cricsheet.org/) and [Wikidata](https://www.wikidata.org/), with full-name and short-name fuzzy search aliases):
+Data is updated through **IPL 2026** (**808 deduplicated players** from 1,243 [Cricsheet](https://cricsheet.org/) matches, enriched with [Wikidata](https://www.wikidata.org/) full names, `firstSeason`, `lastSeason`, `teamSeasons`, and fuzzy search aliases):
 - **15 IPL Franchises**: 10 active (`CSK`, `MI`, `RCB`, `KKR`, `SRH`, `RR`, `DC`, `PBKS`, `GT`, `LSG`) + 5 classic/defunct (`DCH`, `PWI`, `KTK`, `RPS`, `GL`).
 - **8 Nationalities**: `India`, `Australia`, `England`, `South Africa`, `West Indies`, `New Zealand`, `Sri Lanka`, `Afghanistan`.
 - **9 Stat Milestones**: `4000+ Runs`, `2000+ Runs`, `500+ Runs in a Season`, `IPL Century`, `100+ Sixes`, `100+ Wickets`, `50+ Wickets`, `20+ Wickets in a Season`, `100+ Matches`.
@@ -37,7 +49,7 @@ Data is updated through **IPL 2026** (808 deduplicated players enriched via [Cri
 ## Tech Stack
 - **Frontend**: React 18, Vite, Tailwind CSS v4, Lucide Icons
 - **Multiplayer**: PeerJS (WebRTC)
-- **Testing**: Vitest
+- **Testing**: Vitest (29 unit tests across 4 suites)
 - **Hosting**: GitHub Pages via GitHub Actions
 
 ---
