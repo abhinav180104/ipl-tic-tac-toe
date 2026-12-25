@@ -1,4 +1,4 @@
-import { Grid3X3, LayoutGrid, ListOrdered, ArrowRight } from 'lucide-react';
+import { Grid3X3, LayoutGrid, ListOrdered, Target, ArrowRight } from 'lucide-react';
 
 export default function GameHub({ onSelectGame }) {
   return (
@@ -40,7 +40,7 @@ export default function GameHub({ onSelectGame }) {
           </h1>
 
           <p className="text-sm text-emerald-100/90 max-w-md leading-relaxed">
-            Test your IPL knowledge across franchises, nationalities, career stats, and awards in three distinct trivia games.
+            Test your IPL knowledge across franchises, nationalities, career stats, and awards in four distinct trivia games.
           </p>
 
           <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-100">
@@ -139,6 +139,36 @@ export default function GameHub({ onSelectGame }) {
 
           <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-400 group-hover:translate-x-0.5 transition-transform">
             <span>Play IPL Tenable</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </button>
+
+        {/* IPL Contexto */}
+        <button
+          type="button"
+          onClick={() => onSelectGame('contexto')}
+          className="group flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#0284C7] dark:border-t-sky-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-5 text-left transition cursor-pointer"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800/60 text-sky-700 dark:text-sky-300">
+                <Target className="h-5 w-5" />
+              </div>
+              <span className="rounded-md border bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/50 text-sky-700 dark:text-sky-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                Similarity · Stars &amp; Hard
+              </span>
+            </div>
+
+            <h2 className="mt-4 font-display text-2xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+              IPL Contexto
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Hunt down the secret cricketer (<span className="font-semibold text-slate-800 dark:text-slate-200">#1</span>) using similarity ranks across <span className="font-semibold text-slate-800 dark:text-slate-200">Stars</span> and <span className="font-semibold text-slate-800 dark:text-slate-200">Hard</span> difficulty pools.
+            </p>
+          </div>
+
+          <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 dark:text-sky-400 group-hover:translate-x-0.5 transition-transform">
+            <span>Play IPL Contexto</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </div>
         </button>

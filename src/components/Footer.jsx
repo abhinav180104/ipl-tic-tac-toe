@@ -1,10 +1,10 @@
 export default function Footer({ onOpenHelp }) {
   return (
     <footer className="mt-auto w-full border-t border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21]">
-      <div className="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div className="w-full px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
         <div className="text-center sm:text-left">
           <span className="font-display text-sm font-bold uppercase tracking-tight text-slate-800 dark:text-slate-200 mr-2">
-            IPL Grid
+            IPL Games
           </span>
           <span>
             Data updated through IPL 2026 · Match data by{' '}

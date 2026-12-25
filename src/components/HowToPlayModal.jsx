@@ -95,6 +95,25 @@ export default function HowToPlayModal({ isOpen, onClose }) {
               </li>
             </ul>
           </section>
+
+          <hr className="border-[#D8D5CC] dark:border-[#2A303A]" />
+
+          <section className="space-y-1.5">
+            <h3 className="font-display text-base font-extrabold uppercase tracking-tight text-[#0284C7] dark:text-sky-400">
+              IPL Contexto (Similarity · Stars &amp; Hard)
+            </h3>
+            <p>
+              Find the secret IPL cricketer (<strong className="text-slate-900 dark:text-white">Rank #1</strong>) with unlimited guesses. Every guess is ranked from <strong className="text-slate-900 dark:text-white">#1 to #808</strong> based on shared franchises, nationality, playing role, career stats, and awards.
+            </p>
+            <ul className="list-disc pl-4 space-y-1">
+              <li>
+                <strong className="text-slate-900 dark:text-white">Color Temperature:</strong> Lower ranks are warmer — <span className="font-semibold text-emerald-700 dark:text-emerald-400">Emerald</span> (Top 50), <span className="font-semibold text-amber-700 dark:text-amber-400">Amber</span> (51–150), <span className="font-semibold text-orange-700 dark:text-orange-400">Orange</span> (151–350), and <span className="font-semibold text-rose-700 dark:text-rose-400">Rose</span> (351+).
+              </li>
+              <li>
+                <strong className="text-slate-900 dark:text-white">Hints &amp; Pools:</strong> Play with the <span className="font-semibold">Stars</span> (35+ matches) or <span className="font-semibold">Hard</span> (15+ matches) pool. Use <span className="font-semibold">Hint</span> anytime to reveal a cricketer halfway closer to #1.
+              </li>
+            </ul>
+          </section>
         </div>
       </div>
     </div>

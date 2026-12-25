@@ -12,9 +12,11 @@ import {
   hydrateOnlineState,
 } from './utils/multiplayer.js';
 import Navbar from './components/Navbar.jsx';
+import GameSidebar from './components/GameSidebar.jsx';
 import GameHub from './components/GameHub.jsx';
 import BingoGame from './components/bingo/BingoGame.jsx';
 import TenableGame from './components/tenable/TenableGame.jsx';
+import ContextoGame from './components/contexto/ContextoGame.jsx';
 import HomePage from './components/HomePage.jsx';
 import HeaderControls from './components/HeaderControls.jsx';
 import OnlineLobby from './components/OnlineLobby.jsx';
@@ -91,6 +93,7 @@ export default function App() {
   const [revealMode, setRevealMode] = useState(false);
   const [revealCellIndex, setRevealCellIndex] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [onlineState, setOnlineState] = useState({
     status: 'idle', // 'idle' | 'waiting' | 'joining' | 'connected' | 'disconnected'
@@ -685,17 +688,32 @@ export default function App() {
         onOpenHelp={() => setHelpOpen(true)}
         activeGame={activeGame}
         onSelectGame={handleSelectGame}
+        onOpenSidebar={() => setSidebarOpen(true)}
         showModesButton={view === 'game'}
         onGoGridModes={handleGoHome}
       />
 
-      <main className="flex-1 w-full px-4 py-5 sm:py-7 flex flex-col gap-4">
+      <div className="flex-1 flex min-w-0">
+        <GameSidebar
+          activeGame={activeGame}
+          onSelectGame={(g) => {
+            handleSelectGame(g);
+            setSidebarOpen(false);
+          }}
+          mobileOpen={sidebarOpen}
+          onCloseMobile={() => setSidebarOpen(false)}
+        />
+
+        <div className="flex-1 min-w-0 flex flex-col">
+          <main className="flex-1 w-full px-4 py-5 sm:py-7 flex flex-col gap-4">
         {activeGame === 'hub' ? (
           <GameHub onSelectGame={handleSelectGame} />
         ) : activeGame === 'bingo' ? (
           <BingoGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
         ) : activeGame === 'tenable' ? (
           <TenableGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
+        ) : activeGame === 'contexto' ? (
+          <ContextoGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
         ) : view === 'home' ? (
           <HomePage
             preset={preset}
@@ -867,6 +885,8 @@ export default function App() {
           </>
         )}
       </main>
+        </div>
+      </div>
 
       <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
       <Footer onOpenHelp={() => setHelpOpen(true)} />
