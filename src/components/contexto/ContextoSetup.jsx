@@ -1,11 +1,23 @@
-import { ArrowLeft, Flame, Play, Star, Trophy } from 'lucide-react';
+import { ArrowLeft, Crown, Flame, Lightbulb, Play, Star, Trophy } from 'lucide-react';
 
 const POOL_OPTIONS = [
   {
+    id: 'superstars',
+    label: 'Superstars',
+    meta: '85+ Matches & Awards · 119',
+    description: 'Iconic IPL legends, captains & Cap/MVP winners.',
+    icon: Crown,
+    activeClass:
+      'border-[#166534] dark:border-emerald-500 border-t-[3px] border-t-[#166534] dark:border-t-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/35',
+    badgeClass:
+      'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60',
+    titleClass: 'text-[#14532D] dark:text-emerald-300',
+  },
+  {
     id: 'standard',
     label: 'Stars',
-    meta: '35+ IPL Matches · 237 Players',
-    description: 'Recognizable IPL stars, captains & legends from 2008 to 2026.',
+    meta: '35+ IPL Matches · 237',
+    description: 'Recognizable IPL stars & regulars (2008–2026).',
     icon: Star,
     activeClass:
       'border-[#0284C7] dark:border-sky-500 border-t-[3px] border-t-[#0284C7] dark:border-t-sky-400 bg-sky-50/70 dark:bg-sky-950/35',
@@ -16,14 +28,44 @@ const POOL_OPTIONS = [
   {
     id: 'hard',
     label: 'Hard',
-    meta: '15+ IPL Matches · 389 Players',
-    description: 'Deeper IPL archive including regulars, specialists & cult heroes.',
+    meta: '15+ IPL Matches · 389',
+    description: 'Deeper archive of squad players & cult heroes.',
     icon: Flame,
     activeClass:
       'border-[#B91C1C] dark:border-red-500 border-t-[3px] border-t-[#B91C1C] dark:border-t-red-400 bg-red-50/70 dark:bg-red-950/35',
     badgeClass:
       'bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800/60',
     titleClass: 'text-[#991B1B] dark:text-red-300',
+  },
+];
+
+const EXAMPLE_ROWS = [
+  {
+    name: 'AB de Villiers',
+    rank: '#2',
+    label: 'Scorching',
+    barClass: 'bg-emerald-500',
+    badgeClass: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800',
+    labelClass: 'text-emerald-700 dark:text-emerald-300',
+    width: '94%',
+  },
+  {
+    name: 'Rohit Sharma',
+    rank: '#94',
+    label: 'Warm',
+    barClass: 'bg-amber-400 dark:bg-amber-500',
+    badgeClass: 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800',
+    labelClass: 'text-amber-700 dark:text-amber-300',
+    width: '56%',
+  },
+  {
+    name: 'Rashid Khan',
+    rank: '#512',
+    label: 'Cold',
+    barClass: 'bg-rose-400 dark:bg-rose-500/80',
+    badgeClass: 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70',
+    labelClass: 'text-rose-700 dark:text-rose-300',
+    width: '18%',
   },
 ];
 
@@ -36,6 +78,8 @@ export default function ContextoSetup({
 }) {
   const totalWins = stats?.totalWins ?? 0;
   const bestGuesses = stats?.bestGuesses ?? null;
+  const selectedLabel =
+    poolMode === 'superstars' ? 'Superstars' : poolMode === 'hard' ? 'Hard' : 'Stars';
 
   return (
     <div className="mx-auto w-full max-w-2xl py-2 sm:py-5 space-y-4">
@@ -53,7 +97,9 @@ export default function ContextoSetup({
         {totalWins > 0 && (
           <div className="inline-flex items-center gap-2 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <Trophy className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-            <span>{totalWins} Win{totalWins === 1 ? '' : 's'}</span>
+            <span>
+              {totalWins} Win{totalWins === 1 ? '' : 's'}
+            </span>
             {bestGuesses !== null && (
               <>
                 <span className="h-3 w-px bg-[#D8D5CC] dark:bg-[#2A303A]" />
@@ -83,18 +129,18 @@ export default function ContextoSetup({
             IPL Contexto
           </h1>
           <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed">
-            Guess the secret IPL cricketer (<strong className="text-white">#1</strong>). Every guess is ranked from #1 to #808 by how closely they match in shared teammates, era, franchises, nationality &amp; role.
+            Find the secret IPL cricketer (<strong className="text-white">#1</strong>). Every guess is ranked from #1 to #808 based on how closely they match in shared teammates, era, franchises, country &amp; role.
           </p>
         </div>
       </div>
 
-      {/* Setup Card */}
+      {/* Difficulty Pool & Play Card */}
       <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 sm:p-5 space-y-4 shadow-sm">
         <div>
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
             Select Difficulty Pool
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {POOL_OPTIONS.map((opt) => {
               const Icon = opt.icon;
               const isSelected = poolMode === opt.id;
@@ -103,55 +149,38 @@ export default function ContextoSetup({
                   key={opt.id}
                   type="button"
                   onClick={() => onPoolModeChange(opt.id)}
-                  className={`rounded-xl border p-4 text-left transition cursor-pointer ${
+                  className={`rounded-xl border p-3.5 text-left transition cursor-pointer ${
                     isSelected
                       ? opt.activeClass
                       : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
                       <Icon
-                        className={`h-4 w-4 ${
+                        className={`h-4 w-4 shrink-0 ${
                           isSelected ? opt.titleClass : 'text-slate-500 dark:text-slate-400'
                         }`}
                       />
                       <span
-                        className={`font-display text-xl font-extrabold uppercase tracking-tight ${
+                        className={`font-display text-lg font-extrabold uppercase tracking-tight truncate ${
                           isSelected ? opt.titleClass : 'text-slate-900 dark:text-white'
                         }`}
                       >
                         {opt.label}
                       </span>
                     </div>
-                    {isSelected && (
-                      <span
-                        className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${opt.badgeClass}`}
-                      >
-                        Selected
-                      </span>
-                    )}
                   </div>
-                  <div className="mt-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                  <div className="mt-1.5 text-[10px] font-bold text-slate-700 dark:text-slate-300">
                     {opt.meta}
                   </div>
-                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
                     {opt.description}
                   </p>
                 </button>
               );
             })}
           </div>
-        </div>
-
-        {/* How Scoring Works Strip */}
-        <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-3.5 py-2.5 text-[11px] text-slate-600 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-            Ranking Signals:
-          </span>
-          <span>
-            Teammate Seasons (44%) · Franchises (14%) · Era (14%) · Country (14%) · Role &amp; Stats (14%)
-          </span>
         </div>
 
         {/* Start CTA */}
@@ -161,8 +190,75 @@ export default function ContextoSetup({
           className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] dark:bg-sky-600 hover:bg-[#0369A1] dark:hover:bg-sky-500 px-4 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-sm transition cursor-pointer"
         >
           <Play className="h-4 w-4 fill-current" />
-          Play IPL Contexto ({poolMode === 'hard' ? 'Hard' : 'Stars'})
+          Play IPL Contexto ({selectedLabel})
         </button>
+      </div>
+
+      {/* Clear Visual Rules Card */}
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 sm:p-5 space-y-3.5 shadow-sm">
+        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          How to Play
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#0284C7] dark:text-sky-400">
+              1. Guess Anyone
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Unlimited guesses from all <strong className="text-slate-800 dark:text-slate-200">808 IPL cricketers</strong>.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
+              2. Lower = Closer
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              The secret player is <strong className="text-slate-800 dark:text-slate-200">#1</strong>. Green means very close; red means far.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
+              3. Spot Links
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Ranked by <strong className="text-slate-800 dark:text-slate-200">teammates</strong>, franchises, era, country &amp; role.
+            </p>
+          </div>
+        </div>
+
+        {/* Visual Example */}
+        <div className="space-y-1.5">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-0.5">
+            Example (if secret player #1 is Virat Kohli)
+          </div>
+          {EXAMPLE_ROWS.map((row) => (
+            <div
+              key={row.name}
+              className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 px-3 py-1.5"
+            >
+              <div className="flex items-center justify-between text-xs mb-1">
+                <span className="font-semibold text-slate-800 dark:text-slate-200">{row.name}</span>
+                <div className="flex items-center gap-2">
+                  <span className={`text-[10px] font-bold ${row.labelClass}`}>{row.label}</span>
+                  <span className={`rounded px-1.5 py-0.5 font-display text-xs font-extrabold tabular-nums ${row.badgeClass}`}>
+                    {row.rank}
+                  </span>
+                </div>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-[#1E232B] overflow-hidden">
+                <div className={`h-full rounded-full ${row.barClass}`} style={{ width: row.width }} />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 px-3 py-2 text-[11px] text-amber-900 dark:text-amber-300">
+          <Lightbulb className="h-3.5 w-3.5 shrink-0" />
+          <span>
+            <strong>Stuck?</strong> Tap <strong>Hint</strong> anytime to reveal a player ranked halfway closer to #1 (x/2).
+          </span>
+        </div>
       </div>
     </div>
   );

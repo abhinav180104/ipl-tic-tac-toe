@@ -155,7 +155,7 @@ export default function GameHub({ onSelectGame }) {
                 <Target className="h-5 w-5" />
               </div>
               <span className="rounded-md border bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/50 text-sky-700 dark:text-sky-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                Similarity · Stars &amp; Hard
+                Similarity · 3 Tiers
               </span>
             </div>
 
@@ -163,7 +163,7 @@ export default function GameHub({ onSelectGame }) {
               IPL Contexto
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Hunt down the secret cricketer (<span className="font-semibold text-slate-800 dark:text-slate-200">#1</span>) using similarity ranks across <span className="font-semibold text-slate-800 dark:text-slate-200">Stars</span> and <span className="font-semibold text-slate-800 dark:text-slate-200">Hard</span> difficulty pools.
+              Hunt down the secret cricketer (<span className="font-semibold text-slate-800 dark:text-slate-200">#1</span>) using similarity ranks across <span className="font-semibold text-slate-800 dark:text-slate-200">Superstars</span>, <span className="font-semibold text-slate-800 dark:text-slate-200">Stars</span>, and <span className="font-semibold text-slate-800 dark:text-slate-200">Hard</span> pools.
             </p>
           </div>
 

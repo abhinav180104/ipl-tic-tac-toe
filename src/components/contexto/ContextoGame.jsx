@@ -7,6 +7,7 @@ import {
   ChevronUp,
   Copy,
   Flag,
+  HelpCircle,
   Lightbulb,
   RefreshCw,
   Search,
@@ -81,10 +82,11 @@ export default function ContextoGame({ players, onBackToHub }) {
   }, [players]);
 
   const [phase, setPhase] = useState('setup'); // 'setup' | 'playing'
-  const [poolMode, setPoolMode] = useState('standard'); // 'standard' | 'hard'
-  const [target, setTarget] = useState(() => getRandomTarget(players, 'standard'));
+  const [poolMode, setPoolMode] = useState('superstars'); // 'superstars' | 'standard' | 'hard'
+  const [target, setTarget] = useState(() => getRandomTarget(players, 'superstars'));
   const [seenIds, setSeenIds] = useState(() => new Set([target.id]));
   const [stats, setStats] = useState(() => loadContextoStats());
+  const [showRules, setShowRules] = useState(false);
   const [guesses, setGuesses] = useState([]); // [{ playerId, name, rank, isHint }]
   const [latestGuessId, setLatestGuessId] = useState(null);
   const [status, setStatus] = useState('playing'); // 'playing' | 'won' | 'gave_up'
@@ -286,8 +288,19 @@ export default function ContextoGame({ players, onBackToHub }) {
           <div className="inline-flex items-center rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-0.5">
             <button
               type="button"
+              onClick={() => handleNewPlayer('superstars')}
+              className={`rounded-md px-2 py-1 text-xs font-semibold transition cursor-pointer ${
+                poolMode === 'superstars'
+                  ? 'bg-[#166534] dark:bg-emerald-600 text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              Superstars
+            </button>
+            <button
+              type="button"
               onClick={() => handleNewPlayer('standard')}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+              className={`rounded-md px-2 py-1 text-xs font-semibold transition cursor-pointer ${
                 poolMode === 'standard'
                   ? 'bg-[#0284C7] dark:bg-sky-600 text-white'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -298,15 +311,27 @@ export default function ContextoGame({ players, onBackToHub }) {
             <button
               type="button"
               onClick={() => handleNewPlayer('hard')}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+              className={`rounded-md px-2 py-1 text-xs font-semibold transition cursor-pointer ${
                 poolMode === 'hard'
-                  ? 'bg-[#0284C7] dark:bg-sky-600 text-white'
+                  ? 'bg-[#B91C1C] dark:bg-red-600 text-white'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Hard
             </button>
           </div>
+          <button
+            type="button"
+            onClick={() => setShowRules((v) => !v)}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+              showRules
+                ? 'border-[#0284C7] bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300'
+                : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-700 dark:text-slate-200 hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E]'
+            }`}
+          >
+            <HelpCircle className="h-3.5 w-3.5" />
+            Rules
+          </button>
           <button
             type="button"
             onClick={() => handleNewPlayer(poolMode)}
@@ -317,6 +342,25 @@ export default function ContextoGame({ players, onBackToHub }) {
           </button>
         </div>
       </div>
+
+      {/* Collapsible Inline Rules */}
+      {showRules && (
+        <div className="rounded-xl border border-sky-200 dark:border-sky-800/60 bg-sky-50/70 dark:bg-sky-950/25 p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-2">
+          <p>
+            <strong className="text-slate-900 dark:text-white">Goal:</strong> Find the secret IPL cricketer (<strong className="text-emerald-700 dark:text-emerald-400">#1</strong>) with unlimited guesses. Lower ranks mean stronger similarity in <strong className="text-slate-900 dark:text-white">teammates (same team &amp; season)</strong>, franchises, era, country &amp; role.
+          </p>
+          <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+            <span className="rounded bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 px-2 py-0.5">#2–15 Scorching</span>
+            <span className="rounded bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 px-2 py-0.5">#16–50 Hot</span>
+            <span className="rounded bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 px-2 py-0.5">#51–150 Warm</span>
+            <span className="rounded bg-orange-100 dark:bg-orange-950/70 text-orange-800 dark:text-orange-300 px-2 py-0.5">#151–350 Cool</span>
+            <span className="rounded bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 px-2 py-0.5">#351+ Cold</span>
+          </div>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">
+            <strong>Hint:</strong> Reveals an unguessed player ranked halfway closer to #1 (<code className="font-mono">x/2</code> or <code className="font-mono">(x+1)/2</code>).
+          </p>
+        </div>
+      )}
 
       {/* Main Header & Search Card (NO overflow-hidden so dropdown never clips!) */}
       <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm">
@@ -333,7 +377,11 @@ export default function ContextoGame({ players, onBackToHub }) {
                 IPL Contexto
               </h1>
               <span className="rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100">
-                {poolMode === 'hard' ? 'Hard Pool' : 'Stars Pool'}
+                {poolMode === 'superstars'
+                  ? 'Superstars Pool'
+                  : poolMode === 'hard'
+                  ? 'Hard Pool'
+                  : 'Stars Pool'}
               </span>
             </div>
             <p className="mt-1 text-xs text-emerald-100/90">

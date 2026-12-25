@@ -58,6 +58,24 @@ describe('contextoEngine', () => {
     }
   });
 
+  it('orders difficulty pools properly (superstars < standard < hard)', () => {
+    const superstars = getTargetPool(playersData, 'superstars');
+    const standard = getTargetPool(playersData, 'standard');
+    const hard = getTargetPool(playersData, 'hard');
+
+    expect(superstars.length).toBeGreaterThan(0);
+    expect(superstars.length).toBeLessThan(standard.length);
+    expect(standard.length).toBeLessThan(hard.length);
+
+    for (const p of superstars) {
+      const hasAward =
+        (p.awards?.orangeCap?.length || 0) > 0 ||
+        (p.awards?.purpleCap?.length || 0) > 0 ||
+        (p.awards?.mvp?.length || 0) > 0;
+      expect(p.matches >= 85 || hasAward).toBe(true);
+    }
+  });
+
   it('selects a deterministic daily target from the standard (35+ matches) pool', () => {
     const first = getDailyTarget(playersData, '2026-12-26');
     const second = getDailyTarget(playersData, '2026-12-26');

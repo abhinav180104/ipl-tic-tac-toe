@@ -190,7 +190,22 @@ export function getRankTier(rank, total = 808) {
   return { key: 'cold', label: 'Cold', emoji: '🟥', barPct: Math.round(6 + t * 15) };
 }
 
-export function getTargetPool(players, poolMode = 'standard') {
+function hasAnyAward(player) {
+  const awards = player?.awards;
+  if (!awards) return false;
+  return (
+    (awards.orangeCap?.length || 0) > 0 ||
+    (awards.purpleCap?.length || 0) > 0 ||
+    (awards.mvp?.length || 0) > 0
+  );
+}
+
+export function getTargetPool(players, poolMode = 'superstars') {
+  if (poolMode === 'superstars') {
+    return [...players]
+      .filter((p) => (p.matches || 0) >= 85 || hasAnyAward(p))
+      .sort((a, b) => a.id.localeCompare(b.id));
+  }
   const minMatches = poolMode === 'hard' ? 15 : 35;
   return [...players]
     .filter((p) => (p.matches || 0) >= minMatches)
@@ -228,7 +243,7 @@ export function getDailyTarget(players, dateKey = getTodayDateKey()) {
   return pool[idx];
 }
 
-export function getRandomTarget(players, poolMode = 'standard', excludeIds = new Set()) {
+export function getRandomTarget(players, poolMode = 'superstars', excludeIds = new Set()) {
   const pool = getTargetPool(players, poolMode);
   const available = pool.filter((p) => !excludeIds.has(p.id));
   const source = available.length > 0 ? available : pool;
