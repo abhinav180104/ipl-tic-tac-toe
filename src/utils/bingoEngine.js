@@ -197,10 +197,19 @@ function selectTiles(players, preset, minMatchesPerTile) {
     hasEnoughMatches(t, players, minMatchesPerTile)
   );
 
+  const usedStatGroups = new Set();
+  const chosenStats = [];
+  for (const stat of shuffle(eligibleStats)) {
+    if (chosenStats.length >= 4) break;
+    if (stat.statGroup && usedStatGroups.has(stat.statGroup)) continue;
+    chosenStats.push(stat);
+    if (stat.statGroup) usedStatGroups.add(stat.statGroup);
+  }
+
   const selected = [
     ...pickUnique(eligibleTeams, Math.min(7, eligibleTeams.length)),
     ...pickUnique(eligibleCountries, Math.min(3, eligibleCountries.length)),
-    ...pickUnique(eligibleStats, Math.min(4, eligibleStats.length)),
+    ...chosenStats,
     ...pickUnique(eligibleAwards, Math.min(2, eligibleAwards.length)),
   ];
 
@@ -210,13 +219,17 @@ function selectTiles(players, preset, minMatchesPerTile) {
     const remaining = shuffle(
       ALL_CRITERIA.filter(
         (t) =>
-          !usedIds.has(t.id) && hasEnoughMatches(t, players, minMatchesPerTile)
+          !usedIds.has(t.id) &&
+          (!t.statGroup || !usedStatGroups.has(t.statGroup)) &&
+          hasEnoughMatches(t, players, minMatchesPerTile)
       )
     );
     for (const tile of remaining) {
       if (selected.length >= 16) break;
+      if (tile.statGroup && usedStatGroups.has(tile.statGroup)) continue;
       selected.push(tile);
       usedIds.add(tile.id);
+      if (tile.statGroup) usedStatGroups.add(tile.statGroup);
     }
   }
 

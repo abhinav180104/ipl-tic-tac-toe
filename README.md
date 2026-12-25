@@ -41,7 +41,7 @@ A *Contextinho*-inspired IPL player guessing game where you hunt down the secret
 Data is updated through **IPL 2026** (**808 deduplicated players** from 1,243 [Cricsheet](https://cricsheet.org/) matches, enriched with [Wikidata](https://www.wikidata.org/) full names, `firstSeason`, `lastSeason`, `teamSeasons`, and fuzzy search aliases):
 - **15 IPL Franchises**: 10 active (`CSK`, `MI`, `RCB`, `KKR`, `SRH`, `RR`, `DC`, `PBKS`, `GT`, `LSG`) + 5 classic/defunct (`DCH`, `PWI`, `KTK`, `RPS`, `GL`).
 - **8 Nationalities**: `India`, `Australia`, `England`, `South Africa`, `West Indies`, `New Zealand`, `Sri Lanka`, `Afghanistan`.
-- **9 Stat Milestones**: `4000+ Runs`, `2000+ Runs`, `500+ Runs in a Season`, `IPL Century`, `100+ Sixes`, `100+ Wickets`, `50+ Wickets`, `20+ Wickets in a Season`, `100+ Matches`.
+- **15 Stat Milestones**: `4000+/2000+ Runs`, `500+ Runs in a Season`, `IPL Century`, `2+ Centuries`, `15+ Fifties`, `100+ Sixes`, `100+/50+ Wickets`, `20+ Wickets in a Season`, `100+ Matches`, `10+ Seasons`, `500+ Runs & 50+ Wickets`, `4+ Franchises`, and `Played in IPL 2008`.
 - **3 IPL Awards**: **Orange Cap**, **Purple Cap**, and **IPL MVP** winners (2008–2026).
 
 ---

@@ -18,6 +18,13 @@ function shuffle(arr) {
 }
 
 function isValidBoard(rows, cols, pairIndex, minPlayers = 3) {
+  const seenGroups = new Set();
+  for (const crit of [...rows, ...cols]) {
+    if (crit.statGroup) {
+      if (seenGroups.has(crit.statGroup)) return false;
+      seenGroups.add(crit.statGroup);
+    }
+  }
   for (const r of rows) {
     for (const c of cols) {
       if (r.id === c.id) return false;
@@ -27,6 +34,25 @@ function isValidBoard(rows, cols, pairIndex, minPlayers = 3) {
     }
   }
   return true;
+}
+
+function pickStatOrAward(usedIds, usedGroups) {
+  const wantAward = Math.random() < 0.3;
+  const awards = shuffle(AWARD_CRITERIA).filter((a) => !usedIds.has(a.id));
+  const stats = shuffle(STAT_CRITERIA).filter(
+    (s) => !usedIds.has(s.id) && (!s.statGroup || !usedGroups.has(s.statGroup))
+  );
+  const chosen =
+    wantAward && awards.length > 0
+      ? awards[0]
+      : stats.length > 0
+      ? stats[0]
+      : awards[0];
+  if (chosen) {
+    usedIds.add(chosen.id);
+    if (chosen.statGroup) usedGroups.add(chosen.statGroup);
+  }
+  return chosen;
 }
 
 /**
@@ -54,20 +80,23 @@ export function generateBoard(pairIndex, preset = 'mixed') {
       rows = pool.slice(0, 3);
       cols = pool.slice(3, 6);
     } else {
-      // 'mixed': 3-4 teams, 1-2 countries, 1-2 stat/award milestones
+      // 'mixed': 3-4 teams, 1-2 countries, 1-2 stat/award milestones (~30% awards)
       const teams = shuffle(TEAM_CRITERIA);
       const countries = shuffle(COUNTRY_CRITERIA);
-      const statsAndAwards = shuffle([...STAT_CRITERIA, ...AWARD_CRITERIA, ...AWARD_CRITERIA]);
+      const usedIds = new Set();
+      const usedGroups = new Set();
+      const slot1 = pickStatOrAward(usedIds, usedGroups);
+      const slot2 = pickStatOrAward(usedIds, usedGroups);
 
       // Put 2 teams + 1 stat/country on rows, 1-2 teams + 1-2 country/stat on cols
       // Never put countries on both rows and cols
       const countryOnRows = Math.random() < 0.5;
       if (countryOnRows) {
         rows = shuffle([teams[0], teams[1], countries[0]]);
-        cols = shuffle([teams[2], teams[3], statsAndAwards[0]]);
+        cols = shuffle([teams[2], teams[3], slot1]);
       } else {
-        rows = shuffle([teams[0], teams[1], statsAndAwards[0]]);
-        cols = shuffle([teams[2], countries[0], statsAndAwards[1]]);
+        rows = shuffle([teams[0], teams[1], slot1]);
+        cols = shuffle([teams[2], countries[0], slot2]);
       }
     }
 

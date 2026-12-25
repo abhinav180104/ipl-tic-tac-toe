@@ -66,6 +66,16 @@ describe('bingoEngine', () => {
         }
       });
     }
+    it('never places two stat tiles from the same statGroup on a mixed bingo board', () => {
+      for (let i = 0; i < 50; i++) {
+        const { tiles } = generateBingoBoardAndDeck(playersData, {
+          preset: 'mixed',
+          difficulty: 'medium',
+        });
+        const groups = tiles.map((t) => t.statGroup).filter(Boolean);
+        expect(new Set(groups).size).toBe(groups.length);
+      }
+    });
   });
 
   describe('checkBingoWin', () => {

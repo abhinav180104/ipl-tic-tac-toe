@@ -33,6 +33,15 @@ describe('boardGenerator', () => {
       }
     }
   });
+  it('never places two stat milestones from the same statGroup on a mixed board', () => {
+    for (let i = 0; i < 50; i++) {
+      const { rowCriteria, colCriteria } = generateBoard(pairIndex, 'mixed');
+      const groups = [...rowCriteria, ...colCriteria]
+        .map((c) => c.statGroup)
+        .filter(Boolean);
+      expect(new Set(groups).size).toBe(groups.length);
+    }
+  });
 });
 
 describe('searchPlayers', () => {

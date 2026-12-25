@@ -5,11 +5,17 @@ const STAT_DISPLAY = {
   'stat:2000-runs': { value: '2000+', label: 'IPL RUNS' },
   'stat:500-season': { value: '500+', label: 'RUNS / SSN' },
   'stat:century': { value: '100+', label: 'INNINGS' },
+  'stat:2-centuries': { value: '2+', label: 'CENTURIES' },
+  'stat:15-fifties': { value: '15+', label: 'FIFTIES' },
   'stat:100-sixes': { value: '100+', label: 'SIXES' },
   'stat:100-wickets': { value: '100+', label: 'WICKETS' },
   'stat:50-wickets': { value: '50+', label: 'WICKETS' },
   'stat:20-wickets-season': { value: '20+', label: 'WKTS / SSN' },
   'stat:100-matches': { value: '100+', label: 'MATCHES' },
+  'stat:10-seasons': { value: '10+', label: 'SEASONS' },
+  'stat:500r-50w': { value: '500R+50W', label: 'ALL-ROUNDER' },
+  'stat:4-franchises': { value: '4+', label: 'FRANCHISES' },
+  'stat:ipl-2008': { value: '2008', label: 'IPL ORIGINAL' },
 };
 
 export default function CriterionBadge({ criterion, compact = false }) {
@@ -83,12 +89,19 @@ export default function CriterionBadge({ criterion, compact = false }) {
     value: criterion.code,
     label: criterion.shortLabel,
   };
+  const isLongValue = String(statInfo.value).length >= 6;
 
   return (
     <div className="flex flex-col items-center justify-center text-center select-none px-1">
       <span
         className={`font-display font-extrabold tracking-tight leading-none text-slate-900 dark:text-white ${
-          compact ? 'text-xl' : 'text-2xl sm:text-[26px]'
+          isLongValue
+            ? compact
+              ? 'text-sm'
+              : 'text-base sm:text-lg'
+            : compact
+            ? 'text-xl'
+            : 'text-2xl sm:text-[26px]'
         }`}
       >
         {statInfo.value}

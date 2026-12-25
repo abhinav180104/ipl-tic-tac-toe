@@ -76,7 +76,13 @@ export default function AnswerRevealModal({
                     )}
                   </div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    {p.country} • {p.matches}M • {p.stats.runs}R • {p.stats.wickets}W
+                    {p.country} • {p.teams?.join('/')} • {p.matches}M • {p.stats.runs}R • {p.stats.wickets}W
+                  </div>
+                  <div className="text-[10px] text-slate-400 dark:text-slate-500 tabular-nums flex flex-wrap gap-x-2">
+                    {p.stats.hundreds > 0 && <span>{p.stats.hundreds}×100</span>}
+                    {p.stats.fifties > 0 && <span>{p.stats.fifties}×50</span>}
+                    {p.stats.sixes > 0 && <span>{p.stats.sixes}×6</span>}
+                    {p.firstSeason && <span>Debut: {p.firstSeason}</span>}
                   </div>
                 </div>
                 <div className="text-right text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">

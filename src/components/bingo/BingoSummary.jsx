@@ -251,29 +251,52 @@ export default function BingoSummary({
                         </div>
                       </div>
 
-                      {(bestRuns != null || bestWkts != null || awards.length > 0) && (
-                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                          {bestRuns != null && bestRuns > 0 && (
-                            <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
-                              Best R: {bestRuns}
-                            </span>
-                          )}
-                          {bestWkts != null && bestWkts > 0 && (
-                            <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
-                              Best W: {bestWkts}
-                            </span>
-                          )}
-                          {awards.map((award) => (
-                            <span
-                              key={award.label}
-                              className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${award.color}`}
-                            >
-                              <Award className="h-2.5 w-2.5" />
-                              {award.label}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        {bestRuns != null && bestRuns > 0 && (
+                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                            Best R: {bestRuns}
+                          </span>
+                        )}
+                        {bestWkts != null && bestWkts > 0 && (
+                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                            Best W: {bestWkts}
+                          </span>
+                        )}
+                        {player.stats?.hundreds > 0 && (
+                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                            100s: {player.stats.hundreds}
+                          </span>
+                        )}
+                        {player.stats?.fifties > 0 && (
+                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                            50s: {player.stats.fifties}
+                          </span>
+                        )}
+                        {player.stats?.sixes > 0 && (
+                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                            6s: {player.stats.sixes}
+                          </span>
+                        )}
+                        {player.seasons > 0 && (
+                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                            Ssns: {player.seasons}
+                          </span>
+                        )}
+                        {player.firstSeason && (
+                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                            Debut: {player.firstSeason}
+                          </span>
+                        )}
+                        {awards.map((award) => (
+                          <span
+                            key={award.label}
+                            className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${award.color}`}
+                          >
+                            <Award className="h-2.5 w-2.5" />
+                            {award.label}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   );
                 })
