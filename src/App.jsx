@@ -14,6 +14,7 @@ import {
 import Navbar from './components/Navbar.jsx';
 import GameHub from './components/GameHub.jsx';
 import BingoGame from './components/bingo/BingoGame.jsx';
+import TenableGame from './components/tenable/TenableGame.jsx';
 import HomePage from './components/HomePage.jsx';
 import HeaderControls from './components/HeaderControls.jsx';
 import OnlineLobby from './components/OnlineLobby.jsx';
@@ -693,6 +694,8 @@ export default function App() {
           <GameHub onSelectGame={handleSelectGame} />
         ) : activeGame === 'bingo' ? (
           <BingoGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
+        ) : activeGame === 'tenable' ? (
+          <TenableGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
         ) : view === 'home' ? (
           <HomePage
             preset={preset}

@@ -65,6 +65,17 @@ export default function Navbar({
                 >
                   IPL Bingo
                 </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectGame('tenable')}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                    activeGame === 'tenable'
+                      ? 'bg-[#B45309] dark:bg-amber-600 text-white'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  IPL Tenable
+                </button>
               </div>
             </>
           ) : (
@@ -155,6 +166,17 @@ export default function Navbar({
               }`}
             >
               IPL Bingo
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectGame('tenable')}
+              className={`rounded-md px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+                activeGame === 'tenable'
+                  ? 'bg-[#B45309] dark:bg-amber-600 text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              IPL Tenable
             </button>
           </div>
         </div>

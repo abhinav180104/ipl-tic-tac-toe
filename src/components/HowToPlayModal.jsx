@@ -76,6 +76,25 @@ export default function HowToPlayModal({ isOpen, onClose }) {
               </li>
             </ul>
           </section>
+
+          <hr className="border-[#D8D5CC] dark:border-[#2A303A]" />
+
+          <section className="space-y-1.5">
+            <h3 className="font-display text-base font-extrabold uppercase tracking-tight text-[#B45309] dark:text-amber-400">
+              IPL Tenable (Top-10 Trivia · 3 Wickets)
+            </h3>
+            <p>
+              Pick from <strong className="text-slate-900 dark:text-white">45 ranked Top-10 lists</strong> across all-time IPL records, countries, and franchise alumni.
+            </p>
+            <ul className="list-disc pl-4 space-y-1">
+              <li>
+                <strong className="text-slate-900 dark:text-white">3 Wickets:</strong> Guess players in the Top 10 before losing all 3 wickets. Duplicate guesses never cost a wicket.
+              </li>
+              <li>
+                <strong className="text-slate-900 dark:text-white">Progress Saved:</strong> Your best score and 10/10 completions are saved locally in your browser.
+              </li>
+            </ul>
+          </section>
         </div>
       </div>
     </div>
