@@ -1,9 +1,13 @@
+import { getTenableRungHint } from '../../utils/tenableEngine.js';
+
 export default function TenableTower({
   answers,
   foundIds,
   statLabel,
   status,
   lastFoundId,
+  puzzleCategory,
+  wicketsLost = 0,
 }) {
   const foundSet = new Set(foundIds || []);
   const isFinished = status !== 'playing';
@@ -21,6 +25,10 @@ export default function TenableTower({
           const isFound = foundSet.has(player.id);
           const isMissedReveal = isFinished && !isFound;
           const isJustFound = lastFoundId === player.id;
+          const hint =
+            !isFound && !isMissedReveal
+              ? getTenableRungHint(player, puzzleCategory, wicketsLost)
+              : { showValue: false, clues: [] };
 
           return (
             <div
@@ -58,6 +66,17 @@ export default function TenableTower({
                       {player.name}
                     </div>
                   </div>
+                ) : hint.clues.length > 0 ? (
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    {hint.clues.map((clue) => (
+                      <span
+                        key={clue}
+                        className="rounded-md border border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/40 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300"
+                      >
+                        {clue}
+                      </span>
+                    ))}
+                  </div>
                 ) : (
                   <div className="h-3 w-28 sm:w-40 rounded-full bg-slate-200/80 dark:bg-slate-700/70" />
                 )}
@@ -71,6 +90,10 @@ export default function TenableTower({
                       : 'text-[#B91C1C] dark:text-red-300'
                   }`}
                 >
+                  {value.toLocaleString()} {statLabel}
+                </span>
+              ) : hint.showValue ? (
+                <span className="shrink-0 font-display text-sm sm:text-base font-bold tabular-nums text-amber-700/90 dark:text-amber-300/80">
                   {value.toLocaleString()} {statLabel}
                 </span>
               ) : (

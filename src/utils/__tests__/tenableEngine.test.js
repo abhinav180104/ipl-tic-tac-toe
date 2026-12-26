@@ -6,13 +6,14 @@ import {
   getTenableTop10,
   createInitialTenableState,
   applyTenableGuess,
+  getTenableRungHint,
   giveUpTenable,
   loadTenableProgress,
   saveTenableProgress,
 } from '../tenableEngine.js';
 
 describe('tenableEngine', () => {
-  it('defines 45 puzzles with unique IDs and zero #10/#11 ties', () => {
+  it('defines 45 puzzles with unique IDs and 10 distinct answers each', () => {
     expect(TENABLE_PUZZLES).toHaveLength(45);
     const ids = new Set(TENABLE_PUZZLES.map((p) => p.id));
     expect(ids.size).toBe(45);
@@ -23,12 +24,25 @@ describe('tenableEngine', () => {
         .sort((a, b) => puzzle.getValue(b) - puzzle.getValue(a));
       expect(sorted.length).toBeGreaterThanOrEqual(11);
       expect(puzzle.getValue(sorted[9])).toBeGreaterThan(0);
-      expect(puzzle.getValue(sorted[9])).toBeGreaterThan(puzzle.getValue(sorted[10]));
 
       const top10 = getTenableTop10(puzzle, playersData);
       expect(top10).toHaveLength(10);
       expect(new Set(top10.map((t) => t.player.id)).size).toBe(10);
     }
+  });
+
+  it('accepts either player tied for #10 on LSG Top Wicket-Takers', () => {
+    const lsg = TENABLE_PUZZLES.find((p) => p.id === 'franchise-lsg-wickets');
+    expect(lsg).toBeDefined();
+
+    const state = createInitialTenableState(lsg, playersData);
+    expect(state.tiedForTenth.length).toBeGreaterThanOrEqual(1);
+    const tiedPlayer = state.tiedForTenth[0];
+    const res = applyTenableGuess(state, tiedPlayer);
+    expect(res.outcome).toBe('correct');
+    expect(res.rank).toBe(10);
+    expect(res.state.foundIds).toContain(tiedPlayer.id);
+    expect(res.state.answers[9].player.id).toBe(tiedPlayer.id);
   });
 
   it('handles correct guess, duplicate prevention, and 10/10 win', () => {
@@ -73,6 +87,38 @@ describe('tenableEngine', () => {
 
     const state2 = createInitialTenableState(puzzle, playersData);
     expect(giveUpTenable(state2).status).toBe('lost');
+  });
+
+  it('reveals progressive non-spoiler hints as wickets fall', () => {
+    const sample = {
+      id: 'sample-player',
+      name: 'David Warner',
+      country: 'Australia',
+      teams: ['DC', 'SRH'],
+      firstSeason: 2009,
+      lastSeason: 2024,
+    };
+
+    expect(getTenableRungHint(sample, 'all-time', 0)).toEqual({
+      showValue: false,
+      clues: [],
+    });
+
+    const w1AllTime = getTenableRungHint(sample, 'all-time', 1);
+    expect(w1AllTime.showValue).toBe(true);
+    expect(w1AllTime.clues).toEqual(['Australia']);
+
+    const w2AllTime = getTenableRungHint(sample, 'all-time', 2);
+    expect(w2AllTime.showValue).toBe(true);
+    expect(w2AllTime.clues).toEqual(['Australia', '2009–2024']);
+
+    const w1Country = getTenableRungHint(sample, 'country', 1);
+    expect(w1Country.clues).toEqual(['2009–2024']);
+
+    const w2Country = getTenableRungHint(sample, 'country', 2);
+    expect(w2Country.clues).toEqual(['2009–2024', 'DC']);
+    expect(w2Country.clues.join(' ')).not.toContain('David');
+    expect(w2Country.clues.join(' ')).not.toContain('Warner');
   });
 
   it('safely loads and saves progress when localStorage is unavailable', () => {

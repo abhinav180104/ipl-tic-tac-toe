@@ -84,11 +84,14 @@ export default function HowToPlayModal({ isOpen, onClose }) {
               IPL Tenable (Top-10 Trivia · 3 Wickets)
             </h3>
             <p>
-              Pick from <strong className="text-slate-900 dark:text-white">45 ranked Top-10 lists</strong> across all-time IPL records, countries, and franchise alumni.
+              Pick from <strong className="text-slate-900 dark:text-white">45 ranked Top-10 lists</strong> across all-time IPL records, countries, and franchise leaders.
             </p>
             <ul className="list-disc pl-4 space-y-1">
               <li>
                 <strong className="text-slate-900 dark:text-white">3 Wickets:</strong> Guess players in the Top 10 before losing all 3 wickets. Duplicate guesses never cost a wicket.
+              </li>
+              <li>
+                <strong className="text-slate-900 dark:text-white">Wicket-Fall Hints:</strong> Losing your 1st wicket reveals stat values plus Country/Era clues; losing your 2nd wicket unlocks an extra clue on remaining slots (no initials).
               </li>
               <li>
                 <strong className="text-slate-900 dark:text-white">Progress Saved:</strong> Your best score and 10/10 completions are saved locally in your browser.

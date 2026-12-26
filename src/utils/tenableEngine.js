@@ -118,23 +118,23 @@ const FRANCHISE_PUZZLES = ACTIVE_TEAM_CODES.flatMap((code) => {
   return [
     {
       id: `franchise-${code.toLowerCase()}-runs`,
-      title: `${code} Players: Career Runs`,
-      subtitle: `Highest career IPL runs (any player who played for ${team.shortName})`,
+      title: `${code}: Top Run-Scorers`,
+      subtitle: `Most IPL runs scored for ${team.name}`,
       category: 'franchise',
       teamCode: code,
       statLabel: 'runs',
-      filter: (p) => Array.isArray(p.teams) && p.teams.includes(code),
-      getValue: (p) => p.stats?.runs || 0,
+      filter: (p) => (p.teamStats?.[code]?.runs || 0) > 0,
+      getValue: (p) => p.teamStats?.[code]?.runs || 0,
     },
     {
       id: `franchise-${code.toLowerCase()}-wickets`,
-      title: `${code} Players: Career Wickets`,
-      subtitle: `Most career IPL wickets (any player who played for ${team.shortName})`,
+      title: `${code}: Top Wicket-Takers`,
+      subtitle: `Most IPL wickets taken for ${team.name}`,
       category: 'franchise',
       teamCode: code,
       statLabel: 'wkts',
-      filter: (p) => Array.isArray(p.teams) && p.teams.includes(code),
-      getValue: (p) => p.stats?.wickets || 0,
+      filter: (p) => (p.teamStats?.[code]?.wickets || 0) > 0,
+      getValue: (p) => p.teamStats?.[code]?.wickets || 0,
     },
   ];
 });
@@ -165,9 +165,21 @@ export function getTenableTop10(puzzle, players) {
 
 export function createInitialTenableState(puzzle, players) {
   const answers = getTenableTop10(puzzle, players);
+  const top10Ids = new Set(answers.map((a) => a.player.id));
+  const tenthValue = answers[9]?.value;
+  const tiedForTenth =
+    tenthValue != null
+      ? players.filter(
+          (p) =>
+            !top10Ids.has(p.id) &&
+            puzzle.filter(p) &&
+            puzzle.getValue(p) === tenthValue
+        )
+      : [];
   return {
     puzzle,
     answers,
+    tiedForTenth,
     foundIds: [],
     missedPlayers: [],
     livesLeft: TENABLE_MAX_LIVES,
@@ -205,6 +217,31 @@ export function applyTenableGuess(state, player) {
     };
   }
 
+  // Allow any player tied for #10 to claim the 10th slot if #10 is still open
+  const tenthSlot = state.answers[9];
+  const isTiedForTenth =
+    tenthSlot &&
+    !state.foundIds.includes(tenthSlot.player.id) &&
+    (state.tiedForTenth || []).some((p) => p.id === player.id);
+  if (isTiedForTenth) {
+    const nextAnswers = [...state.answers];
+    nextAnswers[9] = { rank: 10, player, value: tenthSlot.value };
+    const nextFoundIds = [...state.foundIds, player.id];
+    const nextStatus = nextFoundIds.length === nextAnswers.length ? 'won' : 'playing';
+    return {
+      state: {
+        ...state,
+        answers: nextAnswers,
+        foundIds: nextFoundIds,
+        status: nextStatus,
+      },
+      outcome: 'correct',
+      rank: 10,
+      value: tenthSlot.value,
+      player,
+    };
+  }
+
   const nextMissed = [...state.missedPlayers, player];
   const nextLives = Math.max(0, state.livesLeft - 1);
   const nextStatus = nextLives <= 0 ? 'lost' : 'playing';
@@ -219,6 +256,31 @@ export function applyTenableGuess(state, player) {
     outcome: 'wrong',
     player,
   };
+}
+
+export function getTenableRungHint(player, puzzleCategory, wicketsLost = 0) {
+  if (wicketsLost <= 0 || !player) {
+    return { showValue: false, clues: [] };
+  }
+
+  const era =
+    player.firstSeason && player.lastSeason
+      ? player.firstSeason === player.lastSeason
+        ? String(player.firstSeason)
+        : `${player.firstSeason}–${player.lastSeason}`
+      : null;
+  const primaryTeam = player.teams?.[0] || null;
+
+  const clues = [];
+  if (puzzleCategory === 'country') {
+    if (era) clues.push(era);
+    if (wicketsLost >= 2 && primaryTeam) clues.push(primaryTeam);
+  } else {
+    if (player.country) clues.push(player.country);
+    if (wicketsLost >= 2 && era) clues.push(era);
+  }
+
+  return { showValue: true, clues };
 }
 
 export function giveUpTenable(state) {

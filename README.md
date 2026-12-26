@@ -24,8 +24,8 @@ Match a stream of randomly drawn IPL cricketers to fill all 16 tiles (**Full Hou
 - **Separate Stats & Reveal**: Per-difficulty `localStorage` records (`Wins`, `Losses`, `Streak`, `Best Cards Left`) and post-game **Reveal Matching Players** modal.
 
 ### 3. IPL Tenable (Top-10 Trivia · 3 Wickets)
-Test your IPL memory across **45 tie-free ranked Top-10 lists**:
-- **Categories**: **All-Time Records** (7), **Country Leaders** (18), and **Franchise Alumni** (20).
+Test your IPL memory across **45 ranked Top-10 lists**:
+- **Categories**: **All-Time Records** (7), **Country Leaders** (18), and **Franchise Leaders** (20 — true per-franchise runs & wickets).
 - **3 Wickets (Lives)**: Guess players in the Top 10 before losing all 3 wickets; duplicate guesses never cost a wicket.
 - **Progress Tracking**: Fuzzy autocomplete without spoilers, Give Up / Replay / Next Puzzle controls, and `localStorage` completion tracking.
 
