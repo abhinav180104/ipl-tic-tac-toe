@@ -8,6 +8,7 @@ export default function TenableTower({
   lastFoundId,
   puzzleCategory,
   wicketsLost = 0,
+  teamCode = null,
 }) {
   const foundSet = new Set(foundIds || []);
   const isFinished = status !== 'playing';
@@ -27,7 +28,7 @@ export default function TenableTower({
           const isJustFound = lastFoundId === player.id;
           const hint =
             !isFound && !isMissedReveal
-              ? getTenableRungHint(player, puzzleCategory, wicketsLost)
+              ? getTenableRungHint(player, puzzleCategory, wicketsLost, teamCode)
               : { showValue: false, clues: [] };
 
           return (

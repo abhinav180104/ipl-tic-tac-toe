@@ -382,6 +382,8 @@ export default function TenableGame({ players, onBackToHub }) {
               : 'Hint 1 Active: Showing Country & stat values on remaining slots.'
             : selectedPuzzle.category === 'country'
             ? 'Final Wicket Hint: Showing IPL Era, 1 franchise & stat values.'
+            : selectedPuzzle.category === 'franchise'
+            ? `Final Wicket Hint: Showing Country, ${selectedPuzzle.teamCode} years & stat values.`
             : 'Final Wicket Hint: Showing Country, IPL Era & stat values.'}
         </div>
       )}
@@ -395,6 +397,7 @@ export default function TenableGame({ players, onBackToHub }) {
         lastFoundId={lastFoundId}
         puzzleCategory={selectedPuzzle.category}
         wicketsLost={state.maxLives - state.livesLeft}
+        teamCode={selectedPuzzle.teamCode}
       />
     </div>
   );

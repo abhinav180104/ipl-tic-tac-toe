@@ -97,6 +97,7 @@ describe('tenableEngine', () => {
       teams: ['DC', 'SRH'],
       firstSeason: 2009,
       lastSeason: 2024,
+      teamSeasons: ['DC:2009', 'SRH:2014', 'SRH:2021', 'DC:2024'],
     };
 
     expect(getTenableRungHint(sample, 'all-time', 0)).toEqual({
@@ -111,6 +112,10 @@ describe('tenableEngine', () => {
     const w2AllTime = getTenableRungHint(sample, 'all-time', 2);
     expect(w2AllTime.showValue).toBe(true);
     expect(w2AllTime.clues).toEqual(['Australia', '2009–2024']);
+
+    const w2Franchise = getTenableRungHint(sample, 'franchise', 2, 'SRH');
+    expect(w2Franchise.showValue).toBe(true);
+    expect(w2Franchise.clues).toEqual(['Australia', '2014–2021']);
 
     const w1Country = getTenableRungHint(sample, 'country', 1);
     expect(w1Country.clues).toEqual(['2009–2024']);

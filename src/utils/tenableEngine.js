@@ -258,7 +258,7 @@ export function applyTenableGuess(state, player) {
   };
 }
 
-export function getTenableRungHint(player, puzzleCategory, wicketsLost = 0) {
+export function getTenableRungHint(player, puzzleCategory, wicketsLost = 0, teamCode = null) {
   if (wicketsLost <= 0 || !player) {
     return { showValue: false, clues: [] };
   }
@@ -269,6 +269,19 @@ export function getTenableRungHint(player, puzzleCategory, wicketsLost = 0) {
         ? String(player.firstSeason)
         : `${player.firstSeason}–${player.lastSeason}`
       : null;
+
+  let franchiseEra = era;
+  if (puzzleCategory === 'franchise' && teamCode && Array.isArray(player.teamSeasons)) {
+    const prefix = `${teamCode}:`;
+    const yrs = player.teamSeasons
+      .filter((ts) => ts.startsWith(prefix))
+      .map((ts) => Number(ts.slice(prefix.length)))
+      .filter((y) => Number.isFinite(y) && y > 0)
+      .sort((a, b) => a - b);
+    if (yrs.length === 1) franchiseEra = String(yrs[0]);
+    else if (yrs.length > 1) franchiseEra = `${yrs[0]}–${yrs[yrs.length - 1]}`;
+  }
+
   const primaryTeam = player.teams?.[0] || null;
 
   const clues = [];
@@ -277,7 +290,10 @@ export function getTenableRungHint(player, puzzleCategory, wicketsLost = 0) {
     if (wicketsLost >= 2 && primaryTeam) clues.push(primaryTeam);
   } else {
     if (player.country) clues.push(player.country);
-    if (wicketsLost >= 2 && era) clues.push(era);
+    if (wicketsLost >= 2) {
+      const targetEra = puzzleCategory === 'franchise' ? franchiseEra : era;
+      if (targetEra) clues.push(targetEra);
+    }
   }
 
   return { showValue: true, clues };
