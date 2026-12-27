@@ -17,6 +17,7 @@ import GameHub from './components/GameHub.jsx';
 import BingoGame from './components/bingo/BingoGame.jsx';
 import TenableGame from './components/tenable/TenableGame.jsx';
 import ContextoGame from './components/contexto/ContextoGame.jsx';
+import CareerPathGame from './components/careerpath/CareerPathGame.jsx';
 import HomePage from './components/HomePage.jsx';
 import HeaderControls from './components/HeaderControls.jsx';
 import OnlineLobby from './components/OnlineLobby.jsx';
@@ -714,6 +715,8 @@ export default function App() {
           <TenableGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
         ) : activeGame === 'contexto' ? (
           <ContextoGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
+        ) : activeGame === 'careerpath' ? (
+          <CareerPathGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
         ) : view === 'home' ? (
           <HomePage
             preset={preset}

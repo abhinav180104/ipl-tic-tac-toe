@@ -117,6 +117,25 @@ export default function HowToPlayModal({ isOpen, onClose }) {
               </li>
             </ul>
           </section>
+
+          <hr className="border-[#D8D5CC] dark:border-[#2A303A]" />
+
+          <section className="space-y-1.5">
+            <h3 className="font-display text-base font-extrabold uppercase tracking-tight text-[#E11D48] dark:text-rose-400">
+              IPL Career Path (Timeline · 3 Wickets)
+            </h3>
+            <p>
+              Guess the IPL cricketer from their chronological franchise timeline. Every path is verified <strong className="text-slate-900 dark:text-white">100% unique</strong> across all 808 players.
+            </p>
+            <ul className="list-disc pl-4 space-y-1">
+              <li>
+                <strong className="text-slate-900 dark:text-white">Evolving Clues:</strong> Start with franchises only. Lose your 1st wicket to unlock <span className="font-semibold">stint years</span>; lose your 2nd wicket to unlock <span className="font-semibold">Country &amp; Playing Role</span>.
+              </li>
+              <li>
+                <strong className="text-slate-900 dark:text-white">Difficulty Pools:</strong> <span className="font-semibold">Superstars</span> (3+ teams &amp; 60+ matches), <span className="font-semibold">Stars</span> (2+ teams &amp; 40+), or <span className="font-semibold">Hard</span> (2+ teams &amp; 15+).
+              </li>
+            </ul>
+          </section>
         </div>
       </div>
     </div>

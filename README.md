@@ -1,6 +1,6 @@
-# IPL Games — Grid, Bingo, Tenable & Contexto
+# IPL Games — Grid, Bingo, Tenable, Contexto & Career Path
 
-A responsive cricket trivia web app featuring **four standalone IPL games** sharing a single dataset (updated through **IPL 2026**), franchise crests, Light & Dark themes, a desktop left sidebar / mobile slide-out drawer switcher, and an editorial cricket-ground aesthetic.
+A responsive cricket trivia web app featuring **five standalone IPL games** sharing a single dataset (updated through **IPL 2026**), franchise crests, Light & Dark themes, a desktop left sidebar / mobile slide-out drawer switcher, and an editorial cricket-ground aesthetic.
 
 **Live Demo:** https://abhinav180104.github.io/ipl-tic-tac-toe/
 
@@ -34,6 +34,12 @@ A *Contextinho*-inspired IPL player guessing game where you hunt down the secret
 - **3 Difficulty Pools**: **Superstars** (`85+ matches` or Orange/Purple Cap / MVP winner, 119 players), **Stars** (`35+ matches`, 237 players), and **Hard** (`15+ matches`, 389 players). All 808 players remain guessable in every tier.
 - **Teammate & Era Similarity Ranking**: Ranks all 808 players `#1..#808` using direct **teammate seasons** (`TEAM:YEAR`), shared franchises, active era overlap, IDF-weighted nationality, playing role (`Batter` / `Bowler` / `All-Rounder`), and career stats/awards.
 - **Temperature Bars & Hints**: Color-coded proximity feedback (*Scorching / Hot / Warm / Cool / Cold*), a **Hint** button that reveals a player ranked halfway closer to `#1` (`x/2` or `(x+1)/2`), inline Rules toggle, emoji **Share** summary, and post-game **Top 15 Closest Cricketers** reveal.
+
+### 5. IPL Career Path (Timeline · 3 Wickets)
+Guess the IPL cricketer from their chronological franchise timeline (verified **100% unique** across all 808 players):
+- **Evolving 3-Wicket Clues**: Start with franchises only → **Wicket 1** unlocks exact stint years → **Wicket 2** unlocks **Country & Playing Role**.
+- **3 Difficulty Pools**: **Superstars** (`3+ teams & 60+ matches`), **Stars** (`2+ teams & 40+ matches`), and **Hard** (`2+ teams & 15+ matches`).
+- **Post-Game Breakdown**: Reveals per-franchise runs & wickets on each stint plus streak tracking in `localStorage`.
 
 ---
 
