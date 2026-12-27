@@ -36,15 +36,15 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
   };
 
   return (
-    <div className="mx-auto w-full max-w-3xl py-2 sm:py-5 space-y-4">
+    <div className="mx-auto w-full max-w-3xl py-1 sm:py-3 space-y-4">
       <div className="flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBackToHub}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Games
+          All Games
         </button>
 
         <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300">
@@ -54,19 +54,30 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
 
       {/* Mowed-Turf Hero Banner */}
       <div
-        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] p-6 sm:p-7 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
+        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-4 sm:px-6 sm:py-5 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 28px, transparent 28px, transparent 56px)',
         }}
       >
+        <svg
+          viewBox="0 0 180 140"
+          className="pointer-events-none absolute -right-4 -bottom-4 h-28 w-36 opacity-20 hidden sm:block"
+          aria-hidden="true"
+        >
+          <circle cx="95" cy="70" r="64" fill="none" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="4 4" />
+          <rect x="80" y="24" width="30" height="92" rx="2" fill="#D6B88D" />
+          <line x1="76" y1="36" x2="114" y2="36" stroke="#FFFFFF" strokeWidth="1.5" />
+          <line x1="76" y1="104" x2="114" y2="104" stroke="#FFFFFF" strokeWidth="1.5" />
+        </svg>
+
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full bg-black/25 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
-              <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+              <span className="h-2 w-2 rounded-full bg-amber-400" />
               <span>Top-10 Trivia · 3 Wickets</span>
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-none text-white">
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
               IPL Tenable
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed">
@@ -82,6 +93,39 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
             <Shuffle className="h-4 w-4" />
             Play Random
           </button>
+        </div>
+      </div>
+
+      {/* How to Play Card */}
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 space-y-2.5 shadow-sm">
+        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          How to Play (3 Wickets)
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
+              1. Pick a Top-10
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Choose from <strong className="text-slate-800 dark:text-slate-200">45 ranked lists</strong> across All-Time, Countries &amp; Franchise leaders.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#B91C1C] dark:text-red-400">
+              2. 3 Wickets
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Name all 10 ranked players before losing <strong className="text-slate-800 dark:text-slate-200">3 wickets</strong>. Duplicates are free.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
+              3. Wicket Hints
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Wicket 1 reveals <strong className="text-slate-800 dark:text-slate-200">Country/Era &amp; stats</strong>; Wicket 2 adds franchise years.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -119,7 +163,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
               key={puzzle.id}
               type="button"
               onClick={() => onSelectPuzzle(puzzle)}
-              className={`group flex flex-col justify-between rounded-xl border border-t-[3px] p-3.5 text-left transition cursor-pointer ${
+              className={`group flex flex-col justify-between rounded-xl border border-t-[3px] p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                 isCompleted
                   ? 'border-emerald-500/40 dark:border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/20'
                   : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500'

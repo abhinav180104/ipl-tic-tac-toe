@@ -230,27 +230,17 @@ export default function BingoGame({ players, onBackToHub }) {
       : null;
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-3 sm:px-4 py-4 sm:py-6 space-y-3 sm:space-y-4">
+    <div className="mx-auto w-full max-w-2xl py-2 sm:py-4 space-y-3.5">
       {/* Top bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onBackToHub}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Games
-          </button>
-          <button
-            type="button"
-            onClick={() => setPhase('setup')}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            Setup
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setPhase('setup')}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back
+        </button>
 
         <button
           type="button"
@@ -258,7 +248,7 @@ export default function BingoGame({ players, onBackToHub }) {
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          New Board
+          New
         </button>
       </div>
 
@@ -279,21 +269,43 @@ export default function BingoGame({ players, onBackToHub }) {
 
       {/* Ready preview card (Pitch Inspection), Active player card, or Post-game summary */}
       {phase === 'ready' ? (
-        <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#C4A26F] bg-white dark:bg-[#171B21] p-5 text-center shadow-sm space-y-3">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#92400E] dark:text-amber-400">
-              <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
-              Pitch Inspection
+        <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm">
+          <div
+            className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 text-white border-b-2 border-[#C4A26F]"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 24px, transparent 24px, transparent 48px)',
+            }}
+          >
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight leading-none text-white">
+                  IPL Bingo
+                </h1>
+                <span className="rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100 capitalize">
+                  {difficulty}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-emerald-100/90">
+                Pitch inspection — study the 16 tiles before your innings begins.
+              </p>
             </div>
-            <h3 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white leading-none">
-              Scan the 16 Tiles
-            </h3>
-            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Study the grid below before your innings begins.
+            <div className="text-right">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                Deck
+              </div>
+              <div className="font-display text-xl font-extrabold leading-none tabular-nums">
+                {bingoState.deck.length}
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 text-center space-y-3">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Scan the 16 tiles below before drawing your first cricketer.
               {timerEnabled ? ` The ${timerDuration}s shot clock starts when you draw.` : ''}
             </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
               onClick={() => {
@@ -313,6 +325,7 @@ export default function BingoGame({ players, onBackToHub }) {
               <Shuffle className="h-4 w-4" />
               Shuffle Board
             </button>
+          </div>
           </div>
         </div>
       ) : !isFinished ? (

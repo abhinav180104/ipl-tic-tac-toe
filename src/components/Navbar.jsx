@@ -1,14 +1,11 @@
-import { HelpCircle, Sun, Moon, Github, Home, Linkedin, Menu } from 'lucide-react';
+import { HelpCircle, Sun, Moon, Github, Linkedin, Menu } from 'lucide-react';
 
 export default function Navbar({
   theme,
   onToggleTheme,
   onOpenHelp,
-  activeGame,
   onSelectGame,
   onOpenSidebar,
-  showModesButton,
-  onGoGridModes,
 }) {
   return (
     <nav className="w-full border-b border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21]">
@@ -56,16 +53,6 @@ export default function Navbar({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          {activeGame === 'grid' && showModesButton && (
-            <button
-              type="button"
-              onClick={onGoGridModes}
-              className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200 dark:hover:bg-[#1E232B] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
-            >
-              <Home className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Modes</span>
-            </button>
-          )}
           <button
             type="button"
             onClick={onOpenHelp}

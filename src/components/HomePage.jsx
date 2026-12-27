@@ -1,171 +1,250 @@
-import { Cpu, Wifi, Users, Grid3X3, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, Cpu, Wifi, Users, Grid3X3, Play } from 'lucide-react';
 
 const MODES = [
   {
     id: 'cpu',
     title: 'vs. CPU',
-    badge: 'Single Player',
-    description: 'Challenge the AI across Easy, Medium, and Hard (Minimax) difficulty tiers.',
+    meta: 'Easy / Med / Hard',
+    description: 'Play against the AI (Minimax on Hard).',
     icon: Cpu,
-    topBorder: 'border-t-[#166534] dark:border-t-emerald-500',
-    iconClass:
-      'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300',
-    badgeClass:
-      'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-300',
-    ctaClass: 'text-emerald-800 dark:text-emerald-400',
+    activeClass:
+      'border-[#166534] dark:border-emerald-500 border-t-[3px] border-t-[#166534] dark:border-t-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/35',
+    titleClass: 'text-[#14532D] dark:text-emerald-300',
   },
   {
     id: 'online',
     title: 'Online 2P',
-    badge: '2 Devices',
-    description: 'Create a room or join with a code / invite link to play live across two devices.',
+    meta: '2 Devices',
+    description: 'Share a room code or invite link.',
     icon: Wifi,
-    topBorder: 'border-t-[#B91C1C] dark:border-t-red-500',
-    iconClass:
-      'bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300',
-    badgeClass:
-      'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800/50 text-red-700 dark:text-red-300',
-    ctaClass: 'text-red-700 dark:text-red-400',
+    activeClass:
+      'border-[#B91C1C] dark:border-red-500 border-t-[3px] border-t-[#B91C1C] dark:border-t-red-400 bg-red-50/70 dark:bg-red-950/35',
+    titleClass: 'text-[#991B1B] dark:text-red-300',
   },
   {
     id: '2p',
-    title: '2P Pass & Play',
-    badge: 'Local',
-    description: 'Take turns head-to-head on the same device. First to 3-in-a-row wins.',
+    title: '2P Local',
+    meta: 'Same Device',
+    description: 'Pass & play head-to-head.',
     icon: Users,
-    topBorder: 'border-t-[#B45309] dark:border-t-amber-500',
-    iconClass:
-      'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300',
-    badgeClass:
-      'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/50 text-amber-800 dark:text-amber-300',
-    ctaClass: 'text-amber-800 dark:text-amber-400',
+    activeClass:
+      'border-[#B45309] dark:border-amber-500 border-t-[3px] border-t-[#B45309] dark:border-t-amber-400 bg-amber-50/70 dark:bg-amber-950/35',
+    titleClass: 'text-[#92400E] dark:text-amber-300',
   },
   {
     id: 'solo',
     title: 'Solo Grid',
-    badge: '9 or 12 Guesses',
-    description: 'Fill all 9 intersecting squares within a limited number of guesses.',
+    meta: '9 or 12 Guesses',
+    description: 'Fill all 9 squares solo.',
     icon: Grid3X3,
-    topBorder: 'border-t-[#1D4ED8] dark:border-t-blue-500',
-    iconClass:
-      'bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-300',
-    badgeClass:
-      'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/50 text-blue-700 dark:text-blue-300',
-    ctaClass: 'text-blue-700 dark:text-blue-400',
+    activeClass:
+      'border-[#1D4ED8] dark:border-blue-500 border-t-[3px] border-t-[#1D4ED8] dark:border-t-blue-400 bg-blue-50/70 dark:bg-blue-950/35',
+    titleClass: 'text-[#1E40AF] dark:text-blue-300',
   },
 ];
 
-export default function HomePage({ preset, onPresetChange, onSelectMode }) {
+const PRESET_OPTIONS = [
+  {
+    id: 'mixed',
+    label: 'Mixed',
+    description: 'Teams, countries, stats & awards',
+  },
+  {
+    id: 'all-teams',
+    label: 'All Teams',
+    description: 'All 15 IPL franchises',
+  },
+  {
+    id: 'active-teams',
+    label: 'Active Teams',
+    description: '10 current IPL franchises',
+  },
+];
+
+export default function HomePage({ preset, onPresetChange, onSelectMode, onBackToHub }) {
+  const [selectedMode, setSelectedMode] = useState('cpu');
+  const activeMode = MODES.find((m) => m.id === selectedMode) || MODES[0];
+
   return (
-    <section className="w-full max-w-2xl mx-auto my-auto py-3 sm:py-6 space-y-5">
+    <section className="mx-auto w-full max-w-3xl py-1 sm:py-3 space-y-4">
+      <div className="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={onBackToHub}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          All Games
+        </button>
+
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-800 dark:text-emerald-300">
+          3×3 Tic-Tac-Toe
+        </span>
+      </div>
+
       {/* Cricket Ground Hero Banner */}
       <div
-        className="relative overflow-hidden rounded-xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] p-6 sm:p-7 text-white shadow-sm"
+        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-4 sm:px-6 sm:py-5 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 28px, transparent 28px, transparent 56px)',
         }}
       >
-        {/* Decorative Cricket Pitch & Boundary Arc */}
         <svg
           viewBox="0 0 180 140"
-          className="pointer-events-none absolute -right-4 -bottom-4 h-36 w-44 opacity-25 hidden sm:block"
+          className="pointer-events-none absolute -right-4 -bottom-4 h-28 w-36 opacity-20 hidden sm:block"
           aria-hidden="true"
         >
           <circle cx="95" cy="70" r="64" fill="none" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="4 4" />
           <rect x="80" y="24" width="30" height="92" rx="2" fill="#D6B88D" />
           <line x1="76" y1="36" x2="114" y2="36" stroke="#FFFFFF" strokeWidth="1.5" />
           <line x1="76" y1="104" x2="114" y2="104" stroke="#FFFFFF" strokeWidth="1.5" />
-          <circle cx="92" cy="33" r="1.5" fill="#FFFFFF" />
-          <circle cx="95" cy="33" r="1.5" fill="#FFFFFF" />
-          <circle cx="98" cy="33" r="1.5" fill="#FFFFFF" />
-          <circle cx="92" cy="107" r="1.5" fill="#FFFFFF" />
-          <circle cx="95" cy="107" r="1.5" fill="#FFFFFF" />
-          <circle cx="98" cy="107" r="1.5" fill="#FFFFFF" />
         </svg>
 
-        <div className="relative z-10 space-y-3">
+        <div className="relative z-10 space-y-2">
           <div className="inline-flex items-center gap-2 rounded-full bg-black/25 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
-            <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
-            <span>IPL Cricket Trivia</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span>3×3 Tic-Tac-Toe</span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-white leading-none">
-            IPL Tic-Tac-Toe
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white leading-none">
+            IPL Grid
           </h1>
 
-          <p className="text-sm text-emerald-100/90 max-w-md leading-relaxed">
+          <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed">
             Name a cricketer who matches both the row &amp; column criteria across franchises, nationalities, stats, and IPL awards.
           </p>
+        </div>
+      </div>
 
-          <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-100">
-            <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1">
-              Data updated through IPL 2026
-            </span>
+      {/* Unified Setup Card */}
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 sm:p-5 space-y-4 shadow-sm">
+        {/* Select Mode */}
+        <div>
+          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            Select Mode
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {MODES.map((m) => {
+              const Icon = m.icon;
+              const isSelected = selectedMode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setSelectedMode(m.id)}
+                  className={`rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                    isSelected
+                      ? m.activeClass
+                      : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isSelected ? m.titleClass : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    />
+                    <span
+                      className={`font-display text-lg font-extrabold uppercase tracking-tight truncate ${
+                        isSelected ? m.titleClass : 'text-slate-900 dark:text-white'
+                      }`}
+                    >
+                      {m.title}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-[10px] font-bold text-slate-700 dark:text-slate-300">
+                    {m.meta}
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                    {m.description}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </div>
-      </div>
 
-      {/* Board Mix Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-4 py-2.5">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Board Mix
-        </span>
-        <div className="flex flex-wrap items-center gap-1">
-          {[
-            { id: 'mixed', label: 'Mixed (Teams + Countries + Stats)' },
-            { id: 'all-teams', label: 'All Teams' },
-            { id: 'active-teams', label: 'Active Teams' },
-          ].map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => onPresetChange(opt.id)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
-                preset === opt.id
-                  ? 'bg-[#166534] text-white dark:bg-emerald-600'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        {/* Select Board Mix */}
+        <div>
+          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            Select Board Mix
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {PRESET_OPTIONS.map((opt) => {
+              const isSelected = preset === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onPresetChange(opt.id)}
+                  className={`rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                    isSelected
+                      ? 'border-[#166534] dark:border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/35'
+                      : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
+                  }`}
+                >
+                  <div
+                    className={`text-xs font-extrabold uppercase tracking-wide ${
+                      isSelected
+                        ? 'text-[#14532D] dark:text-emerald-300'
+                        : 'text-slate-900 dark:text-white'
+                    }`}
+                  >
+                    {opt.label}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    {opt.description}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Primary Play CTA */}
+        <button
+          type="button"
+          onClick={() => onSelectMode(selectedMode)}
+          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#166534] dark:bg-emerald-600 hover:bg-[#14532D] dark:hover:bg-emerald-500 px-4 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-sm transition cursor-pointer"
+        >
+          <Play className="h-4 w-4 fill-current" />
+          Play IPL Grid ({activeMode.title})
+        </button>
       </div>
 
-      {/* 2x2 Mode Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        {MODES.map(({ id, title, badge, description, icon: Icon, topBorder, iconClass, badgeClass, ctaClass }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => onSelectMode(id)}
-            className={`group flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] ${topBorder} bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-5 text-left transition cursor-pointer`}
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <div className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border ${iconClass}`}>
-                  <Icon className="h-4 w-4" />
-                </div>
-                <span className={`rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${badgeClass}`}>
-                  {badge}
-                </span>
-              </div>
-
-              <h2 className="mt-3.5 font-display text-2xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
-                {title}
-              </h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                {description}
-              </p>
+      {/* How to Play Card */}
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 sm:p-5 space-y-3 shadow-sm">
+        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          How to Play
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
+              1. Match Both Axes
             </div>
-
-            <div className={`mt-4 inline-flex items-center gap-1 text-xs font-bold ${ctaClass} group-hover:translate-x-0.5 transition-transform`}>
-              <span>Play {title}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Name an IPL cricketer who satisfies both the <strong className="text-slate-800 dark:text-slate-200">row and column</strong> criteria.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
+              2. No Repeats
             </div>
-          </button>
-        ))}
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Use each player once per game. Wrong guesses forfeit your turn (or cost <strong className="text-slate-800 dark:text-slate-200">1 guess</strong> in Solo).
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+            <div className="font-display text-sm font-extrabold uppercase text-[#0284C7] dark:text-sky-400">
+              3. Win &amp; Reveal
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Get <strong className="text-slate-800 dark:text-slate-200">3-in-a-row</strong> (or fill all 9 in Solo), then reveal all valid answers per square.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
-import { RefreshCw, SlidersHorizontal, Cpu, Wifi, Users, Grid3X3 } from 'lucide-react';
+import {
+  ArrowLeft,
+  RefreshCw,
+  SlidersHorizontal,
+  Cpu,
+  Wifi,
+  Users,
+  Grid3X3,
+} from 'lucide-react';
 
 const PRESET_SHORT = {
   mixed: 'Mixed',
@@ -46,6 +54,7 @@ export default function HeaderControls({
   timerEnabled,
   onToggleTimer,
   onNewBoard,
+  onBack,
 }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const popoverRef = useRef(null);
@@ -69,32 +78,19 @@ export default function HeaderControls({
   }, [settingsOpen]);
 
   return (
-    <header className="w-full max-w-2xl mx-auto space-y-2">
-      {/* Row 1: Color-Coded 4-Tab Mode Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-1">
-        {MODE_TABS.map(({ id, label, icon: Icon, activeClass }) => {
-          const isActive = mode === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onModeChange(id)}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 px-2.5 text-xs font-bold transition cursor-pointer ${
-                isActive
-                  ? activeClass
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-[#F6F5F0] dark:hover:bg-[#0F1216] hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
-              <span>{label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Row 2: Slim Match Utility Strip */}
+    <header className="w-full max-w-2xl mx-auto space-y-3">
+      {/* Unified Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back
+        </button>
+
+        <div className="flex flex-wrap items-center gap-1.5">
           {mode === 'cpu' && (
             <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-0.5">
               {['easy', 'medium', 'hard'].map((lvl) => (
@@ -102,7 +98,7 @@ export default function HeaderControls({
                   key={lvl}
                   type="button"
                   onClick={() => onDifficultyChange(lvl)}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold capitalize transition cursor-pointer ${
+                  className={`rounded-md px-2 py-1 text-[11px] font-semibold capitalize transition cursor-pointer ${
                     difficulty === lvl
                       ? 'bg-[#166534] dark:bg-emerald-600 text-white'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -121,7 +117,7 @@ export default function HeaderControls({
                   key={n}
                   type="button"
                   onClick={() => onSoloMaxGuessesChange(n)}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                  className={`rounded-md px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
                     soloMaxGuesses === n
                       ? 'bg-[#1D4ED8] dark:bg-blue-600 text-white'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -133,14 +129,6 @@ export default function HeaderControls({
             </div>
           )}
 
-          {(mode === '2p' || mode === 'online') && (
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Board: <span className="text-slate-800 dark:text-slate-200">{PRESET_SHORT[preset] || 'Mixed'}</span>
-            </span>
-          )}
-        </div>
-
-        <div className="flex items-center gap-1.5 ml-auto">
           <div className="relative" ref={popoverRef}>
             <button
               type="button"
@@ -211,11 +199,60 @@ export default function HeaderControls({
           <button
             type="button"
             onClick={onNewBoard}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#166534] hover:bg-[#15803D] dark:bg-emerald-600 dark:hover:bg-emerald-500 px-3 text-xs font-bold text-white transition cursor-pointer"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
-            <span>New Board</span>
+            <span>New</span>
           </button>
+        </div>
+      </div>
+
+      {/* Mowed-Turf Stadium Header Card */}
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm">
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 text-white border-b-2 border-[#C4A26F]"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 24px, transparent 24px, transparent 48px)',
+          }}
+        >
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight leading-none text-white">
+                IPL Grid
+              </h1>
+              <span className="rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100">
+                {PRESET_SHORT[preset] || 'Mixed'}
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-emerald-100/90">
+              Name a cricketer who matches both the row &amp; column criteria.
+            </p>
+          </div>
+        </div>
+
+        {/* 4-Tab Mode Switcher inside Card Body */}
+        <div className="p-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
+            {MODE_TABS.map(({ id, label, icon: Icon, activeClass }) => {
+              const isActive = mode === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onModeChange(id)}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 px-2.5 text-xs font-bold transition cursor-pointer ${
+                    isActive
+                      ? activeClass
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-[#F6F5F0] dark:hover:bg-[#0F1216] hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </header>

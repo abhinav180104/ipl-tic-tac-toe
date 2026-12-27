@@ -46,7 +46,7 @@ export default function CareerPathSetup({
     poolMode === 'superstars' ? 'Superstars' : poolMode === 'hard' ? 'Hard' : 'Stars';
 
   return (
-    <div className="mx-auto w-full max-w-2xl py-2 sm:py-5 space-y-4">
+    <div className="mx-auto w-full max-w-3xl py-1 sm:py-3 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -75,13 +75,23 @@ export default function CareerPathSetup({
 
       {/* Hero Pitch Banner */}
       <div
-        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] p-5 sm:p-6 text-white shadow-sm"
+        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-4 sm:px-6 sm:py-5 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 24px, transparent 24px, transparent 48px)',
         }}
       >
-        <div className="space-y-2">
+        <svg
+          viewBox="0 0 180 140"
+          className="pointer-events-none absolute -right-4 -bottom-4 h-28 w-36 opacity-20 hidden sm:block"
+          aria-hidden="true"
+        >
+          <circle cx="95" cy="70" r="64" fill="none" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="4 4" />
+          <rect x="80" y="24" width="30" height="92" rx="2" fill="#D6B88D" />
+          <line x1="76" y1="36" x2="114" y2="36" stroke="#FFFFFF" strokeWidth="1.5" />
+          <line x1="76" y1="104" x2="114" y2="104" stroke="#FFFFFF" strokeWidth="1.5" />
+        </svg>
+        <div className="relative z-10 space-y-2">
           <div className="inline-flex items-center gap-2 rounded-full bg-black/25 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
             <span className="h-2 w-2 rounded-full bg-rose-400" />
             <span>Timeline · 3 Wickets</span>
@@ -110,7 +120,7 @@ export default function CareerPathSetup({
                   key={opt.id}
                   type="button"
                   onClick={() => onPoolModeChange(opt.id)}
-                  className={`rounded-xl border p-3.5 text-left transition cursor-pointer ${
+                  className={`rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                     isSelected
                       ? opt.activeClass
                       : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'

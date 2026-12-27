@@ -687,11 +687,8 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         onOpenHelp={() => setHelpOpen(true)}
-        activeGame={activeGame}
         onSelectGame={handleSelectGame}
         onOpenSidebar={() => setSidebarOpen(true)}
-        showModesButton={view === 'game'}
-        onGoGridModes={handleGoHome}
       />
 
       <div className="flex-1 flex min-w-0">
@@ -722,6 +719,7 @@ export default function App() {
             preset={preset}
             onPresetChange={setPreset}
             onSelectMode={handleSelectModeFromHome}
+            onBackToHub={() => handleSelectGame('hub')}
           />
         ) : (
           <>
@@ -739,6 +737,7 @@ export default function App() {
             setTimerEnabled((v) => !v);
             setTimeLeft(TURN_SECONDS);
           }}
+          onBack={handleGoHome}
           onNewBoard={() => {
             if (mode === 'online') {
               if (onlineState.status !== 'connected') return;

@@ -52,7 +52,7 @@ export default function GameHub({ onSelectGame }) {
         <button
           type="button"
           onClick={() => onSelectGame('grid')}
-          className="group lg:col-span-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#166534] dark:border-t-emerald-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition cursor-pointer"
+          className="group lg:col-span-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#166534] dark:border-t-emerald-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -82,7 +82,7 @@ export default function GameHub({ onSelectGame }) {
         <button
           type="button"
           onClick={() => onSelectGame('bingo')}
-          className="group lg:col-span-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#7C3AED] dark:border-t-violet-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition cursor-pointer"
+          className="group lg:col-span-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#7C3AED] dark:border-t-violet-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -112,7 +112,7 @@ export default function GameHub({ onSelectGame }) {
         <button
           type="button"
           onClick={() => onSelectGame('tenable')}
-          className="group lg:col-span-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#B45309] dark:border-t-amber-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition cursor-pointer"
+          className="group lg:col-span-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#B45309] dark:border-t-amber-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -142,7 +142,7 @@ export default function GameHub({ onSelectGame }) {
         <button
           type="button"
           onClick={() => onSelectGame('contexto')}
-          className="group lg:col-span-2 lg:col-start-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#0284C7] dark:border-t-sky-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition cursor-pointer"
+          className="group lg:col-span-2 lg:col-start-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#0284C7] dark:border-t-sky-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -172,7 +172,7 @@ export default function GameHub({ onSelectGame }) {
         <button
           type="button"
           onClick={() => onSelectGame('careerpath')}
-          className="group sm:col-span-2 lg:col-span-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#E11D48] dark:border-t-rose-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition cursor-pointer"
+          className="group sm:col-span-2 lg:col-span-2 flex flex-col justify-between rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] border-t-[3px] border-t-[#E11D48] dark:border-t-rose-500 bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
