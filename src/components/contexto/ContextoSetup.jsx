@@ -239,7 +239,7 @@ export default function ContextoSetup({
 
         {/* Visual Example */}
         <div className="space-y-1.5">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-0.5">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">
             Example (if secret player #1 is Virat Kohli)
           </div>
           {EXAMPLE_ROWS.map((row) => (

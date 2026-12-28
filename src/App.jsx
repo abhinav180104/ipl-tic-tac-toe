@@ -683,13 +683,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-        onOpenHelp={() => setHelpOpen(true)}
-        onSelectGame={handleSelectGame}
-        onOpenSidebar={() => setSidebarOpen(true)}
-      />
+      {/* Full-width neon gradient top rail */}
+      <div className="sticky top-0 z-50 h-[2px] w-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-violet-500" />
 
       <div className="flex-1 flex min-w-0">
         <GameSidebar
@@ -703,7 +698,16 @@ export default function App() {
         />
 
         <div className="flex-1 min-w-0 flex flex-col">
-          <main className="flex-1 w-full px-4 py-5 sm:py-7 flex flex-col gap-4">
+          <Navbar
+            theme={theme}
+            onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            onOpenHelp={() => setHelpOpen(true)}
+            activeGame={activeGame}
+            onSelectGame={handleSelectGame}
+            onOpenSidebar={() => setSidebarOpen(true)}
+          />
+
+          <main className="flex-1 w-full px-4 sm:px-6 py-5 sm:py-7 flex flex-col gap-4">
         {activeGame === 'hub' ? (
           <GameHub onSelectGame={handleSelectGame} />
         ) : activeGame === 'bingo' ? (
@@ -887,11 +891,12 @@ export default function App() {
           </>
         )}
       </main>
+
+      <Footer onOpenHelp={() => setHelpOpen(true)} />
         </div>
       </div>
 
       <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
-      <Footer onOpenHelp={() => setHelpOpen(true)} />
     </div>
   );
 }

@@ -146,7 +146,7 @@ export default function OnlineLobby({
           <button
             type="button"
             onClick={onLeaveRoom}
-            className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+            className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
           >
             Cancel
           </button>
@@ -162,7 +162,7 @@ export default function OnlineLobby({
           <button
             type="button"
             onClick={onLeaveRoom}
-            className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+            className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
           >
             Cancel
           </button>

@@ -431,7 +431,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
         <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
           <span>Career Path ({state.stints.length} Stints)</span>
           {!clues.showYears && (
-            <span className="inline-flex items-center gap-1 text-slate-400 dark:text-slate-500">
+            <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
               <Lock className="h-3 w-3" />
               Years unlock after Wicket 1
             </span>
@@ -488,7 +488,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
                     {stint.yearLabel}
                   </span>
                 ) : (
-                  <span className="shrink-0 inline-flex items-center gap-1 rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="shrink-0 inline-flex items-center gap-1 rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <Lock className="h-2.5 w-2.5" />
                     ????
                   </span>

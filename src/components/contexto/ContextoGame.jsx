@@ -537,7 +537,7 @@ export default function ContextoGame({ players, onBackToHub }) {
                     </>
                   ) : (
                     <>
-                      <Flag className="h-4 w-4 text-slate-500" />
+                      <Flag className="h-4 w-4 text-slate-500 dark:text-slate-400" />
                       <span className="text-slate-500 dark:text-slate-400">
                         The secret player was
                       </span>
@@ -592,19 +592,19 @@ export default function ContextoGame({ players, onBackToHub }) {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
               <div className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] p-2">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Matches</div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Matches</div>
                 <div className="font-display text-lg font-extrabold text-slate-900 dark:text-white">{target.matches}</div>
               </div>
               <div className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] p-2">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Seasons</div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Seasons</div>
                 <div className="font-display text-lg font-extrabold text-slate-900 dark:text-white">{target.seasons}</div>
               </div>
               <div className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] p-2">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Runs</div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Runs</div>
                 <div className="font-display text-lg font-extrabold text-slate-900 dark:text-white">{target.stats?.runs ?? 0}</div>
               </div>
               <div className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] p-2">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Wickets</div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Wickets</div>
                 <div className="font-display text-lg font-extrabold text-slate-900 dark:text-white">{target.stats?.wickets ?? 0}</div>
               </div>
             </div>
