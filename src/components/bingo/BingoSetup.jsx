@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   Infinity as InfinityIcon,
   Layers,
+  LayoutGrid,
   Play,
   Timer,
   Trophy,
@@ -95,8 +96,8 @@ export default function BingoSetup({
           All Games
         </button>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-50 dark:bg-violet-950/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-violet-800 dark:text-violet-300">
-          4×4 Card Matching
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+          4×4 · FULL HOUSE
         </span>
       </div>
 
@@ -122,9 +123,13 @@ export default function BingoSetup({
           </svg>
 
           <div className="relative z-10 space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-black/25 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
-              <span className="h-2 w-2 rounded-full bg-violet-400" />
-              <span>4×4 Card Matching</span>
+            <div className="inline-flex items-center gap-2">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-black/30 border border-white/15 text-violet-300">
+                <LayoutGrid className="h-3 w-3" />
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-100/90">
+                4×4 Card Matching
+              </span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">

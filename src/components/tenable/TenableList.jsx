@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { ArrowLeft, Check, Shuffle, Trophy } from 'lucide-react';
+import { ArrowLeft, Check, ListOrdered, Shuffle, Trophy } from 'lucide-react';
 import { TEAMS } from '../../data/teams.js';
 
 const CATEGORIES = [
@@ -47,9 +47,20 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
           All Games
         </button>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300">
-          {solvedCount} / {puzzles.length} Solved
-        </span>
+        <div className="inline-flex items-center gap-2.5 rounded-md border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-white/[0.04] px-2.5 py-1">
+          <span className="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200 tabular-nums">
+            {solvedCount}/{puzzles.length}
+          </span>
+          <div className="w-16 h-1.5 rounded-sm bg-slate-200 dark:bg-white/10 overflow-hidden">
+            <div
+              className="h-full bg-[#B45309] dark:bg-amber-400 transition-all duration-300"
+              style={{ width: `${(solvedCount / Math.max(1, puzzles.length)) * 100}%` }}
+            />
+          </div>
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Solved
+          </span>
+        </div>
       </div>
 
       {/* Mowed-Turf Hero Banner */}
@@ -73,9 +84,13 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-black/25 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
-              <span className="h-2 w-2 rounded-full bg-amber-400" />
-              <span>Top-10 Trivia · 3 Wickets</span>
+            <div className="inline-flex items-center gap-2">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-black/30 border border-white/15 text-amber-300">
+                <ListOrdered className="h-3 w-3" />
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-100/90">
+                Top-10 Trivia · 3 Wickets
+              </span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
               IPL Tenable

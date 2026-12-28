@@ -1,4 +1,4 @@
-import { ArrowLeft, Crown, Flame, Lightbulb, Play, Star, Trophy } from 'lucide-react';
+import { ArrowLeft, Crown, Flame, Lightbulb, Play, Star, Target, Trophy } from 'lucide-react';
 
 const POOL_OPTIONS = [
   {
@@ -17,7 +17,7 @@ const POOL_OPTIONS = [
     id: 'standard',
     label: 'Stars',
     meta: '35+ IPL Matches · 237',
-    description: 'Recognizable IPL stars & regulars (2008–2026).',
+    description: 'Recognizable IPL stars & regulars.',
     icon: Star,
     activeClass:
       'border-[#0284C7] dark:border-sky-500 border-t-[3px] border-t-[#0284C7] dark:border-t-sky-400 bg-sky-50/70 dark:bg-sky-950/35',
@@ -131,9 +131,13 @@ export default function ContextoSetup({
           <line x1="76" y1="104" x2="114" y2="104" stroke="#FFFFFF" strokeWidth="1.5" />
         </svg>
         <div className="relative z-10 space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-black/25 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-100">
-            <span className="h-2 w-2 rounded-full bg-sky-400" />
-            <span>Similarity · Unlimited Guesses</span>
+          <div className="inline-flex items-center gap-2">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-black/30 border border-white/15 text-sky-300">
+              <Target className="h-3 w-3" />
+            </span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-100/90">
+              Similarity · Unlimited Guesses
+            </span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
             IPL Contexto

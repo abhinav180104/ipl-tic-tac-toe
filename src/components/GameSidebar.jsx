@@ -140,7 +140,7 @@ export default function GameSidebar({
             onClick={() => onSelectGame('hub')}
             className="flex items-center gap-2.5 whitespace-nowrap cursor-pointer hover:opacity-90 transition"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-[0_0_16px_-3px_rgba(16,185,129,0.65)] shrink-0">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#166534] dark:bg-emerald-600 text-white shrink-0">
               <svg
                 viewBox="0 0 24 24"
                 className="h-4 w-4"
@@ -158,11 +158,8 @@ export default function GameSidebar({
                 <rect x="16.5" y="16.5" width="5.5" height="5.5" rx="1" />
               </svg>
             </span>
-            <span className="font-display text-xl font-extrabold uppercase tracking-tight bg-gradient-to-r from-slate-900 to-emerald-800 dark:from-white dark:to-emerald-200 bg-clip-text text-transparent">
+            <span className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
               IPL Games
-            </span>
-            <span className="inline-flex items-center rounded-md border border-slate-200/90 dark:border-white/10 bg-white/60 dark:bg-white/5 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-slate-600 dark:text-slate-300">
-              08–26
             </span>
           </button>
         </div>

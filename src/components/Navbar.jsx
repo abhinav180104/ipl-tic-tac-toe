@@ -1,11 +1,24 @@
-import { HelpCircle, Sun, Moon, Github, Linkedin, Menu } from 'lucide-react';
+import {
+  HelpCircle,
+  Sun,
+  Moon,
+  Github,
+  Linkedin,
+  Menu,
+  Home,
+  Grid3X3,
+  LayoutGrid,
+  ListOrdered,
+  Target,
+  Route,
+} from 'lucide-react';
 
 const ACTIVE_GAME_META = {
-  grid: { label: 'IPL Grid', dot: 'bg-emerald-400 shadow-[0_0_8px_#34D399]' },
-  bingo: { label: 'IPL Bingo', dot: 'bg-violet-400 shadow-[0_0_8px_#A78BFA]' },
-  tenable: { label: 'IPL Tenable', dot: 'bg-amber-400 shadow-[0_0_8px_#FBBF24]' },
-  contexto: { label: 'IPL Contexto', dot: 'bg-sky-400 shadow-[0_0_8px_#38BDF8]' },
-  careerpath: { label: 'IPL Career Path', dot: 'bg-rose-400 shadow-[0_0_8px_#FB7185]' },
+  grid: { label: 'IPL Grid', icon: Grid3X3, iconClass: 'text-[#166534] dark:text-emerald-400' },
+  bingo: { label: 'IPL Bingo', icon: LayoutGrid, iconClass: 'text-[#7C3AED] dark:text-violet-400' },
+  tenable: { label: 'IPL Tenable', icon: ListOrdered, iconClass: 'text-[#B45309] dark:text-amber-400' },
+  contexto: { label: 'IPL Contexto', icon: Target, iconClass: 'text-[#0284C7] dark:text-sky-400' },
+  careerpath: { label: 'IPL Career Path', icon: Route, iconClass: 'text-[#E11D48] dark:text-rose-400' },
 };
 
 export default function Navbar({
@@ -27,7 +40,7 @@ export default function Navbar({
             type="button"
             onClick={onOpenSidebar}
             aria-label="Open games menu"
-            className="inline-flex lg:hidden h-8 w-8 items-center justify-center rounded-lg border border-slate-200/90 dark:border-white/10 bg-white/70 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 transition cursor-pointer shrink-0"
+            className="inline-flex lg:hidden h-8 w-8 items-center justify-center rounded-lg border border-[#E4E2DA] dark:border-[#222A38] bg-transparent hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition cursor-pointer shrink-0"
           >
             <Menu className="h-4 w-4" />
           </button>
@@ -38,7 +51,7 @@ export default function Navbar({
             onClick={() => onSelectGame('hub')}
             className="flex lg:hidden items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer hover:opacity-90 transition"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-[0_0_16px_-3px_rgba(16,185,129,0.65)] shrink-0">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#166534] dark:bg-emerald-600 text-white shrink-0">
               <svg
                 viewBox="0 0 24 24"
                 className="h-4 w-4"
@@ -56,32 +69,41 @@ export default function Navbar({
                 <rect x="16.5" y="16.5" width="5.5" height="5.5" rx="1" />
               </svg>
             </span>
-            <span className="font-display text-xl font-extrabold uppercase tracking-tight bg-gradient-to-r from-slate-900 to-emerald-800 dark:from-white dark:to-emerald-200 bg-clip-text text-transparent">
+            <span className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
               IPL Games
             </span>
           </button>
 
-          {/* Desktop breadcrumb pill */}
-          <span className="hidden lg:inline-flex items-center gap-2 rounded-full border border-slate-200/90 dark:border-white/10 bg-white/60 dark:bg-white/5 px-3 py-1 text-xs font-bold text-slate-700 dark:text-slate-100 whitespace-nowrap">
-            {currentMeta ? (
-              <>
-                <span className={`h-2 w-2 rounded-full ${currentMeta.dot}`} />
-                <span>{currentMeta.label}</span>
-              </>
-            ) : (
-              <>
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
-                <span>Game Hub</span>
-              </>
-            )}
-          </span>
+          {/* Desktop recessed segmented location bar */}
+          {currentMeta ? (
+            <div className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.04] px-2.5 py-1 text-xs whitespace-nowrap">
+              <button
+                type="button"
+                onClick={() => onSelectGame('hub')}
+                className="font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+              >
+                Games
+              </button>
+              <span className="text-slate-300 dark:text-slate-600">/</span>
+              {(() => {
+                const GameIcon = currentMeta.icon;
+                return <GameIcon className={`h-3.5 w-3.5 ${currentMeta.iconClass}`} />;
+              })()}
+              <span className="font-bold text-slate-900 dark:text-white">{currentMeta.label}</span>
+            </div>
+          ) : (
+            <div className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.04] px-2.5 py-1 text-xs whitespace-nowrap">
+              <Home className="h-3.5 w-3.5 text-[#166534] dark:text-emerald-400" />
+              <span className="font-bold text-slate-900 dark:text-white">Game Hub</span>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenHelp}
-            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200/90 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E4E2DA] dark:border-[#222A38] bg-transparent hover:bg-slate-100 dark:hover:bg-white/5 px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
           >
             <HelpCircle className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">How to Play</span>
@@ -95,7 +117,7 @@ export default function Navbar({
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Dark mode (click for light)' : 'Light mode (click for dark)'}
             onClick={onToggleTheme}
-            className="relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full border border-slate-200/90 dark:border-white/15 bg-slate-100/90 dark:bg-[#05080F] p-1 transition-colors cursor-pointer"
+            className="relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full border border-[#E4E2DA] dark:border-[#222A38] bg-[#F7F6F2] dark:bg-[#0C0F14] p-1 transition-colors cursor-pointer"
           >
             <span className="pointer-events-none absolute inset-0 flex items-center justify-between px-2">
               <Sun
@@ -110,10 +132,8 @@ export default function Navbar({
               />
             </span>
             <span
-              className={`inline-flex h-6 w-6 items-center justify-center rounded-full bg-white dark:bg-[#192335] border border-black/5 dark:border-white/15 transform transition-all duration-200 ${
-                isDark
-                  ? 'translate-x-[26px] shadow-[0_0_12px_rgba(56,189,248,0.45)]'
-                  : 'translate-x-0 shadow-[0_0_10px_rgba(245,158,11,0.35)]'
+              className={`inline-flex h-6 w-6 items-center justify-center rounded-full bg-white dark:bg-[#1C2330] border border-black/5 dark:border-white/10 shadow-sm transform transition-transform duration-200 ${
+                isDark ? 'translate-x-[26px]' : 'translate-x-0'
               }`}
             >
               {isDark ? (
@@ -130,7 +150,7 @@ export default function Navbar({
             rel="noreferrer"
             aria-label="GitHub Repository"
             title="View on GitHub"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/90 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 transition"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E2DA] dark:border-[#222A38] bg-transparent hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -141,7 +161,7 @@ export default function Navbar({
             rel="noreferrer"
             aria-label="LinkedIn Profile"
             title="LinkedIn"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/90 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 transition"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E2DA] dark:border-[#222A38] bg-transparent hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition"
           >
             <Linkedin className="h-4 w-4" />
           </a>

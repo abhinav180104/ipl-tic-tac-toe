@@ -683,8 +683,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Full-width neon gradient top rail */}
-      <div className="sticky top-0 z-50 h-[2px] w-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-violet-500" />
+      {/* Solid cricket-emerald top rail */}
+      <div className="sticky top-0 z-50 h-[2px] w-full bg-[#166534] dark:bg-emerald-500" />
 
       <div className="flex-1 flex min-w-0">
         <GameSidebar

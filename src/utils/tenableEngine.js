@@ -17,7 +17,7 @@ const ALL_TIME_PUZZLES = [
   {
     id: 'all-time-runs',
     title: 'All-Time IPL Run-Scorers',
-    subtitle: 'Top 10 career run-scorers (2008–2026)',
+    subtitle: 'Top 10 career run-scorers',
     category: 'all-time',
     statLabel: 'runs',
     filter: () => true,
@@ -26,7 +26,7 @@ const ALL_TIME_PUZZLES = [
   {
     id: 'all-time-wickets',
     title: 'All-Time IPL Wicket-Takers',
-    subtitle: 'Top 10 career wicket-takers (2008–2026)',
+    subtitle: 'Top 10 career wicket-takers',
     category: 'all-time',
     statLabel: 'wkts',
     filter: () => true,
@@ -35,7 +35,7 @@ const ALL_TIME_PUZZLES = [
   {
     id: 'most-sixes',
     title: 'Most IPL Sixes',
-    subtitle: 'Top 10 career six-hitters (2008–2026)',
+    subtitle: 'Top 10 career six-hitters',
     category: 'all-time',
     statLabel: 'sixes',
     filter: () => true,
