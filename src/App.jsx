@@ -19,7 +19,7 @@ import TenableGame from './components/tenable/TenableGame.jsx';
 import ContextoGame from './components/contexto/ContextoGame.jsx';
 import CareerPathGame from './components/careerpath/CareerPathGame.jsx';
 import HomePage from './components/HomePage.jsx';
-import HeaderControls from './components/HeaderControls.jsx';
+import { GridTopBar, GridHeaderCard } from './components/HeaderControls.jsx';
 import OnlineLobby from './components/OnlineLobby.jsx';
 import ScoreboardBar from './components/ScoreboardBar.jsx';
 import GameGrid from './components/GameGrid.jsx';
@@ -727,166 +727,172 @@ export default function App() {
           />
         ) : (
           <>
-            <HeaderControls
-          mode={mode}
-          onModeChange={handleModeChange}
-          difficulty={difficulty}
-          onDifficultyChange={setDifficulty}
-          preset={preset}
-          onPresetChange={handlePresetChange}
-          soloMaxGuesses={soloMaxGuesses}
-          onSoloMaxGuessesChange={handleSoloMaxGuessesChange}
-          timerEnabled={timerEnabled}
-          onToggleTimer={() => {
-            setTimerEnabled((v) => !v);
-            setTimeLeft(TURN_SECONDS);
-          }}
-          onBack={handleGoHome}
-          onNewBoard={() => {
-            if (mode === 'online') {
-              if (onlineState.status !== 'connected') return;
-              if (onlineState.role === 'O') {
-                onlineSessionRef.current?.send({ type: 'GUEST_NEW_BOARD' });
-                return;
-              }
-              const nb = generateBoard(pairIndex, preset);
-              const nc = Array(9).fill(null);
-              setBoard(nb);
-              setCells(nc);
-              setCurrentTurn('X');
-              setGameResult(null);
-              setRevealMode(false);
-              setRevealCellIndex(null);
-              broadcastOnlineState({
-                board: nb,
-                cells: nc,
-                currentTurn: 'X',
-                gameResult: null,
-                scores,
-                preset,
-              });
-              return;
-            }
-            resetBoard(preset, soloMaxGuesses);
-          }}
-        />
+          <div className="mx-auto w-full max-w-4xl py-1 sm:py-2 space-y-3">
+            <GridTopBar
+              mode={mode}
+              difficulty={difficulty}
+              onDifficultyChange={setDifficulty}
+              preset={preset}
+              onPresetChange={handlePresetChange}
+              soloMaxGuesses={soloMaxGuesses}
+              onSoloMaxGuessesChange={handleSoloMaxGuessesChange}
+              timerEnabled={timerEnabled}
+              onToggleTimer={() => {
+                setTimerEnabled((v) => !v);
+                setTimeLeft(TURN_SECONDS);
+              }}
+              onBack={handleGoHome}
+              onNewBoard={() => {
+                if (mode === 'online') {
+                  if (onlineState.status !== 'connected') return;
+                  if (onlineState.role === 'O') {
+                    onlineSessionRef.current?.send({ type: 'GUEST_NEW_BOARD' });
+                    return;
+                  }
+                  const nb = generateBoard(pairIndex, preset);
+                  const nc = Array(9).fill(null);
+                  setBoard(nb);
+                  setCells(nc);
+                  setCurrentTurn('X');
+                  setGameResult(null);
+                  setRevealMode(false);
+                  setRevealCellIndex(null);
+                  broadcastOnlineState({
+                    board: nb,
+                    cells: nc,
+                    currentTurn: 'X',
+                    gameResult: null,
+                    scores,
+                    preset,
+                  });
+                  return;
+                }
+                resetBoard(preset, soloMaxGuesses);
+              }}
+            />
 
-        {mode === 'online' && (
-          <OnlineLobby
-            onlineState={onlineState}
-            onCreateRoom={handleCreateRoom}
-            onJoinRoom={handleJoinRoom}
-            onLeaveRoom={handleLeaveRoom}
-          />
-        )}
+            {/* Side-by-side PC layout: Controls on left, 3x3 Grid on right */}
+            <div className="grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)] gap-4 items-start">
+              <div className="space-y-3">
+                <GridHeaderCard mode={mode} onModeChange={handleModeChange} preset={preset} />
 
-        {(mode !== 'online' || onlineState.status === 'connected') && (
-          <ScoreboardBar
-            mode={mode}
-            onlineRole={onlineState.role}
-            scores={scores}
-            currentTurn={currentTurn}
-            cpuThinking={cpuThinking}
-            gameOver={Boolean(gameResult)}
-            timerEnabled={timerEnabled}
-            timeLeft={timeLeft}
-            soloCellsFilled={soloCellsFilled}
-            soloGuessesLeft={soloGuessesLeft}
-            onSkipTurn={handleSkipTurn}
-          />
-        )}
+                {mode === 'online' && (
+                  <OnlineLobby
+                    onlineState={onlineState}
+                    onCreateRoom={handleCreateRoom}
+                    onJoinRoom={handleJoinRoom}
+                    onLeaveRoom={handleLeaveRoom}
+                  />
+                )}
 
-      {/* Toast Notification */}
-      {toast && (
-        <div className="w-full max-w-md mx-auto">
-          <div
-            className={`rounded-lg border px-3.5 py-2 text-center text-xs font-semibold ${
-              toast.tone === 'error'
-                ? 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300'
-                : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-800 dark:text-slate-200'
-            }`}
-          >
-            {toast.message}
-          </div>
-        </div>
-      )}
+                {(mode !== 'online' || onlineState.status === 'connected') && (
+                  <ScoreboardBar
+                    mode={mode}
+                    onlineRole={onlineState.role}
+                    scores={scores}
+                    currentTurn={currentTurn}
+                    cpuThinking={cpuThinking}
+                    gameOver={Boolean(gameResult)}
+                    timerEnabled={timerEnabled}
+                    timeLeft={timeLeft}
+                    soloCellsFilled={soloCellsFilled}
+                    soloGuessesLeft={soloGuessesLeft}
+                    onSkipTurn={handleSkipTurn}
+                  />
+                )}
 
-      {/* End-of-Game Summary Banner */}
-      {gameResult && (
-        <div className="w-full max-w-2xl mx-auto rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div>
-            <div className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
-              {gameResult.winner === 'X' && 'Player X Wins!'}
-              {gameResult.winner === 'O' && (mode === 'cpu' ? 'CPU (O) Wins!' : 'Player O Wins!')}
-              {gameResult.winner === 'DRAW' && "It's a Draw!"}
-              {gameResult.winner === 'SOLO_WIN' && 'Grid Complete! You Win!'}
-              {gameResult.winner === 'SOLO_LOSS' && `Out of Guesses! (${soloCellsFilled}/9 Filled)`}
+                {/* Toast Notification */}
+                {toast && (
+                  <div
+                    className={`rounded-lg border px-3.5 py-2 text-center text-xs font-semibold ${
+                      toast.tone === 'error'
+                        ? 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300'
+                        : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] text-slate-800 dark:text-slate-200'
+                    }`}
+                  >
+                    {toast.message}
+                  </div>
+                )}
+
+                {/* End-of-Game Summary Banner */}
+                {gameResult && (
+                  <div className="rounded-xl glass-panel border border-[#E2DFD7] dark:border-white/10 p-3.5 flex flex-col gap-2.5 shadow-sm">
+                    <div>
+                      <div className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+                        {gameResult.winner === 'X' && 'Player X Wins!'}
+                        {gameResult.winner === 'O' && (mode === 'cpu' ? 'CPU (O) Wins!' : 'Player O Wins!')}
+                        {gameResult.winner === 'DRAW' && "It's a Draw!"}
+                        {gameResult.winner === 'SOLO_WIN' && 'Grid Complete! You Win!'}
+                        {gameResult.winner === 'SOLO_LOSS' && `Out of Guesses! (${soloCellsFilled}/9 Filled)`}
+                      </div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                        {revealMode
+                          ? 'Click any square on the grid to see all valid cricketers.'
+                          : 'Reveal possible answers or start a fresh board.'}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setRevealMode((v) => !v)}
+                        className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold border transition cursor-pointer ${
+                          revealMode
+                            ? 'border-slate-900 dark:border-white bg-slate-900 dark:bg-white text-white dark:text-slate-950'
+                            : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#1E232B]'
+                        }`}
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>{revealMode ? 'Hide Reveal' : 'Reveal'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => resetBoard(preset, soloMaxGuesses)}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-2.5 py-2 text-xs font-bold text-white transition cursor-pointer"
+                      >
+                        <RefreshCw className="h-3.5 w-3.5" />
+                        <span>New Board</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {(mode !== 'online' || onlineState.status === 'connected') && (
+                <GameGrid
+                  rowCriteria={board.rowCriteria}
+                  colCriteria={board.colCriteria}
+                  cells={cells}
+                  winLine={gameResult?.line}
+                  gameOver={Boolean(gameResult)}
+                  revealMode={revealMode}
+                  shakingCell={shakingCell}
+                  disabled={cpuThinking || (mode === 'online' && currentTurn !== onlineState.role)}
+                  onCellClick={handleCellClick}
+                />
+              )}
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">
-              {revealMode
-                ? 'Click any square on the grid to see all valid cricketers.'
-                : 'Reveal possible answers or start a fresh board.'}
-            </div>
+
+            <SearchModal
+              isOpen={activeCellIndex !== null}
+              rowCriterion={activeRow}
+              colCriterion={activeCol}
+              players={playersData}
+              usedPlayerIds={usedPlayerIds}
+              onSelectPlayer={handleSelectPlayer}
+              onClose={() => setActiveCellIndex(null)}
+            />
+
+            <AnswerRevealModal
+              isOpen={revealCellIndex !== null}
+              rowCriterion={revealRow}
+              colCriterion={revealCol}
+              validPlayers={revealValidPlayers}
+              claimedPlayerId={revealCellIndex !== null ? cells[revealCellIndex]?.player?.id : null}
+              onClose={() => setRevealCellIndex(null)}
+            />
           </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setRevealMode((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold border transition cursor-pointer ${
-                revealMode
-                  ? 'border-slate-900 dark:border-white bg-slate-900 dark:bg-white text-white dark:text-slate-950'
-                  : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#1E232B]'
-              }`}
-            >
-              <Eye className="h-3.5 w-3.5" />
-              <span>{revealMode ? 'Hide Reveal' : 'Reveal Possible Answers'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => resetBoard(preset, soloMaxGuesses)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-2 text-xs font-bold text-white transition cursor-pointer"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              <span>New Board</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {(mode !== 'online' || onlineState.status === 'connected') && (
-        <GameGrid
-          rowCriteria={board.rowCriteria}
-          colCriteria={board.colCriteria}
-          cells={cells}
-          winLine={gameResult?.line}
-          gameOver={Boolean(gameResult)}
-          revealMode={revealMode}
-          shakingCell={shakingCell}
-          disabled={cpuThinking || (mode === 'online' && currentTurn !== onlineState.role)}
-          onCellClick={handleCellClick}
-        />
-      )}
-
-      <SearchModal
-        isOpen={activeCellIndex !== null}
-        rowCriterion={activeRow}
-        colCriterion={activeCol}
-        players={playersData}
-        usedPlayerIds={usedPlayerIds}
-        onSelectPlayer={handleSelectPlayer}
-        onClose={() => setActiveCellIndex(null)}
-      />
-
-      <AnswerRevealModal
-        isOpen={revealCellIndex !== null}
-        rowCriterion={revealRow}
-        colCriterion={revealCol}
-        validPlayers={revealValidPlayers}
-        claimedPlayerId={revealCellIndex !== null ? cells[revealCellIndex]?.player?.id : null}
-        onClose={() => setRevealCellIndex(null)}
-      />
 
           </>
         )}
@@ -896,7 +902,7 @@ export default function App() {
         </div>
       </div>
 
-      <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
+      <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} activeGame={activeGame} />
     </div>
   );
 }

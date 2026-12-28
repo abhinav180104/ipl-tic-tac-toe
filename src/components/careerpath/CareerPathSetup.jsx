@@ -46,19 +46,19 @@ export default function CareerPathSetup({
     poolMode === 'superstars' ? 'Superstars' : poolMode === 'hard' ? 'Hard' : 'Stars';
 
   return (
-    <div className="mx-auto w-full max-w-3xl py-1 sm:py-3 space-y-4">
+    <div className="mx-auto w-full max-w-5xl py-1 sm:py-2 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBackToHub}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#EFE9DC] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Games
         </button>
 
         {totalSolved > 0 && (
-          <div className="inline-flex items-center gap-2 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <div className="inline-flex items-center gap-2 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <Trophy className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
             <span>{totalSolved} Solved</span>
             {bestStreak > 0 && (
@@ -109,8 +109,11 @@ export default function CareerPathSetup({
         </div>
       </div>
 
+      {/* Side-by-side PC layout: Pool Selector on left, How to Play on right */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-4 items-stretch">
       {/* Pool Selector */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 sm:p-5 space-y-4 shadow-sm">
+      <div className="flex flex-col justify-between rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-4 space-y-3.5 shadow-sm">
+        <div className="space-y-3.5">
         <div>
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
             Select Difficulty Pool
@@ -124,10 +127,10 @@ export default function CareerPathSetup({
                   key={opt.id}
                   type="button"
                   onClick={() => onPoolModeChange(opt.id)}
-                  className={`rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                  className={`card-sheen rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                     isSelected
                       ? opt.activeClass
-                      : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
+                      : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
@@ -156,6 +159,35 @@ export default function CareerPathSetup({
           </div>
         </div>
 
+        {/* Example Career Path Strip */}
+        <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#EFE9DC]/70 dark:bg-[#0F1216]/60 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+              Example:
+            </span>
+            {[
+              { code: 'RR', cls: 'bg-[#EA1A85] text-white' },
+              { code: 'KTK', cls: 'bg-[#4B2C6B] text-white' },
+              { code: 'CSK', cls: 'bg-[#F9CD05] text-slate-950' },
+              { code: 'GL', cls: 'bg-[#E04F16] text-white' },
+              { code: 'CSK', cls: 'bg-[#F9CD05] text-slate-950' },
+            ].map((step, i) => (
+              <span key={`${step.code}-${i}`} className="inline-flex items-center gap-1">
+                {i > 0 && (
+                  <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500">→</span>
+                )}
+                <span className={`rounded px-1.5 py-0.5 font-display text-[11px] font-extrabold tracking-tight ${step.cls}`}>
+                  {step.code}
+                </span>
+              </span>
+            ))}
+          </div>
+          <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+            Ravindra Jadeja
+          </span>
+        </div>
+        </div>
+
         <button
           type="button"
           onClick={onStart}
@@ -167,36 +199,37 @@ export default function CareerPathSetup({
       </div>
 
       {/* How It Works */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 sm:p-5 space-y-3 shadow-sm">
+      <div className="flex flex-col justify-between rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-4 space-y-2.5 shadow-sm">
         <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           How to Play (3 Wickets)
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
             <div className="font-display text-sm font-extrabold uppercase text-[#E11D48] dark:text-rose-400">
               Start · 3/3 Wickets
             </div>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-400 leading-snug">
               See the player&apos;s <strong className="text-slate-800 dark:text-slate-200">franchises</strong> in chronological order.
             </p>
           </div>
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
             <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
               After Wicket 1
             </div>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-400 leading-snug">
               <strong className="text-slate-800 dark:text-slate-200">Stint years</strong> unlock on every team in the timeline.
             </p>
           </div>
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
             <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
               After Wicket 2
             </div>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-400 leading-snug">
               <strong className="text-slate-800 dark:text-slate-200">Country &amp; Playing Role</strong> unlock for the final wicket.
             </p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

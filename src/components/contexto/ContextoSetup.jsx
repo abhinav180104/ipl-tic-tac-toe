@@ -82,20 +82,20 @@ export default function ContextoSetup({
     poolMode === 'superstars' ? 'Superstars' : poolMode === 'hard' ? 'Hard' : 'Stars';
 
   return (
-    <div className="mx-auto w-full max-w-3xl py-1 sm:py-3 space-y-4">
+    <div className="mx-auto w-full max-w-5xl py-1 sm:py-2 space-y-3.5">
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBackToHub}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#EFE9DC] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Games
         </button>
 
         {totalWins > 0 && (
-          <div className="inline-flex items-center gap-2 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <div className="inline-flex items-center gap-2 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <Trophy className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
             <span>
               {totalWins} Win{totalWins === 1 ? '' : 's'}
@@ -148,10 +148,13 @@ export default function ContextoSetup({
         </div>
       </div>
 
+      {/* Side-by-side PC layout: Setup + Example on left, How to Play on right */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-4 items-start">
+      <div className="space-y-3">
       {/* Difficulty Pool & Play Card */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 sm:p-5 space-y-4 shadow-sm">
+      <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-4 space-y-3.5 shadow-sm">
         <div>
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
             Select Difficulty Pool
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -163,10 +166,10 @@ export default function ContextoSetup({
                   key={opt.id}
                   type="button"
                   onClick={() => onPoolModeChange(opt.id)}
-                  className={`rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                  className={`card-sheen rounded-xl border p-3 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                     isSelected
                       ? opt.activeClass
-                      : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
+                      : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5">
@@ -185,10 +188,10 @@ export default function ContextoSetup({
                       </span>
                     </div>
                   </div>
-                  <div className="mt-1.5 text-[10px] font-bold text-slate-700 dark:text-slate-300">
+                  <div className="mt-1 text-[10px] font-bold text-slate-700 dark:text-slate-300">
                     {opt.meta}
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                  <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
                     {opt.description}
                   </p>
                 </button>
@@ -208,52 +211,20 @@ export default function ContextoSetup({
         </button>
       </div>
 
-      {/* Clear Visual Rules Card */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 sm:p-5 space-y-3.5 shadow-sm">
-        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          How to Play
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
-            <div className="font-display text-sm font-extrabold uppercase text-[#0284C7] dark:text-sky-400">
-              1. Guess Anyone
-            </div>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-              Unlimited guesses from all <strong className="text-slate-800 dark:text-slate-200">808 IPL cricketers</strong>.
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
-            <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
-              2. Lower = Closer
-            </div>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-              The secret player is <strong className="text-slate-800 dark:text-slate-200">#1</strong>. Green means very close; red means far.
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
-            <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
-              3. Spot Links
-            </div>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-              Ranked by <strong className="text-slate-800 dark:text-slate-200">teammates</strong>, franchises, era, country &amp; role.
-            </p>
-          </div>
+      {/* Compact 2x2 Visual Example Card */}
+      <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-3.5 space-y-2 shadow-sm">
+        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">
+          Example (if secret player #1 is Virat Kohli)
         </div>
-
-        {/* Visual Example */}
-        <div className="space-y-1.5">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">
-            Example (if secret player #1 is Virat Kohli)
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
           {EXAMPLE_ROWS.map((row) => (
             <div
               key={row.name}
-              className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 px-3 py-1.5"
+              className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/60 px-2.5 py-1.5"
             >
               <div className="flex items-center justify-between text-xs mb-1">
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{row.name}</span>
-                <div className="flex items-center gap-2">
+                <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">{row.name}</span>
+                <div className="flex items-center gap-1.5 shrink-0">
                   <span className={`text-[10px] font-bold ${row.labelClass}`}>{row.label}</span>
                   <span className={`rounded px-1.5 py-0.5 font-display text-xs font-extrabold tabular-nums ${row.badgeClass}`}>
                     {row.rank}
@@ -266,6 +237,41 @@ export default function ContextoSetup({
             </div>
           ))}
         </div>
+      </div>
+      </div>
+
+      {/* Clear Visual Rules Card */}
+      <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-3.5 space-y-2.5 shadow-sm">
+        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          How to Play
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
+            <div className="font-display text-sm font-extrabold uppercase text-[#0284C7] dark:text-sky-400">
+              1. Guess Anyone
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-snug">
+              Unlimited guesses from all <strong className="text-slate-800 dark:text-slate-200">808 IPL cricketers</strong>.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
+            <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
+              2. Lower = Closer
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-snug">
+              The secret player is <strong className="text-slate-800 dark:text-slate-200">#1</strong>. Green means very close; red means far.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
+            <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
+              3. Spot Links
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 leading-snug">
+              Ranked by <strong className="text-slate-800 dark:text-slate-200">teammates</strong>, franchises, era, country &amp; role.
+            </p>
+          </div>
+        </div>
 
         <div className="flex items-center gap-2 rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 px-3 py-2 text-[11px] text-amber-900 dark:text-amber-300">
           <Lightbulb className="h-3.5 w-3.5 shrink-0" />
@@ -273,6 +279,7 @@ export default function ContextoSetup({
             <strong>Stuck?</strong> Tap <strong>Hint</strong> anytime to reveal a player ranked halfway closer to #1 (x/2).
           </span>
         </div>
+      </div>
       </div>
     </div>
   );

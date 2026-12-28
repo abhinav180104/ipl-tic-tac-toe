@@ -1,6 +1,6 @@
 export default function Footer({ onOpenHelp }) {
   return (
-    <footer className="mt-auto w-full border-t border-[#E2DFD7] dark:border-white/10 bg-[#FAF9F5]/85 dark:bg-[#090E18]/80 backdrop-blur-xl">
+    <footer className="mt-auto w-full border-t border-[#D5CCB8] dark:border-white/10 bg-[#F4EFE4]/88 dark:bg-[#090E18]/80 backdrop-blur-xl">
       <div className="w-full sm:h-12 py-3 sm:py-0 px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div className="text-center sm:text-left">
           <span className="font-display text-sm font-bold uppercase tracking-tight text-slate-800 dark:text-slate-200 mr-2">

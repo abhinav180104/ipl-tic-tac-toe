@@ -15,10 +15,10 @@ export default function GameGrid({
   const winSet = new Set(winLine || []);
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
-      <div className="grid grid-cols-4 gap-px rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#D8D5CC] dark:bg-[#2A303A] overflow-hidden shadow-sm">
+    <div className="w-full">
+      <div className="grid grid-cols-4 gap-px rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#D8D5CC] dark:bg-[#2A303A] overflow-hidden shadow-sm">
         {/* Top-left corner */}
-        <div className="flex items-center justify-center bg-[#F6F5F0] dark:bg-[#12161B] p-2">
+        <div className="flex items-center justify-center bg-[#EFE9DC] dark:bg-[#12161B] p-2">
           <span className="font-display text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 text-center leading-tight">
             IPL
             <br />
@@ -30,7 +30,7 @@ export default function GameGrid({
         {colCriteria.map((col) => (
           <div
             key={col.id}
-            className="flex items-center justify-center bg-[#FAF9F5] dark:bg-[#171B21] p-2.5 sm:p-3.5"
+            className="flex items-center justify-center bg-[#FBF8F1] dark:bg-[#171B21] p-2.5 sm:p-3.5"
           >
             <CriterionBadge criterion={col} />
           </div>
@@ -40,7 +40,7 @@ export default function GameGrid({
         {rowCriteria.map((row, rIdx) => (
           <div key={row.id} className="contents">
             {/* Row Header */}
-            <div className="flex items-center justify-center bg-[#FAF9F5] dark:bg-[#171B21] p-2.5 sm:p-3.5">
+            <div className="flex items-center justify-center bg-[#FBF8F1] dark:bg-[#171B21] p-2.5 sm:p-3.5">
               <CriterionBadge criterion={row} />
             </div>
 
@@ -58,13 +58,13 @@ export default function GameGrid({
                   type="button"
                   disabled={!canClick}
                   onClick={() => onCellClick(idx)}
-                  className={`group relative flex flex-col items-center justify-center p-2 sm:p-3 min-h-[92px] sm:min-h-[116px] transition-colors ${
+                  className={`group relative flex flex-col items-center justify-center p-2 sm:p-2.5 min-h-[88px] sm:min-h-[106px] transition-colors ${
                     isWinning
                       ? 'bg-emerald-50 dark:bg-emerald-950/60 ring-2 ring-inset ring-emerald-500'
                       : cell
-                      ? 'bg-[#FAF9F5] dark:bg-[#171B21]'
+                      ? 'bg-[#FBF8F1] dark:bg-[#171B21]'
                       : canClick
-                      ? 'bg-[#FAF9F5] dark:bg-[#171B21] hover:bg-slate-50 dark:hover:bg-[#1E232B] cursor-pointer'
+                      ? 'bg-[#FBF8F1] dark:bg-[#171B21] hover:bg-slate-50 dark:hover:bg-[#1E232B] cursor-pointer'
                       : 'bg-[#FAF9F6] dark:bg-[#13171C] cursor-default'
                   } ${isShaking ? 'animate-shake bg-red-50 dark:bg-red-950/40' : ''} ${
                     revealMode ? 'cursor-pointer hover:bg-slate-50 dark:hover:bg-[#1E232B]' : ''

@@ -17,7 +17,7 @@ export default function AnswerRevealModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-5 shadow-xl"
+        className="w-full max-w-lg rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] p-5 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">

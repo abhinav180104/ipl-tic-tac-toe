@@ -43,7 +43,7 @@ export default function BingoPlayerCard({
   const cardNumber = Math.min(totalDeck, totalDeck - remainingCount + 1);
 
   return (
-    <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-sm overflow-hidden">
+    <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 shadow-sm overflow-hidden">
       {/* Broadcast Top Ticker Strip */}
       <div
         className="flex flex-wrap items-center justify-between gap-2 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-2 text-xs text-white"
@@ -101,7 +101,7 @@ export default function BingoPlayerCard({
             type="button"
             onClick={onSkip}
             disabled={disabled || !currentPlayer}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 transition hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-200/60 dark:hover:bg-[#1F252E] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 transition hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-200/60 dark:hover:bg-[#1F252E] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <SkipForward className="h-3.5 w-3.5" />
             Skip Player

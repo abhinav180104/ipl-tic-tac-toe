@@ -51,7 +51,7 @@ export default function CriterionBadge({ criterion, compact = false }) {
     return (
       <div className="flex flex-col items-center justify-center gap-1 text-center select-none">
         <div
-          className={`flex items-center justify-center rounded-lg border border-[#DCDAD2] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] ${
+          className={`flex items-center justify-center rounded-lg border border-[#DCDAD2] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] ${
             compact ? 'h-9 w-11 text-lg' : 'h-10 w-12 sm:h-11 sm:w-14 text-xl sm:text-2xl'
           }`}
         >

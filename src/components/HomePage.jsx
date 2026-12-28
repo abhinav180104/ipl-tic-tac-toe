@@ -67,18 +67,18 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
   const activeMode = MODES.find((m) => m.id === selectedMode) || MODES[0];
 
   return (
-    <section className="mx-auto w-full max-w-3xl py-1 sm:py-3 space-y-4">
+    <section className="mx-auto w-full max-w-5xl py-1 sm:py-2 space-y-3.5">
       <div className="flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBackToHub}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#EFE9DC] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Games
         </button>
 
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 dark:border-white/10 bg-[#FAF9F5]/75 dark:bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 dark:border-white/10 bg-[#FBF8F1]/75 dark:bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200">
           3×3 · 4 MODES
         </span>
       </div>
@@ -122,14 +122,16 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
         </div>
       </div>
 
+      {/* Side-by-side PC layout: Setup Card on left, How to Play on right */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-4 items-start">
       {/* Unified Setup Card */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 sm:p-5 space-y-4 shadow-sm">
+      <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-4 sm:p-5 space-y-4 shadow-sm">
         {/* Select Mode */}
         <div>
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
             Select Mode
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {MODES.map((m) => {
               const Icon = m.icon;
               const isSelected = selectedMode === m.id;
@@ -138,10 +140,10 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
                   key={m.id}
                   type="button"
                   onClick={() => setSelectedMode(m.id)}
-                  className={`rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                  className={`card-sheen rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                     isSelected
                       ? m.activeClass
-                      : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
+                      : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
@@ -183,10 +185,10 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
                   key={opt.id}
                   type="button"
                   onClick={() => onPresetChange(opt.id)}
-                  className={`rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                  className={`card-sheen rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                     isSelected
                       ? 'border-[#166534] dark:border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/35'
-                      : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
+                      : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
                   }`}
                 >
                   <div
@@ -219,12 +221,12 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
       </div>
 
       {/* How to Play Card */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 sm:p-5 space-y-3 shadow-sm">
+      <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-4 space-y-2.5 shadow-sm">
         <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           How to Play
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-3 space-y-1">
             <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
               1. Match Both Axes
             </div>
@@ -232,7 +234,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
               Name an IPL cricketer who satisfies both the <strong className="text-slate-800 dark:text-slate-200">row and column</strong> criteria.
             </p>
           </div>
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-3 space-y-1">
             <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
               2. No Repeats
             </div>
@@ -240,7 +242,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
               Use each player once per game. Wrong guesses forfeit your turn (or cost <strong className="text-slate-800 dark:text-slate-200">1 guess</strong> in Solo).
             </p>
           </div>
-          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#0F1216]/70 p-3 space-y-1">
+          <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-3 space-y-1">
             <div className="font-display text-sm font-extrabold uppercase text-[#0284C7] dark:text-sky-400">
               3. Win &amp; Reveal
             </div>
@@ -249,6 +251,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
             </p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

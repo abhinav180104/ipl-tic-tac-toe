@@ -20,15 +20,15 @@
   }
 }
 
-/* Subtle background grid with soft ambient lighting */
+/* Warm pavilion beige canvas with subtle sepia grid & sunlit lighting */
 .app-bg {
-  background-color: #F3F1EB;
+  background-color: #E9E2D2;
   background-image:
-    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(16, 185, 129, 0.10), transparent 60%),
-    radial-gradient(ellipse 55% 40% at 88% 8%, rgba(6, 182, 212, 0.09), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(124, 58, 237, 0.06), transparent 65%),
-    linear-gradient(rgba(15, 23, 42, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(180, 130, 60, 0.12), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 88% 8%, rgba(22, 101, 52, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(180, 83, 9, 0.06), transparent 65%),
+    linear-gradient(rgba(92, 74, 50, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 74, 50, 0.055) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
   background-attachment: fixed;
 }
@@ -47,12 +47,12 @@
 
 /* Frosted glass card surface */
 .glass-panel {
-  background: rgba(250, 249, 245, 0.86);
+  background: rgba(251, 248, 241, 0.90);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 4px 20px -8px rgba(15, 23, 42, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 4px 20px -8px rgba(64, 50, 30, 0.12);
 }
 
 .dark .glass-panel {

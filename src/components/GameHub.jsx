@@ -183,11 +183,11 @@ const HUB_GAMES = [
     icon: LayoutGrid,
     preview: BingoMiniPreview,
     colClass: 'lg:col-span-2',
-    barClass: 'bg-[#7C3AED] dark:bg-violet-500',
-    iconClass: 'text-[#7C3AED] dark:text-violet-400',
+    barClass: 'bg-[#6D28D9] dark:bg-violet-500',
+    iconClass: 'text-[#6D28D9] dark:text-violet-400',
     ctaClass: 'text-[#6D28D9] dark:text-violet-400',
     playChipHover:
-      'group-hover:bg-[#7C3AED] dark:group-hover:bg-violet-500 group-hover:text-white group-hover:border-transparent',
+      'group-hover:bg-[#6D28D9] dark:group-hover:bg-violet-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
         Match randomly drawn cricketers to fill all 16 tiles across <span className="font-semibold text-slate-900 dark:text-white">Easy</span>, <span className="font-semibold text-slate-900 dark:text-white">Medium</span>, and <span className="font-semibold text-slate-900 dark:text-white">Hard</span>.
@@ -221,11 +221,11 @@ const HUB_GAMES = [
     icon: Target,
     preview: ContextoMiniPreview,
     colClass: 'lg:col-span-2 lg:col-start-2',
-    barClass: 'bg-[#0284C7] dark:bg-sky-500',
-    iconClass: 'text-[#0284C7] dark:text-sky-400',
+    barClass: 'bg-[#0369A1] dark:bg-sky-500',
+    iconClass: 'text-[#0369A1] dark:text-sky-400',
     ctaClass: 'text-[#0369A1] dark:text-sky-400',
     playChipHover:
-      'group-hover:bg-[#0284C7] dark:group-hover:bg-sky-500 group-hover:text-white group-hover:border-transparent',
+      'group-hover:bg-[#0369A1] dark:group-hover:bg-sky-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
         Hunt down the secret cricketer (<span className="font-semibold text-slate-900 dark:text-white">#1</span>) using similarity ranks across <span className="font-semibold text-slate-900 dark:text-white">Superstars</span>, <span className="font-semibold text-slate-900 dark:text-white">Stars</span>, and <span className="font-semibold text-slate-900 dark:text-white">Hard</span>.
@@ -240,11 +240,11 @@ const HUB_GAMES = [
     icon: Route,
     preview: CareerPathMiniPreview,
     colClass: 'sm:col-span-2 lg:col-span-2',
-    barClass: 'bg-[#E11D48] dark:bg-rose-500',
-    iconClass: 'text-[#E11D48] dark:text-rose-400',
+    barClass: 'bg-[#BE123C] dark:bg-rose-500',
+    iconClass: 'text-[#BE123C] dark:text-rose-400',
     ctaClass: 'text-[#BE123C] dark:text-rose-400',
     playChipHover:
-      'group-hover:bg-[#E11D48] dark:group-hover:bg-rose-500 group-hover:text-white group-hover:border-transparent',
+      'group-hover:bg-[#BE123C] dark:group-hover:bg-rose-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
         Guess the cricketer from their chronological franchise timeline — <span className="font-semibold text-slate-900 dark:text-white">years</span> unlock after Wicket 1, <span className="font-semibold text-slate-900 dark:text-white">Country &amp; Role</span> after Wicket 2.
@@ -325,7 +325,7 @@ export default function GameHub({ onSelectGame }) {
               key={game.id}
               type="button"
               onClick={() => onSelectGame(game.id)}
-              className={`group glass-panel card-sheen ${game.colClass} flex flex-col justify-between rounded-xl border border-[#E2DFD7] dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 p-4 text-left transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 cursor-pointer`}
+              className={`group glass-panel card-sheen ${game.colClass} flex flex-col justify-between rounded-xl border border-[#D6CEBC] dark:border-white/10 hover:border-[#B9AE97] dark:hover:border-white/25 p-4 text-left transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 cursor-pointer`}
             >
               {/* Solid 3px top accent bar */}
               <span
@@ -337,7 +337,7 @@ export default function GameHub({ onSelectGame }) {
                 <div className="flex items-start justify-between gap-3 pt-0.5">
                   <div className="flex items-center gap-2">
                     <div
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F7F6F2] dark:bg-[#1C2330] ${game.iconClass}`}
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EFE9DC] dark:bg-[#1C2330] ${game.iconClass}`}
                     >
                       <Icon className="h-4.5 w-4.5" />
                     </div>
@@ -357,12 +357,12 @@ export default function GameHub({ onSelectGame }) {
               </div>
 
               {/* Structured Broadcast Footer Bar */}
-              <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2">
+              <div className="mt-4 pt-3 border-t border-[#E2DAC9] dark:border-white/10 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
                   {game.meta}
                 </span>
                 <span
-                  className={`inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200/90 dark:border-white/15 bg-slate-50/80 dark:bg-white/5 px-2.5 py-1 text-[11px] font-bold transition-colors ${game.ctaClass} ${game.playChipHover}`}
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-md border border-[#D6CEBC] dark:border-white/15 bg-[#F4EFE4] dark:bg-white/5 px-2.5 py-1 text-[11px] font-bold transition-colors ${game.ctaClass} ${game.playChipHover}`}
                 >
                   <span>Play</span>
                   <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />

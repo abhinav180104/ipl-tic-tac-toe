@@ -236,7 +236,7 @@ export default function BingoGame({ players, onBackToHub }) {
         <button
           type="button"
           onClick={() => setPhase('setup')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#EFE9DC] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back
@@ -245,7 +245,7 @@ export default function BingoGame({ players, onBackToHub }) {
         <button
           type="button"
           onClick={startNewGame}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#EFE9DC] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           New
@@ -257,7 +257,7 @@ export default function BingoGame({ players, onBackToHub }) {
         <div className="space-y-3">
           {/* Ready preview card (Pitch Inspection), Active player card, or Post-game summary */}
           {phase === 'ready' ? (
-        <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-sm">
+        <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 shadow-sm">
           <div
             className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 text-white border-b-2 border-[#C4A26F]"
             style={{
@@ -308,7 +308,7 @@ export default function BingoGame({ players, onBackToHub }) {
             <button
               type="button"
               onClick={startNewGame}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] hover:bg-slate-200/70 dark:hover:bg-[#1F252E] px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] hover:bg-slate-200/70 dark:hover:bg-[#1F252E] px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
             >
               <Shuffle className="h-4 w-4" />
               Shuffle Board
@@ -364,7 +364,7 @@ export default function BingoGame({ players, onBackToHub }) {
                   ? 'border-emerald-500/30 bg-emerald-500/10 text-[#166534] dark:text-emerald-300'
                   : toast.tone === 'error'
                   ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-                  : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] text-slate-700 dark:text-slate-200'
+                  : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] text-slate-700 dark:text-slate-200'
               }`}
             >
               {toast.message}

@@ -83,7 +83,7 @@ export default function BingoBoard({
             const isClickable = revealMode || (isPlaying && !isClaimed);
 
             let bgClass =
-              'bg-[#FAF9F5] dark:bg-[#171B21] hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E]';
+              'bg-[#FBF8F1] dark:bg-[#171B21] hover:bg-[#EFE9DC] dark:hover:bg-[#1F252E]';
             if (isWinning) {
               bgClass =
                 'bg-emerald-50 dark:bg-emerald-950/75 ring-2 ring-inset ring-amber-400';
@@ -91,7 +91,7 @@ export default function BingoBoard({
               bgClass = 'bg-emerald-50/85 dark:bg-emerald-950/40';
             } else if (revealMode) {
               bgClass =
-                'bg-[#FAF9F5] dark:bg-[#171B21] hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30';
+                'bg-[#FBF8F1] dark:bg-[#171B21] hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30';
             } else if (!isPlaying) {
               bgClass = 'bg-[#FAF9F6] dark:bg-[#151920]';
             }

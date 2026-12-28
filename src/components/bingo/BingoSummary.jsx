@@ -52,7 +52,7 @@ export default function BingoSummary({
 
   return (
     <>
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-sm overflow-hidden">
+      <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 shadow-sm overflow-hidden">
         {/* Post-Match Presentation Banner */}
         <div
           className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 text-white border-b-2 ${
@@ -94,11 +94,11 @@ export default function BingoSummary({
 
         <div className="p-4 sm:p-5 space-y-4">
           {/* Scoreboard Stats */}
-          <div className="overflow-hidden rounded-xl border border-[#D8D5CC] dark:border-[#2A303A]">
-            <div className="bg-[#F6F5F0] dark:bg-[#0F1216] border-b border-[#D8D5CC] dark:border-[#2A303A] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <div className="overflow-hidden rounded-xl border border-[#D5CCB8] dark:border-[#2A303A]">
+            <div className="bg-[#EFE9DC] dark:bg-[#0F1216] border-b border-[#D5CCB8] dark:border-[#2A303A] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               {difficultyLabel} Record
             </div>
-            <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] bg-[#F6F5F0]/70 dark:bg-[#0F1216]/70">
+            <div className="grid grid-cols-4 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] bg-[#EFE9DC]/70 dark:bg-[#0F1216]/70">
             {[
               { label: 'Wins', value: safeStats.wins, color: 'text-[#166534] dark:text-emerald-400' },
               { label: 'Losses', value: safeStats.losses, color: 'text-[#B91C1C] dark:text-red-400' },
@@ -129,7 +129,7 @@ export default function BingoSummary({
               className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
                 revealMode
                   ? 'border-[#166534] dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-[#14532D] dark:text-emerald-300'
-                  : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] text-slate-800 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-[#1F252E]'
+                  : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] text-slate-800 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-[#1F252E]'
               }`}
             >
               {revealMode ? (
@@ -157,7 +157,7 @@ export default function BingoSummary({
             <button
               type="button"
               onClick={onBackToHub}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl glass-panel border border-[#D6CEBC] dark:border-white/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 transition hover:bg-[#EFE9DC] dark:hover:bg-[#1F252E] cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Games
@@ -179,10 +179,10 @@ export default function BingoSummary({
           onClick={onCloseReveal}
         >
           <div
-            className="w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-xl"
+            className="w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-[#D8D5CC] dark:border-[#2A303A] bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-3.5 text-white">
+            <div className="flex items-center justify-between gap-3 border-b border-[#D5CCB8] dark:border-[#2A303A] bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-3.5 text-white">
               <div className="min-w-0">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
                   Matching Deck Players ({revealPlayers?.length || 0})
@@ -253,37 +253,37 @@ export default function BingoSummary({
 
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                         {bestRuns != null && bestRuns > 0 && (
-                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                          <span className="rounded-md border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
                             Best R: {bestRuns}
                           </span>
                         )}
                         {bestWkts != null && bestWkts > 0 && (
-                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                          <span className="rounded-md border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
                             Best W: {bestWkts}
                           </span>
                         )}
                         {player.stats?.hundreds > 0 && (
-                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                          <span className="rounded-md border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
                             100s: {player.stats.hundreds}
                           </span>
                         )}
                         {player.stats?.fifties > 0 && (
-                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                          <span className="rounded-md border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
                             50s: {player.stats.fifties}
                           </span>
                         )}
                         {player.stats?.sixes > 0 && (
-                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                          <span className="rounded-md border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
                             6s: {player.stats.sixes}
                           </span>
                         )}
                         {player.seasons > 0 && (
-                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                          <span className="rounded-md border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
                             Ssns: {player.seasons}
                           </span>
                         )}
                         {player.firstSeason && (
-                          <span className="rounded-md border border-[#D8D5CC] dark:border-[#2A303A] bg-[#F6F5F0] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                          <span className="rounded-md border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
                             Debut: {player.firstSeason}
                           </span>
                         )}
