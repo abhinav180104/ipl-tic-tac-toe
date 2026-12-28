@@ -20,7 +20,7 @@ export default function OnlineLobby({
 
   if (onlineState.status === 'connected') {
     return (
-      <div className="w-full max-w-2xl mx-auto rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-3.5 py-2.5 flex items-center justify-between gap-3">
+      <div className="w-full max-w-2xl mx-auto rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-3.5 py-2.5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs sm:text-sm">
           <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
           <span className="font-semibold text-slate-900 dark:text-white">
@@ -45,7 +45,7 @@ export default function OnlineLobby({
   }
 
   return (
-    <div className="w-full max-w-md mx-auto rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-5 space-y-4">
+    <div className="w-full max-w-md mx-auto rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-5 space-y-4">
       <div className="flex items-center gap-2">
         <Wifi className="h-4 w-4 text-slate-700 dark:text-slate-300" />
         <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">

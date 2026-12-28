@@ -30,7 +30,7 @@ export default function GameGrid({
         {colCriteria.map((col) => (
           <div
             key={col.id}
-            className="flex items-center justify-center bg-white dark:bg-[#171B21] p-2.5 sm:p-3.5"
+            className="flex items-center justify-center bg-[#FAF9F5] dark:bg-[#171B21] p-2.5 sm:p-3.5"
           >
             <CriterionBadge criterion={col} />
           </div>
@@ -40,7 +40,7 @@ export default function GameGrid({
         {rowCriteria.map((row, rIdx) => (
           <div key={row.id} className="contents">
             {/* Row Header */}
-            <div className="flex items-center justify-center bg-white dark:bg-[#171B21] p-2.5 sm:p-3.5">
+            <div className="flex items-center justify-center bg-[#FAF9F5] dark:bg-[#171B21] p-2.5 sm:p-3.5">
               <CriterionBadge criterion={row} />
             </div>
 
@@ -62,9 +62,9 @@ export default function GameGrid({
                     isWinning
                       ? 'bg-emerald-50 dark:bg-emerald-950/60 ring-2 ring-inset ring-emerald-500'
                       : cell
-                      ? 'bg-white dark:bg-[#171B21]'
+                      ? 'bg-[#FAF9F5] dark:bg-[#171B21]'
                       : canClick
-                      ? 'bg-white dark:bg-[#171B21] hover:bg-slate-50 dark:hover:bg-[#1E232B] cursor-pointer'
+                      ? 'bg-[#FAF9F5] dark:bg-[#171B21] hover:bg-slate-50 dark:hover:bg-[#1E232B] cursor-pointer'
                       : 'bg-[#FAF9F6] dark:bg-[#13171C] cursor-default'
                   } ${isShaking ? 'animate-shake bg-red-50 dark:bg-red-950/40' : ''} ${
                     revealMode ? 'cursor-pointer hover:bg-slate-50 dark:hover:bg-[#1E232B]' : ''

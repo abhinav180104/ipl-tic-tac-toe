@@ -132,9 +132,9 @@ export default function GameSidebar({
   return (
     <>
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:flex w-60 shrink-0 self-stretch flex-col border-r border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-[#0B111E]/75 backdrop-blur-xl">
+      <aside className="hidden lg:flex w-60 shrink-0 self-stretch flex-col border-r border-[#E2DFD7] dark:border-white/10 bg-[#FAF9F5]/80 dark:bg-[#0B111E]/75 backdrop-blur-xl">
         {/* Aligned h-14 Brand Header matching Navbar */}
-        <div className="sticky top-[2px] z-30 h-14 shrink-0 px-4 flex items-center border-b border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#090E18]/80 backdrop-blur-xl">
+        <div className="sticky top-[2px] z-30 h-14 shrink-0 px-4 flex items-center border-b border-[#E2DFD7] dark:border-white/10 bg-[#FAF9F5]/85 dark:bg-[#090E18]/80 backdrop-blur-xl">
           <button
             type="button"
             onClick={() => onSelectGame('hub')}
@@ -171,7 +171,7 @@ export default function GameSidebar({
         </div>
 
         {/* Aligned h-12 Bottom Bar matching Footer */}
-        <div className="mt-auto h-12 shrink-0 px-4 flex items-center border-t border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#090E18]/80 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+        <div className="mt-auto h-12 shrink-0 px-4 flex items-center border-t border-[#E2DFD7] dark:border-white/10 bg-[#FAF9F5]/85 dark:bg-[#090E18]/80 text-[11px] font-medium text-slate-500 dark:text-slate-400">
           Data through IPL 2026
         </div>
       </aside>
@@ -184,7 +184,7 @@ export default function GameSidebar({
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-64 max-w-[82vw] h-full bg-white/95 dark:bg-[#0B111E]/95 backdrop-blur-xl border-r border-slate-200/80 dark:border-white/10 p-3 flex flex-col shadow-2xl">
+          <aside className="relative z-10 w-64 max-w-[82vw] h-full bg-[#FAF9F5]/95 dark:bg-[#0B111E]/95 backdrop-blur-xl border-r border-[#E2DFD7] dark:border-white/10 p-3 flex flex-col shadow-2xl">
             <div className="flex items-center justify-between px-2 pb-3 mb-2 border-b border-[#E7E4DC] dark:border-[#242933]">
               <span className="font-display text-lg font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
                 IPL Games

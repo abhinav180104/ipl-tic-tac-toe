@@ -56,7 +56,7 @@ export default function SearchModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-5 shadow-xl"
+        className="w-full max-w-md rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-5 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">

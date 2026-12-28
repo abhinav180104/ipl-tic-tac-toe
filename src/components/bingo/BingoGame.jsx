@@ -230,13 +230,13 @@ export default function BingoGame({ players, onBackToHub }) {
       : null;
 
   return (
-    <div className="mx-auto w-full max-w-2xl py-2 sm:py-4 space-y-3.5">
+    <div className="mx-auto w-full max-w-4xl py-1 sm:py-2 space-y-3">
       {/* Top bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setPhase('setup')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back
@@ -245,31 +245,19 @@ export default function BingoGame({ players, onBackToHub }) {
         <button
           type="button"
           onClick={startNewGame}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           New
         </button>
       </div>
 
-      {/* Inline toast */}
-      {toast && (
-        <div
-          className={`rounded-xl border px-3.5 py-2 text-center text-xs font-bold transition ${
-            toast.tone === 'success'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-[#166534] dark:text-emerald-300'
-              : toast.tone === 'error'
-              ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-              : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-700 dark:text-slate-200'
-          }`}
-        >
-          {toast.message}
-        </div>
-      )}
-
-      {/* Ready preview card (Pitch Inspection), Active player card, or Post-game summary */}
-      {phase === 'ready' ? (
-        <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm">
+      {/* Side-by-side PC layout: Player Card on left, 4x4 Board on right */}
+      <div className="grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)] gap-4 items-start">
+        <div className="space-y-3">
+          {/* Ready preview card (Pitch Inspection), Active player card, or Post-game summary */}
+          {phase === 'ready' ? (
+        <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-sm">
           <div
             className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 text-white border-b-2 border-[#C4A26F]"
             style={{
@@ -368,17 +356,36 @@ export default function BingoGame({ players, onBackToHub }) {
         />
       )}
 
-      {/* 4x4 Bingo Board */}
-      <BingoBoard
-        tiles={bingoState.tiles}
-        claimed={bingoState.claimed}
-        winningLine={bingoState.winningLine}
-        status={phase === 'ready' ? 'ready' : bingoState.status}
-        revealMode={revealMode}
-        shakingTile={shakingTile}
-        lastClaimedTile={lastClaimedTile}
-        onTileClick={handleTileClick}
-      />
+          {/* Inline toast below card so the board never shifts vertically */}
+          {toast && (
+            <div
+              className={`rounded-xl border px-3.5 py-2 text-center text-xs font-bold transition ${
+                toast.tone === 'success'
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-[#166534] dark:text-emerald-300'
+                  : toast.tone === 'error'
+                  ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                  : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              {toast.message}
+            </div>
+          )}
+        </div>
+
+        {/* 4x4 Bingo Board */}
+        <div className="w-full max-w-[490px] mx-auto lg:mx-0">
+          <BingoBoard
+            tiles={bingoState.tiles}
+            claimed={bingoState.claimed}
+            winningLine={bingoState.winningLine}
+            status={phase === 'ready' ? 'ready' : bingoState.status}
+            revealMode={revealMode}
+            shakingTile={shakingTile}
+            lastClaimedTile={lastClaimedTile}
+            onTileClick={handleTileClick}
+          />
+        </div>
+      </div>
     </div>
   );
 }

@@ -72,13 +72,13 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
         <button
           type="button"
           onClick={onBackToHub}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Games
         </button>
 
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 dark:border-white/10 bg-[#FAF9F5]/75 dark:bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200">
           3×3 · 4 MODES
         </span>
       </div>
@@ -123,7 +123,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
       </div>
 
       {/* Unified Setup Card */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 sm:p-5 space-y-4 shadow-sm">
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 sm:p-5 space-y-4 shadow-sm">
         {/* Select Mode */}
         <div>
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
@@ -219,7 +219,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
       </div>
 
       {/* How to Play Card */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 sm:p-5 space-y-3 shadow-sm">
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 sm:p-5 space-y-3 shadow-sm">
         <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           How to Play
         </h2>

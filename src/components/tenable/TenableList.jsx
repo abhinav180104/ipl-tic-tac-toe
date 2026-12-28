@@ -41,13 +41,13 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
         <button
           type="button"
           onClick={onBackToHub}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Games
         </button>
 
-        <div className="inline-flex items-center gap-2.5 rounded-md border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-white/[0.04] px-2.5 py-1">
+        <div className="inline-flex items-center gap-2.5 rounded-md border border-slate-200/80 dark:border-white/10 bg-[#FAF9F5]/75 dark:bg-white/[0.04] px-2.5 py-1">
           <span className="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200 tabular-nums">
             {solvedCount}/{puzzles.length}
           </span>
@@ -112,7 +112,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
       </div>
 
       {/* How to Play Card */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-4 space-y-2.5 shadow-sm">
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-4 space-y-2.5 shadow-sm">
         <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           How to Play (3 Wickets)
         </h2>
@@ -156,7 +156,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
               className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                 active
                   ? 'border-[#166534] dark:border-emerald-500 bg-[#166534] dark:bg-emerald-600 text-white'
-                  : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-700 dark:text-slate-300 hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E]'
+                  : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] text-slate-700 dark:text-slate-300 hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E]'
               }`}
             >
               {cat.label} ({counts[cat.id] || 0})
@@ -181,7 +181,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
               className={`group flex flex-col justify-between rounded-xl border border-t-[3px] p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                 isCompleted
                   ? 'border-emerald-500/40 dark:border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/20'
-                  : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500'
+                  : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] hover:border-slate-400 dark:hover:border-slate-500'
               }`}
               style={{ borderTopColor: accent }}
             >

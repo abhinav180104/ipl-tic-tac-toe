@@ -17,7 +17,7 @@ export default function ScoreboardBar({
     <div className="w-full max-w-2xl mx-auto space-y-2">
       {/* Scoreboard Strip */}
       {mode !== 'solo' ? (
-        <div className="grid grid-cols-3 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] overflow-hidden">
+        <div className="grid grid-cols-3 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] overflow-hidden">
           <div
             className={`px-3 py-2 text-center border-t-2 transition-colors ${
               !gameOver && currentTurn === 'X'
@@ -58,7 +58,7 @@ export default function ScoreboardBar({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-2 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] overflow-hidden">
+        <div className="grid grid-cols-2 divide-x divide-[#D8D5CC] dark:divide-[#2A303A] rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] overflow-hidden">
           <div className="px-4 py-2 text-center">
             <div className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
               Cells Filled
@@ -80,7 +80,7 @@ export default function ScoreboardBar({
 
       {/* Turn Status Row */}
       {!gameOver && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-3.5 py-2">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-3.5 py-2">
           <div className="flex items-center gap-2">
             {cpuThinking ? (
               <>

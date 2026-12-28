@@ -52,7 +52,7 @@ export default function BingoSummary({
 
   return (
     <>
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm overflow-hidden">
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-sm overflow-hidden">
         {/* Post-Match Presentation Banner */}
         <div
           className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 text-white border-b-2 ${
@@ -157,7 +157,7 @@ export default function BingoSummary({
             <button
               type="button"
               onClick={onBackToHub}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Games
@@ -179,7 +179,7 @@ export default function BingoSummary({
           onClick={onCloseReveal}
         >
           <div
-            className="w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-xl"
+            className="w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 border-b border-[#D8D5CC] dark:border-[#2A303A] bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-3.5 text-white">

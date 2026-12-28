@@ -161,7 +161,7 @@ export default function TenableGame({ players, onBackToHub }) {
         <button
           type="button"
           onClick={() => setSelectedPuzzle(null)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back
@@ -171,7 +171,7 @@ export default function TenableGame({ players, onBackToHub }) {
           <button
             type="button"
             onClick={handleGiveUp}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 transition hover:border-red-400 hover:text-red-700 dark:hover:text-red-400 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 transition hover:border-red-400 hover:text-red-700 dark:hover:text-red-400 cursor-pointer"
           >
             <Flag className="h-3.5 w-3.5" />
             Give Up
@@ -180,7 +180,7 @@ export default function TenableGame({ players, onBackToHub }) {
       </div>
 
       {/* Puzzle Header & 3 Wickets */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm">
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-sm">
         <div
           className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 text-white border-b-2 border-[#C4A26F]"
           style={{
@@ -259,7 +259,7 @@ export default function TenableGame({ players, onBackToHub }) {
               />
 
               {dropdownOpen && query.trim().length > 0 && (
-                <div className="absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-xl z-30 divide-y divide-[#F0EFEA] dark:divide-[#242933]">
+                <div className="absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-xl z-30 divide-y divide-[#F0EFEA] dark:divide-[#242933]">
                   {results.length === 0 ? (
                     <div className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
                       No matching cricketers found.
@@ -366,7 +366,7 @@ export default function TenableGame({ players, onBackToHub }) {
               ? 'border-emerald-500/30 bg-emerald-500/10 text-[#166534] dark:text-emerald-300'
               : toast.tone === 'error'
               ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-              : 'border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] text-slate-700 dark:text-slate-200'
+              : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] text-slate-700 dark:text-slate-200'
           }`}
         >
           {toast.message}

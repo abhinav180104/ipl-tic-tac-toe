@@ -84,7 +84,7 @@ export default function HeaderControls({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back
@@ -92,7 +92,7 @@ export default function HeaderControls({
 
         <div className="flex flex-wrap items-center gap-1.5">
           {mode === 'cpu' && (
-            <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-0.5">
+            <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-0.5">
               {['easy', 'medium', 'hard'].map((lvl) => (
                 <button
                   key={lvl}
@@ -111,7 +111,7 @@ export default function HeaderControls({
           )}
 
           {mode === 'solo' && (
-            <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-0.5">
+            <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-0.5">
               {[9, 12].map((n) => (
                 <button
                   key={n}
@@ -133,7 +133,7 @@ export default function HeaderControls({
             <button
               type="button"
               onClick={() => setSettingsOpen((v) => !v)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] hover:bg-slate-50 dark:hover:bg-[#1E232B] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] hover:bg-slate-50 dark:hover:bg-[#1E232B] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
               <span>{PRESET_SHORT[preset] || 'Mixed'}</span>
@@ -143,7 +143,7 @@ export default function HeaderControls({
             </button>
 
             {settingsOpen && (
-              <div className="absolute right-0 mt-2 w-64 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] p-3.5 shadow-xl space-y-3.5 z-30">
+              <div className="absolute right-0 mt-2 w-64 rounded-xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] p-3.5 shadow-xl space-y-3.5 z-30">
                 <div className="space-y-1.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Board Mix
@@ -199,7 +199,7 @@ export default function HeaderControls({
           <button
             type="button"
             onClick={onNewBoard}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] hover:bg-[#F6F5F0] dark:hover:bg-[#1F252E] px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>New</span>
@@ -208,7 +208,7 @@ export default function HeaderControls({
       </div>
 
       {/* Mowed-Turf Stadium Header Card */}
-      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm">
+      <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-sm">
         <div
           className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 text-white border-b-2 border-[#C4A26F]"
           style={{

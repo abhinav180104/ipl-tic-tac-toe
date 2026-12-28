@@ -43,7 +43,7 @@ export default function BingoPlayerCard({
   const cardNumber = Math.min(totalDeck, totalDeck - remainingCount + 1);
 
   return (
-    <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-white dark:bg-[#171B21] shadow-sm overflow-hidden">
+    <div className="rounded-2xl border border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] shadow-sm overflow-hidden">
       {/* Broadcast Top Ticker Strip */}
       <div
         className="flex flex-wrap items-center justify-between gap-2 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-2 text-xs text-white"
@@ -86,17 +86,17 @@ export default function BingoPlayerCard({
       </div>
 
       {/* Main batter nameplate — intentionally shows NAME ONLY */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-4 sm:px-5 border-l-4 border-l-[#C4A26F]">
+      <div className="flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-stretch justify-between gap-3 px-4 py-3.5 sm:px-5 border-l-4 border-l-[#C4A26F]">
         <div className="min-w-0">
           <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#92400E] dark:text-amber-400">
             At the Crease
           </div>
-          <div className="mt-0.5 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none truncate">
+          <div className="mt-0.5 font-display text-3xl sm:text-4xl lg:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
             {currentPlayer ? currentPlayer.name : 'Innings Complete'}
           </div>
         </div>
 
-        <div className="flex flex-col items-stretch sm:items-end gap-1 shrink-0">
+        <div className="flex flex-col items-stretch sm:items-end lg:items-stretch gap-1 shrink-0">
           <button
             type="button"
             onClick={onSkip}
@@ -106,7 +106,7 @@ export default function BingoPlayerCard({
             <SkipForward className="h-3.5 w-3.5" />
             Skip Player
           </button>
-          <span className="text-center sm:text-right text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+          <span className="text-center sm:text-right lg:text-center text-[10px] font-semibold text-slate-500 dark:text-slate-400">
             Skip: -1 · Wrong: -2 cards
           </span>
         </div>

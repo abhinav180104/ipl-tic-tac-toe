@@ -325,7 +325,7 @@ export default function GameHub({ onSelectGame }) {
               key={game.id}
               type="button"
               onClick={() => onSelectGame(game.id)}
-              className={`group glass-panel card-sheen ${game.colClass} flex flex-col justify-between rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 p-4 text-left transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 cursor-pointer`}
+              className={`group glass-panel card-sheen ${game.colClass} flex flex-col justify-between rounded-xl border border-[#E2DFD7] dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 p-4 text-left transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 cursor-pointer`}
             >
               {/* Solid 3px top accent bar */}
               <span

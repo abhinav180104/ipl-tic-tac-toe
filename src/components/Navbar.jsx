@@ -33,7 +33,7 @@ export default function Navbar({
   const currentMeta = activeGame && activeGame !== 'hub' ? ACTIVE_GAME_META[activeGame] : null;
 
   return (
-    <nav className="sticky top-[2px] z-40 w-full border-b border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#090E18]/80 backdrop-blur-xl">
+    <nav className="sticky top-[2px] z-40 w-full border-b border-[#E2DFD7] dark:border-white/10 bg-[#FAF9F5]/85 dark:bg-[#090E18]/80 backdrop-blur-xl">
       <div className="w-full px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
@@ -76,7 +76,7 @@ export default function Navbar({
 
           {/* Desktop recessed segmented location bar */}
           {currentMeta ? (
-            <div className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.04] px-2.5 py-1 text-xs whitespace-nowrap">
+            <div className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-[#E2DFD7] dark:border-white/10 bg-[#F3F1EB]/80 dark:bg-white/[0.04] px-2.5 py-1 text-xs whitespace-nowrap">
               <button
                 type="button"
                 onClick={() => onSelectGame('hub')}
@@ -92,7 +92,7 @@ export default function Navbar({
               <span className="font-bold text-slate-900 dark:text-white">{currentMeta.label}</span>
             </div>
           ) : (
-            <div className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.04] px-2.5 py-1 text-xs whitespace-nowrap">
+            <div className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-[#E2DFD7] dark:border-white/10 bg-[#F3F1EB]/80 dark:bg-white/[0.04] px-2.5 py-1 text-xs whitespace-nowrap">
               <Home className="h-3.5 w-3.5 text-[#166534] dark:text-emerald-400" />
               <span className="font-bold text-slate-900 dark:text-white">Game Hub</span>
             </div>
@@ -132,7 +132,7 @@ export default function Navbar({
               />
             </span>
             <span
-              className={`inline-flex h-6 w-6 items-center justify-center rounded-full bg-white dark:bg-[#1C2330] border border-black/5 dark:border-white/10 shadow-sm transform transition-transform duration-200 ${
+              className={`inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF9F5] dark:bg-[#1C2330] border border-black/5 dark:border-white/10 shadow-sm transform transition-transform duration-200 ${
                 isDark ? 'translate-x-[26px]' : 'translate-x-0'
               }`}
             >

@@ -21,7 +21,7 @@ export default function TenableTower({
           'repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 28px, transparent 28px, transparent 56px)',
       }}
     >
-      <div className="overflow-hidden rounded-xl border border-[#14532D]/40 dark:border-emerald-900 divide-y divide-[#D8D5CC] dark:divide-[#242933] bg-white dark:bg-[#171B21]">
+      <div className="overflow-hidden rounded-xl border border-[#14532D]/40 dark:border-emerald-900 divide-y divide-[#D8D5CC] dark:divide-[#242933] bg-[#FAF9F5] dark:bg-[#171B21]">
         {answers.map(({ rank, player, value }) => {
           const isFound = foundSet.has(player.id);
           const isMissedReveal = isFinished && !isFound;
@@ -39,7 +39,7 @@ export default function TenableTower({
                   ? 'bg-emerald-50/90 dark:bg-emerald-950/50'
                   : isMissedReveal
                   ? 'bg-red-50/70 dark:bg-red-950/30'
-                  : 'bg-white dark:bg-[#171B21]'
+                  : 'bg-[#FAF9F5] dark:bg-[#171B21]'
               } ${isJustFound ? 'animate-pop' : ''}`}
             >
               <div className="flex items-center gap-3 min-w-0">
