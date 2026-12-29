@@ -11,6 +11,7 @@ import {
   serializeOnlineState,
   hydrateOnlineState,
 } from './utils/multiplayer.js';
+import { trackGameView } from './utils/analytics.js';
 import Navbar from './components/Navbar.jsx';
 import GameSidebar from './components/GameSidebar.jsx';
 import GameHub from './components/GameHub.jsx';
@@ -61,6 +62,10 @@ export default function App() {
     }
     return 'hub';
   });
+
+  useEffect(() => {
+    trackGameView(activeGame);
+  }, [activeGame]);
   const [view, setView] = useState(() => {
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {
       return 'game';
