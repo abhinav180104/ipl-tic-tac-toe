@@ -1,4 +1,4 @@
-import { Grid3X3, LayoutGrid, ListOrdered, Target, Route, ArrowRight } from 'lucide-react';
+import { Grid3X3, LayoutGrid, ListOrdered, Target, Route, UsersRound, ArrowRight } from 'lucide-react';
 
 function GridMiniPreview() {
   const diag = new Set([0, 4, 8]);
@@ -155,6 +155,33 @@ function CareerPathMiniPreview() {
   );
 }
 
+function MissingXiMiniPreview() {
+  return (
+    <svg viewBox="0 0 42 36" className="h-9 w-10 shrink-0" aria-hidden="true">
+      {Array.from({ length: 11 }).map((_, i) => {
+        const col = i < 6 ? 0 : 1;
+        const row = i < 6 ? i : i - 6;
+        const isHighlighted = i === 0 || i === 3 || i === 6 || i === 9;
+        return (
+          <rect
+            key={i}
+            x={2 + col * 20}
+            y={2 + row * 5.5}
+            width="17"
+            height="3.8"
+            rx="1"
+            className={
+              isHighlighted
+                ? 'fill-indigo-500/50 dark:fill-indigo-400/50 group-hover:fill-indigo-500/80 transition-colors'
+                : 'fill-slate-900/12 dark:fill-white/12'
+            }
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
 const HUB_GAMES = [
   {
     id: 'grid',
@@ -220,7 +247,7 @@ const HUB_GAMES = [
     meta: '3 Tiers · #1–#808',
     icon: Target,
     preview: ContextoMiniPreview,
-    colClass: 'lg:col-span-2 lg:col-start-2',
+    colClass: 'lg:col-span-2',
     barClass: 'bg-[#0369A1] dark:bg-sky-500',
     iconClass: 'text-[#0369A1] dark:text-sky-400',
     ctaClass: 'text-[#0369A1] dark:text-sky-400',
@@ -239,7 +266,7 @@ const HUB_GAMES = [
     meta: 'Unique Paths · 3 Wickets',
     icon: Route,
     preview: CareerPathMiniPreview,
-    colClass: 'sm:col-span-2 lg:col-span-2',
+    colClass: 'lg:col-span-2',
     barClass: 'bg-[#BE123C] dark:bg-rose-500',
     iconClass: 'text-[#BE123C] dark:text-rose-400',
     ctaClass: 'text-[#BE123C] dark:text-rose-400',
@@ -248,6 +275,25 @@ const HUB_GAMES = [
     description: (
       <>
         Guess the cricketer from their franchise timeline — <span className="font-semibold text-slate-900 dark:text-white">years</span> at Wicket 1, <span className="font-semibold text-slate-900 dark:text-white">Country &amp; Role</span> at Wicket 2.
+      </>
+    ),
+  },
+  {
+    id: 'missingxi',
+    num: '06',
+    title: 'IPL Missing XI',
+    meta: 'Iconic XIs · 5 Wickets',
+    icon: UsersRound,
+    preview: MissingXiMiniPreview,
+    colClass: 'lg:col-span-2',
+    barClass: 'bg-[#4338CA] dark:bg-indigo-500',
+    iconClass: 'text-[#4338CA] dark:text-indigo-400',
+    ctaClass: 'text-[#4338CA] dark:text-indigo-400',
+    playChipHover:
+      'group-hover:bg-[#4338CA] dark:group-hover:bg-indigo-500 group-hover:text-white group-hover:border-transparent',
+    description: (
+      <>
+        Guess the lineups from 34 iconic IPL matches using batting order, role &amp; match stat clues.
       </>
     ),
   },
@@ -292,7 +338,7 @@ export default function GameHub({ onSelectGame }) {
                 IPL Games
               </h1>
               <p className="text-xs sm:text-sm text-emerald-100/80 hidden sm:block">
-                Five distinct cricket trivia games, updated through IPL 2026.
+                Six distinct cricket trivia games, updated through IPL 2026.
               </p>
             </div>
           </div>
@@ -300,7 +346,7 @@ export default function GameHub({ onSelectGame }) {
           {/* Recessed LED Scoreboard Module */}
           <div className="w-full sm:w-auto self-start sm:self-center shrink-0 grid grid-cols-3 sm:flex items-center divide-x divide-white/10 rounded-lg bg-black/30 border border-white/10 shadow-inner px-0.5 py-1.5 sm:px-1 sm:py-2">
             <div className="px-2.5 sm:px-3 text-center">
-              <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">05</div>
+              <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">06</div>
               <div className="mt-0.5 sm:mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Modes</div>
             </div>
             <div className="px-2.5 sm:px-3 text-center">

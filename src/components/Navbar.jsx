@@ -11,6 +11,7 @@ import {
   ListOrdered,
   Target,
   Route,
+  UsersRound,
 } from 'lucide-react';
 
 const ACTIVE_GAME_META = {
@@ -19,6 +20,7 @@ const ACTIVE_GAME_META = {
   tenable: { label: 'IPL Tenable', icon: ListOrdered, iconClass: 'text-[#B45309] dark:text-amber-400' },
   contexto: { label: 'IPL Contexto', icon: Target, iconClass: 'text-[#0284C7] dark:text-sky-400' },
   careerpath: { label: 'IPL Career Path', icon: Route, iconClass: 'text-[#E11D48] dark:text-rose-400' },
+  missingxi: { label: 'IPL Missing XI', icon: UsersRound, iconClass: 'text-[#4338CA] dark:text-indigo-400' },
 };
 
 export default function Navbar({

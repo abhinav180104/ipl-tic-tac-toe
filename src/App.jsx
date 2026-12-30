@@ -19,6 +19,7 @@ import BingoGame from './components/bingo/BingoGame.jsx';
 import TenableGame from './components/tenable/TenableGame.jsx';
 import ContextoGame from './components/contexto/ContextoGame.jsx';
 import CareerPathGame from './components/careerpath/CareerPathGame.jsx';
+import MissingXiGame from './components/missingxi/MissingXiGame.jsx';
 import HomePage from './components/HomePage.jsx';
 import { GridTopBar, GridHeaderCard } from './components/HeaderControls.jsx';
 import OnlineLobby from './components/OnlineLobby.jsx';
@@ -728,6 +729,8 @@ export default function App() {
           <ContextoGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
         ) : activeGame === 'careerpath' ? (
           <CareerPathGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
+        ) : activeGame === 'missingxi' ? (
+          <MissingXiGame players={playersData} onBackToHub={() => handleSelectGame('hub')} />
         ) : view === 'home' ? (
           <HomePage
             preset={preset}

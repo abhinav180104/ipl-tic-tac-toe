@@ -1,4 +1,4 @@
-import { Grid3X3, LayoutGrid, ListOrdered, Target, Route, Home, X } from 'lucide-react';
+import { Grid3X3, LayoutGrid, ListOrdered, Target, Route, UsersRound, Home, X } from 'lucide-react';
 
 const SIDEBAR_GAMES = [
   {
@@ -50,6 +50,16 @@ const SIDEBAR_GAMES = [
       'border-l-[3px] border-l-[#E11D48] dark:border-l-rose-400 bg-rose-50/80 dark:bg-rose-950/35',
     activeIcon: 'text-[#E11D48] dark:text-rose-400',
     activeTitle: 'text-[#BE123C] dark:text-rose-300',
+  },
+  {
+    id: 'missingxi',
+    label: 'IPL Missing XI',
+    subtitle: 'Iconic XIs · 5 Wickets',
+    icon: UsersRound,
+    activeWrap:
+      'border-l-[3px] border-l-[#4338CA] dark:border-l-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/35',
+    activeIcon: 'text-[#4338CA] dark:text-indigo-400',
+    activeTitle: 'text-[#3730A3] dark:text-indigo-300',
   },
 ];
 

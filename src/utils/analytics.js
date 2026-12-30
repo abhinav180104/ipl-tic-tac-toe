@@ -5,6 +5,7 @@ const GAME_ROUTES = {
   tenable: { path: '/tenable', title: 'IPL Tenable' },
   contexto: { path: '/contexto', title: 'IPL Contexto' },
   careerpath: { path: '/careerpath', title: 'IPL Career Path' },
+  missingxi: { path: '/missingxi', title: 'IPL Missing XI' },
 };
 
 function isLocalHost() {

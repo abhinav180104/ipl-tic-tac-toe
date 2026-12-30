@@ -123,6 +123,27 @@ const GAME_GUIDES = [
       </>
     ),
   },
+  {
+    id: 'missingxi',
+    name: 'IPL Missing XI',
+    heading: 'IPL Missing XI (Iconic Matches · 5 Wickets)',
+    headingClass: 'text-[#4338CA] dark:text-indigo-400',
+    content: (
+      <>
+        <p>
+          Pick from <strong className="text-slate-900 dark:text-white">34 iconic IPL matches</strong> (all 19 Finals, Playoffs &amp; League classics) and name all <strong className="text-slate-900 dark:text-white">22 players</strong> from both Playing XIs using one search box.
+        </p>
+        <ul className="list-disc pl-4 space-y-1">
+          <li>
+            <strong className="text-slate-900 dark:text-white">Upfront Match Clues:</strong> Every slot shows batting position (#1–#11), role (BAT/WK/AR/BOWL), overseas icon, and the player&apos;s exact match stat line.
+          </li>
+          <li>
+            <strong className="text-slate-900 dark:text-white">5 Wickets + Country Hint:</strong> Duplicate guesses are free. After 3 wickets fall, remaining blank slots reveal their <span className="font-semibold">Country</span>.
+          </li>
+        </ul>
+      </>
+    ),
+  },
 ];
 
 export default function HowToPlayModal({ isOpen, onClose, activeGame = 'hub' }) {
