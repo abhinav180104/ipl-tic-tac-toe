@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { TEAMS } from '../../data/teams.js';
+import CollapsibleHowToPlay from '../CollapsibleHowToPlay.jsx';
 
 const TABS = [
   { id: 'all-time', label: 'All-Time' },
@@ -200,7 +201,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
 
       {/* Mowed-Turf Hero Banner */}
       <div
-        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-3.5 sm:px-6 sm:py-4 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
+        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 sm:px-6 sm:py-4 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 28px, transparent 28px, transparent 56px)',
@@ -227,10 +228,10 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
                 Top-10 Trivia · 3 Wickets
               </span>
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
               IPL Tenable
             </h1>
-            <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed">
+            <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed hidden sm:block">
               Name all 10 ranked IPL cricketers on the tower before you lose all 3 wickets.
             </p>
           </div>
@@ -326,13 +327,13 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
               </div>
             )
           ) : activeTab === 'all-time' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {allTimePuzzles.map((p) => renderPlayCard(p, '#B45309'))}
             </div>
           ) : activeTab === 'country' ? (
             <div className="space-y-3">
               {/* 3x3 Country Picker Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {countryGroups.map((group) => {
                   const isActive = activeCountryGroup?.country === group.country;
                   const done = group.puzzles.filter((p) => progress?.[p.id]?.completed).length;
@@ -385,7 +386,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
           ) : (
             <div className="space-y-3">
               {/* 5x2 Franchise Picker Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
                 {franchiseGroups.map((group) => {
                   const isActive = activeFranchiseGroup?.teamCode === group.teamCode;
                   const accent = group.team?.primaryColor || '#334155';
@@ -459,10 +460,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
 
         {/* Right Column: How to Play + Your Progress */}
         <div className="space-y-3">
-          <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-3.5 space-y-2 shadow-sm">
-            <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              How to Play (3 Wickets)
-            </h2>
+          <CollapsibleHowToPlay title="How to Play (3 Wickets)">
             <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
               <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
                 <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
@@ -489,7 +487,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
                 </p>
               </div>
             </div>
-          </div>
+          </CollapsibleHowToPlay>
 
           <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-3.5 space-y-2.5 shadow-sm">
             <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">

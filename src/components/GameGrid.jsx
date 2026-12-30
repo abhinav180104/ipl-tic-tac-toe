@@ -30,7 +30,7 @@ export default function GameGrid({
         {colCriteria.map((col) => (
           <div
             key={col.id}
-            className="flex items-center justify-center bg-[#FBF8F1] dark:bg-[#171B21] p-2.5 sm:p-3.5"
+            className="flex items-center justify-center bg-[#FBF8F1] dark:bg-[#171B21] p-1.5 sm:p-3.5"
           >
             <CriterionBadge criterion={col} />
           </div>
@@ -40,7 +40,7 @@ export default function GameGrid({
         {rowCriteria.map((row, rIdx) => (
           <div key={row.id} className="contents">
             {/* Row Header */}
-            <div className="flex items-center justify-center bg-[#FBF8F1] dark:bg-[#171B21] p-2.5 sm:p-3.5">
+            <div className="flex items-center justify-center bg-[#FBF8F1] dark:bg-[#171B21] p-1.5 sm:p-3.5">
               <CriterionBadge criterion={row} />
             </div>
 
@@ -58,7 +58,7 @@ export default function GameGrid({
                   type="button"
                   disabled={!canClick}
                   onClick={() => onCellClick(idx)}
-                  className={`group relative flex flex-col items-center justify-center p-2 sm:p-2.5 min-h-[88px] sm:min-h-[106px] transition-colors ${
+                  className={`group relative flex flex-col items-center justify-center p-1.5 sm:p-2.5 min-h-[76px] sm:min-h-[106px] transition-colors ${
                     isWinning
                       ? 'bg-emerald-50 dark:bg-emerald-950/60 ring-2 ring-inset ring-emerald-500'
                       : cell

@@ -101,6 +101,10 @@ export default function ContextoGame({ players, onBackToHub }) {
   const inputRef = useRef(null);
   const toastRef = useRef(null);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [phase]);
+
   const rankings = useMemo(() => buildRankingsForTarget(target, players), [target, players]);
 
   const guessedIds = useMemo(() => new Set(guesses.map((g) => g.playerId)), [guesses]);

@@ -7,6 +7,7 @@ import {
   Timer,
   Trophy,
 } from 'lucide-react';
+import CollapsibleHowToPlay from '../CollapsibleHowToPlay.jsx';
 
 const TIMER_STOPS = [
   { value: 15, label: '15s' },
@@ -103,7 +104,7 @@ export default function BingoSetup({
 
       {/* Mowed-Turf Cricket Stadium Hero Header */}
       <div
-        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-3.5 sm:px-5 sm:py-4 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
+        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 sm:px-5 sm:py-4 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 28px, transparent 28px, transparent 56px)',
@@ -131,14 +132,14 @@ export default function BingoSetup({
               </span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
               IPL Bingo
             </h1>
-            <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed">
+            <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed hidden sm:block">
               One cricketer at a time from a {activeDifficulty.deckSize}-player deck. Scan the pitch, match them to a square, and complete your innings before the deck runs dry.
             </p>
 
-            <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+            <div className="pt-1 hidden sm:flex flex-wrap items-center gap-2 text-[11px] font-semibold">
               <span className="rounded-md bg-emerald-500/25 border border-emerald-300/35 px-2.5 py-1 text-emerald-50">
                 {activeDifficulty.deckSize}-Player Deck
               </span>
@@ -165,7 +166,7 @@ export default function BingoSetup({
               <Layers className="h-3.5 w-3.5 text-[#166534] dark:text-emerald-400" />
               Board Preset
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {PRESET_OPTIONS.map((option) => {
                 const active = preset === option.id;
                 return (
@@ -173,14 +174,14 @@ export default function BingoSetup({
                     key={option.id}
                     type="button"
                     onClick={() => onPresetChange(option.id)}
-                    className={`card-sheen rounded-xl border border-t-[3px] p-2.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                    className={`card-sheen rounded-xl border border-t-[3px] p-2 sm:p-2.5 text-center sm:text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                       active
                         ? 'border-[#166534] dark:border-emerald-500 border-t-[#166534] dark:border-t-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40'
                         : 'border-[#D5CCB8] dark:border-[#2A303A] border-t-transparent bg-[#EFE9DC]/60 dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-500'
                     }`}
                   >
                     <div
-                      className={`text-sm font-bold ${
+                      className={`text-xs sm:text-sm font-bold ${
                         active
                           ? 'text-[#14532D] dark:text-emerald-300'
                           : 'text-slate-900 dark:text-white'
@@ -188,7 +189,7 @@ export default function BingoSetup({
                     >
                       {option.label}
                     </div>
-                    <div className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                    <div className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400 hidden sm:block">
                       {option.description}
                     </div>
                   </button>
@@ -203,7 +204,7 @@ export default function BingoSetup({
               <Trophy className="h-3.5 w-3.5 text-[#B45309] dark:text-amber-400" />
               Difficulty
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {DIFFICULTY_OPTIONS.map((option) => {
                 const active = difficulty === option.id;
                 return (
@@ -211,14 +212,14 @@ export default function BingoSetup({
                     key={option.id}
                     type="button"
                     onClick={() => onDifficultyChange(option.id)}
-                    className={`card-sheen rounded-xl border border-t-[3px] p-2.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                    className={`card-sheen rounded-xl border border-t-[3px] p-2 sm:p-2.5 text-center sm:text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                       active
                         ? option.activeClass
                         : 'border-[#D5CCB8] dark:border-[#2A303A] border-t-transparent bg-[#EFE9DC]/60 dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-500'
                     }`}
                   >
                     <div
-                      className={`text-sm font-bold ${
+                      className={`text-xs sm:text-sm font-bold ${
                         active
                           ? option.labelClass
                           : 'text-slate-900 dark:text-white'
@@ -226,8 +227,8 @@ export default function BingoSetup({
                     >
                       {option.label}
                     </div>
-                    <div className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-                      {option.description}
+                    <div className="mt-0.5 text-[10px] sm:text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                      {option.deckSize} cards
                     </div>
                   </button>
                 );
@@ -325,10 +326,7 @@ export default function BingoSetup({
 
       {/* Right Column: How to Play + Record Strip */}
       <div className="space-y-3">
-      <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-3.5 space-y-2 shadow-sm">
-        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          How to Play
-        </h2>
+      <CollapsibleHowToPlay title="How to Play">
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
             <div className="font-display text-sm font-extrabold uppercase text-[#7C3AED] dark:text-violet-400">
@@ -355,7 +353,7 @@ export default function BingoSetup({
             </p>
           </div>
         </div>
-      </div>
+      </CollapsibleHowToPlay>
 
       {/* Stadium Scoreboard Record Strip */}
       <div className="overflow-hidden rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] shadow-sm">

@@ -257,7 +257,7 @@ export default function GameHub({ onSelectGame }) {
   return (
     <section className="w-full max-w-4xl mx-auto my-auto py-1 sm:py-3 space-y-4">
       {/* Broadcast Pavilion Hero Banner */}
-      <div className="stadium-hero relative overflow-hidden rounded-xl border border-emerald-950/60 px-5 py-4 sm:px-6 sm:py-5 text-white">
+      <div className="stadium-hero relative overflow-hidden rounded-xl border border-emerald-950/60 px-4 py-3 sm:px-6 sm:py-5 text-white">
         {/* Decorative subtle cricket pitch vector */}
         <svg
           viewBox="0 0 180 140"
@@ -270,8 +270,8 @@ export default function GameHub({ onSelectGame }) {
           <line x1="76" y1="104" x2="114" y2="104" stroke="#FFFFFF" strokeWidth="1.5" />
         </svg>
 
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="space-y-1.5">
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+          <div className="space-y-1 sm:space-y-1.5">
             <div className="inline-flex items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 -skew-x-10 bg-emerald-400 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-950">
                 <span className="skew-x-10 inline-flex items-center gap-1">
@@ -288,35 +288,35 @@ export default function GameHub({ onSelectGame }) {
             </div>
 
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-              <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white leading-none">
+              <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white leading-none">
                 IPL Games
               </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/80">
+              <p className="text-xs sm:text-sm text-emerald-100/80 hidden sm:block">
                 Five distinct cricket trivia games, updated through IPL 2026.
               </p>
             </div>
           </div>
 
           {/* Recessed LED Scoreboard Module */}
-          <div className="self-start sm:self-center shrink-0 flex items-center divide-x divide-white/10 rounded-lg bg-black/30 border border-white/10 shadow-inner px-1 py-2">
-            <div className="px-3 text-center">
-              <div className="font-display text-xl font-bold leading-none tabular-nums text-white">05</div>
-              <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Modes</div>
+          <div className="self-start sm:self-center shrink-0 flex items-center divide-x divide-white/10 rounded-lg bg-black/30 border border-white/10 shadow-inner px-0.5 py-1.5 sm:px-1 sm:py-2">
+            <div className="px-2.5 sm:px-3 text-center">
+              <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">05</div>
+              <div className="mt-0.5 sm:mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Modes</div>
             </div>
-            <div className="px-3 text-center">
-              <div className="font-display text-xl font-bold leading-none tabular-nums text-white">808</div>
-              <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Players</div>
+            <div className="px-2.5 sm:px-3 text-center">
+              <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">808</div>
+              <div className="mt-0.5 sm:mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Players</div>
             </div>
-            <div className="px-3 text-center">
-              <div className="font-display text-xl font-bold leading-none tabular-nums text-white">19</div>
-              <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Seasons</div>
+            <div className="px-2.5 sm:px-3 text-center">
+              <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">19</div>
+              <div className="mt-0.5 sm:mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Seasons</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* 3 + 2 Centered Glass Cards Grid with Bespoke Mini-Previews */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
         {HUB_GAMES.map((game) => {
           const Icon = game.icon;
           const Preview = game.preview;
@@ -325,7 +325,7 @@ export default function GameHub({ onSelectGame }) {
               key={game.id}
               type="button"
               onClick={() => onSelectGame(game.id)}
-              className={`group glass-panel card-sheen ${game.colClass} flex flex-col justify-between rounded-xl border border-[#D6CEBC] dark:border-white/10 hover:border-[#B9AE97] dark:hover:border-white/25 p-4 text-left transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 cursor-pointer`}
+              className={`group glass-panel card-sheen ${game.colClass} flex flex-col justify-between rounded-xl border border-[#D6CEBC] dark:border-white/10 hover:border-[#B9AE97] dark:hover:border-white/25 p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 cursor-pointer`}
             >
               {/* Solid 3px top accent bar */}
               <span
@@ -337,9 +337,9 @@ export default function GameHub({ onSelectGame }) {
                 <div className="flex items-start justify-between gap-3 pt-0.5">
                   <div className="flex items-center gap-2">
                     <div
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EFE9DC] dark:bg-[#1C2330] ${game.iconClass}`}
+                      className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#EFE9DC] dark:bg-[#1C2330] ${game.iconClass}`}
                     >
-                      <Icon className="h-4.5 w-4.5" />
+                      <Icon className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
                     </div>
                     <span className="font-mono text-[11px] font-semibold text-slate-400 dark:text-slate-500">
                       {game.num}
@@ -348,16 +348,16 @@ export default function GameHub({ onSelectGame }) {
                   <Preview />
                 </div>
 
-                <h2 className="mt-3 font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+                <h2 className="mt-2 sm:mt-3 font-display text-lg sm:text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
                   {game.title}
                 </h2>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="mt-0.5 sm:mt-1 text-xs text-slate-600 dark:text-slate-300 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
                   {game.description}
                 </p>
               </div>
 
               {/* Structured Broadcast Footer Bar */}
-              <div className="mt-4 pt-3 border-t border-[#E2DAC9] dark:border-white/10 flex items-center justify-between gap-2">
+              <div className="mt-2.5 pt-2 sm:mt-4 sm:pt-3 border-t border-[#E2DAC9] dark:border-white/10 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
                   {game.meta}
                 </span>

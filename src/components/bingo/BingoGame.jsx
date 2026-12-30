@@ -34,6 +34,10 @@ export default function BingoGame({ players, onBackToHub }) {
   const burnTimeoutRef = useRef(null);
   const toastTimeoutRef = useRef(null);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [phase]);
+
   const showToast = useCallback((message, tone = 'info', duration = 1800) => {
     setToast({ message, tone });
     if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);

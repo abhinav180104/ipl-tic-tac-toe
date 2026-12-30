@@ -1,4 +1,5 @@
 import { ArrowLeft, Crown, Flame, Play, Route, Star, Trophy } from 'lucide-react';
+import CollapsibleHowToPlay from '../CollapsibleHowToPlay.jsx';
 
 const POOL_OPTIONS = [
   {
@@ -75,7 +76,7 @@ export default function CareerPathSetup({
 
       {/* Hero Pitch Banner */}
       <div
-        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-4 sm:px-6 sm:py-5 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
+        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 sm:px-6 sm:py-5 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 24px, transparent 24px, transparent 48px)',
@@ -100,10 +101,10 @@ export default function CareerPathSetup({
               Timeline · 3 Wickets
             </span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
             IPL Career Path
           </h1>
-          <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed">
+          <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed hidden sm:block">
             Name the IPL cricketer from their chronological franchise journey. Every path is verified <strong className="text-white">100% unique</strong> across all 808 players.
           </p>
         </div>
@@ -118,7 +119,7 @@ export default function CareerPathSetup({
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
             Select Difficulty Pool
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
             {POOL_OPTIONS.map((opt) => {
               const Icon = opt.icon;
               const isSelected = poolMode === opt.id;
@@ -127,30 +128,30 @@ export default function CareerPathSetup({
                   key={opt.id}
                   type="button"
                   onClick={() => onPoolModeChange(opt.id)}
-                  className={`card-sheen rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                  className={`card-sheen rounded-xl border p-2 sm:p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                     isSelected
                       ? opt.activeClass
                       : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 min-w-0">
+                  <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                     <Icon
-                      className={`h-4 w-4 shrink-0 ${
+                      className={`h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 ${
                         isSelected ? opt.titleClass : 'text-slate-500 dark:text-slate-400'
                       }`}
                     />
                     <span
-                      className={`font-display text-lg font-extrabold uppercase tracking-tight truncate ${
+                      className={`font-display text-sm sm:text-lg font-extrabold uppercase tracking-tight truncate ${
                         isSelected ? opt.titleClass : 'text-slate-900 dark:text-white'
                       }`}
                     >
                       {opt.label}
                     </span>
                   </div>
-                  <div className="mt-1.5 text-[10px] font-bold text-slate-700 dark:text-slate-300">
+                  <div className="mt-0.5 sm:mt-1.5 text-[9px] sm:text-[10px] font-bold text-slate-700 dark:text-slate-300 truncate">
                     {opt.meta}
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-snug hidden sm:block">
                     {opt.description}
                   </p>
                 </button>
@@ -199,10 +200,7 @@ export default function CareerPathSetup({
       </div>
 
       {/* How It Works */}
-      <div className="flex flex-col justify-between rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-4 space-y-2.5 shadow-sm">
-        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          How to Play (3 Wickets)
-        </h2>
+      <CollapsibleHowToPlay title="How to Play (3 Wickets)" className="flex flex-col justify-between">
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
             <div className="font-display text-sm font-extrabold uppercase text-[#E11D48] dark:text-rose-400">
@@ -229,7 +227,7 @@ export default function CareerPathSetup({
             </p>
           </div>
         </div>
-      </div>
+      </CollapsibleHowToPlay>
       </div>
     </div>
   );

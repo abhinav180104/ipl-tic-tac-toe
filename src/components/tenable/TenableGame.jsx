@@ -26,6 +26,10 @@ export default function TenableGame({ players, onBackToHub }) {
   const inputRef = useRef(null);
   const toastRef = useRef(null);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [selectedPuzzle]);
+
   const playerById = useMemo(() => {
     const map = new Map();
     for (const p of players) map.set(p.id, p);

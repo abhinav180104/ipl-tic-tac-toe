@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, Cpu, Wifi, Users, Grid3X3, Play } from 'lucide-react';
+import CollapsibleHowToPlay from './CollapsibleHowToPlay.jsx';
 
 const MODES = [
   {
@@ -85,7 +86,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
 
       {/* Cricket Ground Hero Banner */}
       <div
-        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-5 py-4 sm:px-6 sm:py-5 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
+        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 sm:px-6 sm:py-5 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 28px, transparent 28px, transparent 56px)',
@@ -112,11 +113,11 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
             </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white leading-none">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white leading-none">
             IPL Grid
           </h1>
 
-          <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed">
+          <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed hidden sm:block">
             Name a cricketer who matches both the row &amp; column criteria across franchises, nationalities, stats, and IPL awards.
           </p>
         </div>
@@ -131,7 +132,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
             Select Mode
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
             {MODES.map((m) => {
               const Icon = m.icon;
               const isSelected = selectedMode === m.id;
@@ -140,7 +141,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
                   key={m.id}
                   type="button"
                   onClick={() => setSelectedMode(m.id)}
-                  className={`card-sheen rounded-xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                  className={`card-sheen rounded-xl border p-2.5 sm:p-3.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                     isSelected
                       ? m.activeClass
                       : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
@@ -153,17 +154,17 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
                       }`}
                     />
                     <span
-                      className={`font-display text-lg font-extrabold uppercase tracking-tight truncate ${
+                      className={`font-display text-base sm:text-lg font-extrabold uppercase tracking-tight truncate ${
                         isSelected ? m.titleClass : 'text-slate-900 dark:text-white'
                       }`}
                     >
                       {m.title}
                     </span>
                   </div>
-                  <div className="mt-1 text-[10px] font-bold text-slate-700 dark:text-slate-300">
+                  <div className="mt-0.5 sm:mt-1 text-[10px] font-bold text-slate-700 dark:text-slate-300">
                     {m.meta}
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-snug hidden sm:block">
                     {m.description}
                   </p>
                 </button>
@@ -177,7 +178,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
             Select Board Mix
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
             {PRESET_OPTIONS.map((opt) => {
               const isSelected = preset === opt.id;
               return (
@@ -185,14 +186,14 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
                   key={opt.id}
                   type="button"
                   onClick={() => onPresetChange(opt.id)}
-                  className={`card-sheen rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
+                  className={`card-sheen rounded-xl border px-2 py-2 sm:px-3.5 sm:py-2.5 text-center sm:text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-black/40 active:translate-y-0 cursor-pointer ${
                     isSelected
                       ? 'border-[#166534] dark:border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/35'
                       : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/60 hover:border-slate-400 dark:hover:border-slate-600'
                   }`}
                 >
                   <div
-                    className={`text-xs font-extrabold uppercase tracking-wide ${
+                    className={`text-[11px] sm:text-xs font-extrabold uppercase tracking-wide ${
                       isSelected
                         ? 'text-[#14532D] dark:text-emerald-300'
                         : 'text-slate-900 dark:text-white'
@@ -200,7 +201,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
                   >
                     {opt.label}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
                     {opt.description}
                   </div>
                 </button>
@@ -221,10 +222,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
       </div>
 
       {/* How to Play Card */}
-      <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-4 space-y-2.5 shadow-sm">
-        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          How to Play
-        </h2>
+      <CollapsibleHowToPlay title="How to Play">
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-3 space-y-1">
             <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
@@ -251,7 +249,7 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
             </p>
           </div>
         </div>
-      </div>
+      </CollapsibleHowToPlay>
       </div>
     </section>
   );
