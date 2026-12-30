@@ -49,7 +49,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
   const toastRef = useRef(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }, [phase]);
 
   const showToast = useCallback((message, tone = 'info') => {

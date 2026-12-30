@@ -27,7 +27,7 @@ export default function TenableGame({ players, onBackToHub }) {
   const toastRef = useRef(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }, [selectedPuzzle]);
 
   const playerById = useMemo(() => {

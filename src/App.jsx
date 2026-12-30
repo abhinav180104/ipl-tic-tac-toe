@@ -68,7 +68,7 @@ export default function App() {
   }, [activeGame]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }, [activeGame, view]);
   const [view, setView] = useState(() => {
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {

@@ -102,7 +102,7 @@ export default function ContextoGame({ players, onBackToHub }) {
   const toastRef = useRef(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }, [phase]);
 
   const rankings = useMemo(() => buildRankingsForTarget(target, players), [target, players]);
