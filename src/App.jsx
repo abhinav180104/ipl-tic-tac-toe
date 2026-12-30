@@ -67,15 +67,16 @@ export default function App() {
     trackGameView(activeGame);
   }, [activeGame]);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [activeGame, view]);
   const [view, setView] = useState(() => {
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {
       return 'game';
     }
     return 'home';
   });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeGame, view]);
   const [mode, setMode] = useState(() => {
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {
       return 'online';
