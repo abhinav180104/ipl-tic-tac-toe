@@ -6,6 +6,7 @@ const POOL_OPTIONS = [
     id: 'superstars',
     label: 'Superstars',
     meta: '85+ Matches & Awards · 119',
+    shortMeta: '119 legends',
     description: 'Iconic IPL legends, captains & Cap/MVP winners.',
     icon: Crown,
     activeClass:
@@ -18,6 +19,7 @@ const POOL_OPTIONS = [
     id: 'standard',
     label: 'Stars',
     meta: '35+ IPL Matches · 237',
+    shortMeta: '237 stars',
     description: 'Recognizable IPL stars & regulars.',
     icon: Star,
     activeClass:
@@ -30,6 +32,7 @@ const POOL_OPTIONS = [
     id: 'hard',
     label: 'Hard',
     meta: '15+ IPL Matches · 389',
+    shortMeta: '389 players',
     description: 'Deeper archive of squad players & cult heroes.',
     icon: Flame,
     activeClass:
@@ -189,8 +192,9 @@ export default function ContextoSetup({
                       </span>
                     </div>
                   </div>
-                  <div className="mt-0.5 sm:mt-1 text-[9px] sm:text-[10px] font-bold text-slate-700 dark:text-slate-300 truncate">
-                    {opt.meta}
+                  <div className="mt-0.5 sm:mt-1 text-[10px] font-bold text-slate-700 dark:text-slate-300">
+                    <span className="sm:hidden">{opt.shortMeta}</span>
+                    <span className="hidden sm:inline">{opt.meta}</span>
                   </div>
                   <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400 leading-snug hidden sm:block">
                     {opt.description}
@@ -205,10 +209,11 @@ export default function ContextoSetup({
         <button
           type="button"
           onClick={onStart}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] dark:bg-sky-600 hover:bg-[#0369A1] dark:hover:bg-sky-500 px-4 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-sm transition cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] dark:bg-sky-600 hover:bg-[#0369A1] dark:hover:bg-sky-500 px-4 py-3 min-h-[44px] text-xs sm:text-sm font-bold uppercase tracking-wider text-white whitespace-nowrap shadow-sm transition cursor-pointer"
         >
-          <Play className="h-4 w-4 fill-current" />
-          Play IPL Contexto ({selectedLabel})
+          <Play className="h-4 w-4 fill-current shrink-0" />
+          <span className="sm:hidden">Play Contexto · {selectedLabel}</span>
+          <span className="hidden sm:inline">Play IPL Contexto ({selectedLabel})</span>
         </button>
       </div>
 

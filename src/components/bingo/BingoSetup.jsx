@@ -181,13 +181,14 @@ export default function BingoSetup({
                     }`}
                   >
                     <div
-                      className={`text-xs sm:text-sm font-bold ${
+                      className={`text-xs sm:text-sm font-bold whitespace-nowrap ${
                         active
                           ? 'text-[#14532D] dark:text-emerald-300'
                           : 'text-slate-900 dark:text-white'
                       }`}
                     >
-                      {option.label}
+                      <span className="sm:hidden">{option.id === 'active-teams' ? 'Active' : option.label}</span>
+                      <span className="hidden sm:inline">{option.label}</span>
                     </div>
                     <div className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400 hidden sm:block">
                       {option.description}
@@ -298,7 +299,7 @@ export default function BingoSetup({
                       key={stop.label}
                       type="button"
                       onClick={() => onTimerDurationChange(stop.value)}
-                      className={`min-w-[36px] rounded-md px-1.5 py-0.5 text-[11px] font-bold transition cursor-pointer ${
+                      className={`min-w-[40px] rounded-md px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                         active
                           ? 'text-[#B91C1C] dark:text-red-400'
                           : 'text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'

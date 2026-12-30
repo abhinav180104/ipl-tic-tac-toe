@@ -80,7 +80,7 @@ export default function ScoreboardBar({
 
       {/* Turn Status Row */}
       {!gameOver && (
-        <div className="flex items-center justify-between gap-3 rounded-xl glass-panel border border-[#D6CEBC] dark:border-white/10 px-3.5 py-2">
+        <div className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl glass-panel border border-[#D6CEBC] dark:border-white/10 px-3.5 py-2">
           <div className="flex items-center gap-2">
             {cpuThinking ? (
               <>

@@ -247,7 +247,7 @@ const HUB_GAMES = [
       'group-hover:bg-[#BE123C] dark:group-hover:bg-rose-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
-        Guess the cricketer from their chronological franchise timeline — <span className="font-semibold text-slate-900 dark:text-white">years</span> unlock after Wicket 1, <span className="font-semibold text-slate-900 dark:text-white">Country &amp; Role</span> after Wicket 2.
+        Guess the cricketer from their franchise timeline — <span className="font-semibold text-slate-900 dark:text-white">years</span> at Wicket 1, <span className="font-semibold text-slate-900 dark:text-white">Country &amp; Role</span> at Wicket 2.
       </>
     ),
   },
@@ -298,7 +298,7 @@ export default function GameHub({ onSelectGame }) {
           </div>
 
           {/* Recessed LED Scoreboard Module */}
-          <div className="self-start sm:self-center shrink-0 flex items-center divide-x divide-white/10 rounded-lg bg-black/30 border border-white/10 shadow-inner px-0.5 py-1.5 sm:px-1 sm:py-2">
+          <div className="w-full sm:w-auto self-start sm:self-center shrink-0 grid grid-cols-3 sm:flex items-center divide-x divide-white/10 rounded-lg bg-black/30 border border-white/10 shadow-inner px-0.5 py-1.5 sm:px-1 sm:py-2">
             <div className="px-2.5 sm:px-3 text-center">
               <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">05</div>
               <div className="mt-0.5 sm:mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Modes</div>

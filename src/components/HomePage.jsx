@@ -193,13 +193,14 @@ export default function HomePage({ preset, onPresetChange, onSelectMode, onBackT
                   }`}
                 >
                   <div
-                    className={`text-[11px] sm:text-xs font-extrabold uppercase tracking-wide ${
+                    className={`text-[11px] sm:text-xs font-extrabold uppercase tracking-wide whitespace-nowrap ${
                       isSelected
                         ? 'text-[#14532D] dark:text-emerald-300'
                         : 'text-slate-900 dark:text-white'
                     }`}
                   >
-                    {opt.label}
+                    <span className="sm:hidden">{opt.id === 'active-teams' ? 'Active' : opt.label}</span>
+                    <span className="hidden sm:inline">{opt.label}</span>
                   </div>
                   <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
                     {opt.description}

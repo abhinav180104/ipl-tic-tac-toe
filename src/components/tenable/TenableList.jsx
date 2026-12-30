@@ -239,7 +239,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
           <button
             type="button"
             onClick={handlePlayRandom}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-sm transition cursor-pointer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2.5 min-h-[40px] text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-sm transition cursor-pointer"
           >
             <Shuffle className="h-4 w-4" />
             Play Random
@@ -253,7 +253,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
         <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-3.5 space-y-3 shadow-sm min-w-0">
           {/* Single-Row Tabs + Global Search */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#E7E4DC] dark:border-[#242933]">
-            <div className="flex flex-wrap items-center gap-1">
+            <div className="grid grid-cols-3 w-full sm:w-auto sm:flex items-center gap-1">
               {TABS.map((tab) => {
                 const active = !isSearching && activeTab === tab.id;
                 return (
@@ -264,7 +264,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
                       setActiveTab(tab.id);
                       setSearchQuery('');
                     }}
-                    className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                    className={`rounded-lg border px-1.5 sm:px-2.5 py-2 sm:py-1.5 text-[11px] font-bold text-center whitespace-nowrap transition cursor-pointer ${
                       active
                         ? 'border-[#166534] dark:border-emerald-500 bg-[#166534] dark:bg-emerald-600 text-white'
                         : 'border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216]/70 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-[#1F252E]'
@@ -327,13 +327,13 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
               </div>
             )
           ) : activeTab === 'all-time' ? (
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {allTimePuzzles.map((p) => renderPlayCard(p, '#B45309'))}
             </div>
           ) : activeTab === 'country' ? (
             <div className="space-y-3">
-              {/* 3x3 Country Picker Grid */}
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+              {/* Country Picker Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {countryGroups.map((group) => {
                   const isActive = activeCountryGroup?.country === group.country;
                   const done = group.puzzles.filter((p) => progress?.[p.id]?.completed).length;
@@ -410,7 +410,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
                       }
                     >
                       <span
-                        className={`inline-flex h-6 min-w-[42px] items-center justify-center rounded px-1.5 font-display text-xs font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
+                        className={`inline-flex h-6 w-11 items-center justify-center rounded px-1 font-display text-xs font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
                           isLight ? 'text-slate-950' : 'text-white'
                         }`}
                         style={{ backgroundColor: accent }}
@@ -526,7 +526,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
             <button
               type="button"
               onClick={handlePlayRandom}
-              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-sm transition cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-3 py-2.5 min-h-[40px] text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-sm transition cursor-pointer"
             >
               <Shuffle className="h-3.5 w-3.5" />
               Play Random Unsolved

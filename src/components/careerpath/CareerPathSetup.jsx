@@ -6,6 +6,7 @@ const POOL_OPTIONS = [
     id: 'superstars',
     label: 'Superstars',
     meta: '3+ Teams & 60+ Matches',
+    shortMeta: '3+ teams · 60+m',
     description: 'Iconic IPL journeymen like Jadeja, DK, Dhawan, Gayle & Maxwell.',
     icon: Crown,
     activeClass:
@@ -16,6 +17,7 @@ const POOL_OPTIONS = [
     id: 'standard',
     label: 'Stars',
     meta: '2+ Teams & 40+ Matches',
+    shortMeta: '2+ teams · 40+m',
     description: 'Adds 2-team legends like Rohit, Dhoni, AB de Villiers & Rashid.',
     icon: Star,
     activeClass:
@@ -26,6 +28,7 @@ const POOL_OPTIONS = [
     id: 'hard',
     label: 'Hard',
     meta: '2+ Teams & 15+ Matches',
+    shortMeta: '2+ teams · 15+m',
     description: 'Deeper archive including squad regulars & cult heroes.',
     icon: Flame,
     activeClass:
@@ -148,8 +151,9 @@ export default function CareerPathSetup({
                       {opt.label}
                     </span>
                   </div>
-                  <div className="mt-0.5 sm:mt-1.5 text-[9px] sm:text-[10px] font-bold text-slate-700 dark:text-slate-300 truncate">
-                    {opt.meta}
+                  <div className="mt-0.5 sm:mt-1.5 text-[10px] font-bold text-slate-700 dark:text-slate-300">
+                    <span className="sm:hidden">{opt.shortMeta}</span>
+                    <span className="hidden sm:inline">{opt.meta}</span>
                   </div>
                   <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-snug hidden sm:block">
                     {opt.description}
@@ -192,10 +196,11 @@ export default function CareerPathSetup({
         <button
           type="button"
           onClick={onStart}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#E11D48] dark:bg-rose-600 hover:bg-[#BE123C] dark:hover:bg-rose-500 px-4 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-sm transition cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#E11D48] dark:bg-rose-600 hover:bg-[#BE123C] dark:hover:bg-rose-500 px-4 py-3 min-h-[44px] text-xs sm:text-sm font-bold uppercase tracking-wider text-white whitespace-nowrap shadow-sm transition cursor-pointer"
         >
-          <Play className="h-4 w-4 fill-current" />
-          Play IPL Career Path ({selectedLabel})
+          <Play className="h-4 w-4 fill-current shrink-0" />
+          <span className="sm:hidden">Play Career Path · {selectedLabel}</span>
+          <span className="hidden sm:inline">Play IPL Career Path ({selectedLabel})</span>
         </button>
       </div>
 

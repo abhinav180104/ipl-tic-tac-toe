@@ -83,7 +83,7 @@ export default function SearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search cricketer (e.g. Steve Smith, Virat Kohli)..."
+            placeholder="Search cricketer (e.g. Virat Kohli)..."
             className="w-full rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-slate-900 dark:focus:border-slate-400 focus:outline-none"
           />
         </div>
