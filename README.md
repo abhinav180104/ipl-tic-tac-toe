@@ -1,6 +1,6 @@
-# IPL Games — Grid, Bingo, Tenable, Contexto & Career Path
+# IPL Games — Grid, Bingo, Tenable, Contexto, Career Path & Missing XI
 
-A responsive cricket trivia web app featuring **five standalone IPL games** sharing a single dataset (updated through **IPL 2026**), franchise crests, Light & Dark themes, a desktop left sidebar / mobile slide-out drawer switcher, and an editorial cricket-ground aesthetic.
+A responsive cricket trivia web app featuring **six standalone IPL games** sharing a single dataset (updated through **IPL 2026**), franchise crests, Light & Dark themes, a desktop left sidebar / mobile slide-out drawer switcher, and an editorial cricket-ground aesthetic.
 
 **Live Demo:** https://abhinav180104.github.io/ipl-tic-tac-toe/
 
@@ -41,6 +41,13 @@ Guess the IPL cricketer from their chronological franchise timeline (verified **
 - **3 Difficulty Pools**: **Superstars** (`3+ teams & 60+ matches`), **Stars** (`2+ teams & 40+ matches`), and **Hard** (`2+ teams & 15+ matches`).
 - **Post-Game Breakdown**: Reveals per-franchise runs & wickets on each stint plus streak tracking in `localStorage`.
 
+### 6. IPL Missing XI (Iconic Lineups · 5 Wickets)
+Guess the full lineups from **34 iconic IPL matches** (68 verified Playing XIs from [Cricsheet](https://cricsheet.org/)):
+- **Categories**: **All 19 IPL Finals (2008–2026)**, **6 Playoff Classics**, and **9 League Classics**.
+- **22 Players, One Search Box**: Name all 22 players from both Playing XIs together using upfront clues — batting order (`#1`–`#11`), role (`BAT`/`WK`/`AR`/`BOWL`), overseas badge, and exact match stat line.
+- **5 Wickets & Country Hints**: Duplicates are free; after **3 wickets fall**, Country clues unlock for every remaining slot.
+- **Progress Tracking**: Category progress bars, global match search, random unsolved picker, and `localStorage` best-score / completion tracking.
+
 ---
 
 ## Shared Criteria & Dataset
@@ -55,7 +62,7 @@ Data is updated through **IPL 2026** (**808 deduplicated players** from 1,243 [C
 ## Tech Stack
 - **Frontend**: React 18, Vite, Tailwind CSS v4, Lucide Icons
 - **Multiplayer**: PeerJS (WebRTC)
-- **Testing**: Vitest (29 unit tests across 4 suites)
+- **Testing**: Vitest (43 unit tests across 6 suites)
 - **Hosting**: GitHub Pages via GitHub Actions
 
 ---
@@ -68,6 +75,10 @@ Data is updated through **IPL 2026** (**808 deduplicated players** from 1,243 [C
 - **Validate dataset** (checks 808 unique players, zero duplicates/vandalism, ground-truth teams/awards, and solvable boards):
   ```bash
   npm run validate-data
+  ```
+- **Extract Missing XI matches** (builds `src/data/missingXiMatches.json` from Cricsheet match data):
+  ```bash
+  node scripts/extract_missing_xi.js
   ```
 
 ---
