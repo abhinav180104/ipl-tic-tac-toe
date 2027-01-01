@@ -12,7 +12,9 @@ import {
   RefreshCw,
   Search,
   Trophy,
+  X,
 } from 'lucide-react';
+import ConfirmGiveUpButton from '../ConfirmGiveUpButton.jsx';
 import { searchPlayers } from '../../utils/search.js';
 import {
   buildRankingsForTarget,
@@ -232,6 +234,18 @@ export default function ContextoGame({ players, onBackToHub }) {
     setShowTop15(true);
   };
 
+  useEffect(() => {
+    const handleSlash = (e) => {
+      if (e.key !== '/' || status !== 'playing') return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener('keydown', handleSlash);
+    return () => window.removeEventListener('keydown', handleSlash);
+  }, [status]);
+
   const handleCopyShare = async () => {
     const text = buildShareText({
       mode: 'unlimited',
@@ -378,7 +392,7 @@ export default function ContextoGame({ players, onBackToHub }) {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-none text-white">
-                IPL Contexto
+                IPL <span className="italic font-medium text-sky-300">Contexto</span>
               </h1>
               <span className="rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100">
                 {poolMode === 'superstars'
@@ -398,7 +412,7 @@ export default function ContextoGame({ players, onBackToHub }) {
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
                 Guesses
               </div>
-              <div className="font-display text-xl font-extrabold leading-none tabular-nums">
+              <div className="font-mono text-xl font-bold leading-none tabular-nums">
                 {guesses.length}
               </div>
             </div>
@@ -407,7 +421,7 @@ export default function ContextoGame({ players, onBackToHub }) {
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
                 Best
               </div>
-              <div className="font-display text-xl font-extrabold leading-none tabular-nums">
+              <div className="font-mono text-xl font-bold leading-none tabular-nums">
                 {bestRank ? `#${bestRank}` : '—'}
               </div>
             </div>
@@ -416,7 +430,7 @@ export default function ContextoGame({ players, onBackToHub }) {
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
                 Hints
               </div>
-              <div className="font-display text-xl font-extrabold leading-none tabular-nums">
+              <div className="font-mono text-xl font-bold leading-none tabular-nums">
                 {hintCount}
               </div>
             </div>
@@ -450,14 +464,33 @@ export default function ContextoGame({ players, onBackToHub }) {
                       setActiveIndex(
                         (prev) => (prev - 1 + Math.max(1, searchResults.length)) % Math.max(1, searchResults.length)
                       );
-                    } else if (e.key === 'Enter' && dropdownOpen && searchResults[activeIndex]) {
+                    } else if (e.key === 'Enter' && dropdownOpen && searchResults.length > 0) {
                       e.preventDefault();
-                      submitPlayer(searchResults[activeIndex].id);
+                      const chosen = searchResults[activeIndex];
+                      if (chosen && !guessedIds.has(chosen.id)) {
+                        submitPlayer(chosen.id);
+                      } else {
+                        const firstOpen = searchResults.find((r) => !guessedIds.has(r.id));
+                        submitPlayer((firstOpen || chosen).id);
+                      }
                     }
                   }}
                   placeholder="Type any IPL cricketer's name..."
-                  className="w-full rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0284C7] dark:focus:border-sky-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-10 pr-8 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0284C7] dark:focus:border-sky-500 focus:outline-none"
                 />
+                {query.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('');
+                      inputRef.current?.focus();
+                    }}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
 
                 {dropdownOpen && query.trim().length > 0 && (
                   <div className="absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] shadow-xl z-30 divide-y divide-[#F0EFEA] dark:divide-[#242933]">
@@ -505,14 +538,7 @@ export default function ContextoGame({ players, onBackToHub }) {
                   <Lightbulb className="h-3.5 w-3.5" />
                   Hint
                 </button>
-                <button
-                  type="button"
-                  onClick={handleGiveUp}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216] px-3 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300 transition hover:border-red-400 hover:text-red-700 dark:hover:text-red-400 cursor-pointer"
-                >
-                  <Flag className="h-3.5 w-3.5" />
-                  Give Up
-                </button>
+                <ConfirmGiveUpButton onConfirm={handleGiveUp} className="rounded-xl py-2.5" />
               </div>
             </div>
 
@@ -548,7 +574,7 @@ export default function ContextoGame({ players, onBackToHub }) {
                     </>
                   )}
                 </div>
-                <h2 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+                <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
                   {target.name}
                 </h2>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
@@ -597,19 +623,19 @@ export default function ContextoGame({ players, onBackToHub }) {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
               <div className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] p-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Matches</div>
-                <div className="font-display text-lg font-extrabold text-slate-900 dark:text-white">{target.matches}</div>
+                <div className="font-mono text-base font-bold tabular-nums text-slate-900 dark:text-white">{target.matches}</div>
               </div>
               <div className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] p-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Seasons</div>
-                <div className="font-display text-lg font-extrabold text-slate-900 dark:text-white">{target.seasons}</div>
+                <div className="font-mono text-base font-bold tabular-nums text-slate-900 dark:text-white">{target.seasons}</div>
               </div>
               <div className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] p-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Runs</div>
-                <div className="font-display text-lg font-extrabold text-slate-900 dark:text-white">{target.stats?.runs ?? 0}</div>
+                <div className="font-mono text-base font-bold tabular-nums text-slate-900 dark:text-white">{target.stats?.runs ?? 0}</div>
               </div>
               <div className="rounded-lg border border-[#E7E4DC] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] p-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Wickets</div>
-                <div className="font-display text-lg font-extrabold text-slate-900 dark:text-white">{target.stats?.wickets ?? 0}</div>
+                <div className="font-mono text-base font-bold tabular-nums text-slate-900 dark:text-white">{target.stats?.wickets ?? 0}</div>
               </div>
             </div>
 

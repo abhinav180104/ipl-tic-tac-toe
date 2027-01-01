@@ -77,14 +77,8 @@ export default function CareerPathSetup({
         )}
       </div>
 
-      {/* Hero Pitch Banner */}
-      <div
-        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 sm:px-6 sm:py-5 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
-        style={{
-          backgroundImage:
-            'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 24px, transparent 24px, transparent 48px)',
-        }}
-      >
+      {/* Floodlit Stadium Hero Banner */}
+      <div className="stadium-hero relative overflow-hidden rounded-2xl px-4 py-3 sm:px-6 sm:py-5 text-white">
         <svg
           viewBox="0 0 180 140"
           className="pointer-events-none absolute -right-4 -bottom-4 h-28 w-36 opacity-20 hidden sm:block"
@@ -105,7 +99,7 @@ export default function CareerPathSetup({
             </span>
           </div>
           <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-none text-white">
-            IPL Career Path
+            IPL <span className="italic font-medium text-rose-300">Career Path</span>
           </h1>
           <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed hidden sm:block">
             Name the IPL cricketer from their chronological franchise journey. Every path is verified <strong className="text-white">100% unique</strong> across all 808 players.
@@ -144,7 +138,7 @@ export default function CareerPathSetup({
                       }`}
                     />
                     <span
-                      className={`font-display text-sm sm:text-lg font-extrabold uppercase tracking-tight truncate ${
+                      className={`font-display text-sm sm:text-lg font-semibold tracking-tight truncate ${
                         isSelected ? opt.titleClass : 'text-slate-900 dark:text-white'
                       }`}
                     >
@@ -208,7 +202,7 @@ export default function CareerPathSetup({
       <CollapsibleHowToPlay title="How to Play (3 Wickets)" className="flex flex-col justify-between">
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
-            <div className="font-display text-sm font-extrabold uppercase text-[#E11D48] dark:text-rose-400">
+            <div className="font-display text-sm font-semibold text-[#E11D48] dark:text-rose-400">
               Start · 3/3 Wickets
             </div>
             <p className="text-slate-600 dark:text-slate-400 leading-snug">
@@ -216,7 +210,7 @@ export default function CareerPathSetup({
             </p>
           </div>
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
-            <div className="font-display text-sm font-extrabold uppercase text-[#B45309] dark:text-amber-400">
+            <div className="font-display text-sm font-semibold text-[#B45309] dark:text-amber-400">
               After Wicket 1
             </div>
             <p className="text-slate-600 dark:text-slate-400 leading-snug">
@@ -224,7 +218,7 @@ export default function CareerPathSetup({
             </p>
           </div>
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
-            <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
+            <div className="font-display text-sm font-semibold text-[#166534] dark:text-emerald-400">
               After Wicket 2
             </div>
             <p className="text-slate-600 dark:text-slate-400 leading-snug">

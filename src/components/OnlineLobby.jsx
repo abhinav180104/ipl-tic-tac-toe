@@ -48,7 +48,7 @@ export default function OnlineLobby({
     <div className="w-full max-w-md mx-auto rounded-xl glass-panel border border-[#D6CEBC] dark:border-white/10 p-5 space-y-4">
       <div className="flex items-center gap-2">
         <Wifi className="h-4 w-4 text-slate-700 dark:text-slate-300" />
-        <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+        <h2 className="font-display text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
           Online 2-Player
         </h2>
       </div>

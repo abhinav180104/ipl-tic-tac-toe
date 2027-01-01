@@ -28,7 +28,7 @@ export default function ScoreboardBar({
             <div className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
               Player X
             </div>
-            <div className="font-display text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">
+            <div className="font-mono text-2xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">
               {scores.X}
             </div>
           </div>
@@ -37,7 +37,7 @@ export default function ScoreboardBar({
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Draws
             </div>
-            <div className="font-display text-2xl font-extrabold text-slate-700 dark:text-slate-300 tabular-nums leading-tight">
+            <div className="font-mono text-2xl font-bold text-slate-700 dark:text-slate-300 tabular-nums leading-tight">
               {scores.draws}
             </div>
           </div>
@@ -52,7 +52,7 @@ export default function ScoreboardBar({
             <div className="text-[10px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
               {mode === 'cpu' ? 'CPU (O)' : 'Player O'}
             </div>
-            <div className="font-display text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">
+            <div className="font-mono text-2xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">
               {scores.O}
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function ScoreboardBar({
             <div className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
               Cells Filled
             </div>
-            <div className="font-display text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">
+            <div className="font-mono text-2xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">
               {soloCellsFilled} / 9
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function ScoreboardBar({
             <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
               Guesses Left
             </div>
-            <div className="font-display text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">
+            <div className="font-mono text-2xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">
               {soloGuessesLeft}
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function ScoreboardBar({
           <div className="flex items-center gap-2.5">
             {timerEnabled && !cpuThinking && (
               <span
-                className={`font-display text-base font-bold tabular-nums ${
+                className={`font-mono text-sm font-bold tabular-nums ${
                   timeLeft <= 8
                     ? 'text-red-600 dark:text-red-400'
                     : 'text-slate-700 dark:text-slate-300'

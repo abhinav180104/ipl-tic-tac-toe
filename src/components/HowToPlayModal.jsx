@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { X } from 'lucide-react';
 
 const GAME_GUIDES = [
@@ -147,6 +148,15 @@ const GAME_GUIDES = [
 ];
 
 export default function HowToPlayModal({ isOpen, onClose, activeGame = 'hub' }) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const currentGuide = GAME_GUIDES.find((g) => g.id === activeGame) || null;
@@ -154,15 +164,15 @@ export default function HowToPlayModal({ isOpen, onClose, activeGame = 'hub' }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-sm p-4"
       onClick={onClose}
     >
       <div
-        className="glass-panel w-full max-w-md rounded-2xl border border-[#D6CEBC] dark:border-white/10 p-5 shadow-2xl"
+        className="glass-panel w-full max-w-md rounded-2xl border border-[#D6CEBC] dark:border-white/12 p-5 shadow-2xl animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
             {currentGuide ? `How to Play · ${currentGuide.name}` : 'How to Play'}
           </h2>
           <button
@@ -181,7 +191,7 @@ export default function HowToPlayModal({ isOpen, onClose, activeGame = 'hub' }) 
               {index > 0 && <hr className="border-[#D6CEBC] dark:border-white/10" />}
               <section className="space-y-1.5">
                 {!currentGuide && (
-                  <h3 className={`font-display text-base font-extrabold uppercase tracking-tight ${guide.headingClass}`}>
+                  <h3 className={`font-display text-base font-semibold tracking-tight ${guide.headingClass}`}>
                     {guide.heading}
                   </h3>
                 )}
@@ -189,6 +199,25 @@ export default function HowToPlayModal({ isOpen, onClose, activeGame = 'hub' }) 
               </section>
             </div>
           ))}
+        </div>
+
+        <div className="hidden sm:flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-[#E2DAC9] dark:border-white/10 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+          <span className="inline-flex items-center gap-1">
+            <kbd className="rounded border border-[#D5CCB8] dark:border-white/15 bg-[#EFE9DC] dark:bg-white/5 px-1 py-0.5 font-mono text-[9px]">⌘K</kbd>
+            Quick Switch
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <kbd className="rounded border border-[#D5CCB8] dark:border-white/15 bg-[#EFE9DC] dark:bg-white/5 px-1 py-0.5 font-mono text-[9px]">/</kbd>
+            Focus Search
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <kbd className="rounded border border-[#D5CCB8] dark:border-white/15 bg-[#EFE9DC] dark:bg-white/5 px-1 py-0.5 font-mono text-[9px]">?</kbd>
+            Help
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <kbd className="rounded border border-[#D5CCB8] dark:border-white/15 bg-[#EFE9DC] dark:bg-white/5 px-1 py-0.5 font-mono text-[9px]">ESC</kbd>
+            Close
+          </span>
         </div>
       </div>
     </div>

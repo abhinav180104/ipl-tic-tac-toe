@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowLeft,
   Award,
@@ -5,10 +6,12 @@ import {
   Eye,
   EyeOff,
   RotateCcw,
+  Share2,
   Trophy,
   X,
   XCircle,
 } from 'lucide-react';
+import { buildBingoShareText, copyTextToClipboard } from '../../utils/shareUtils.js';
 
 function getAwardBadges(player) {
   const awards = [];
@@ -25,6 +28,7 @@ function getAwardBadges(player) {
 }
 
 export default function BingoSummary({
+  bingoState,
   status,
   difficulty = 'medium',
   remainingCount,
@@ -40,6 +44,7 @@ export default function BingoSummary({
   claimedPlayerId,
   onCloseReveal,
 }) {
+  const [copied, setCopied] = useState(false);
   const isWon = status === 'won';
   const difficultyLabel =
     difficulty === 'easy' ? 'Easy' : difficulty === 'hard' ? 'Hard' : 'Medium';
@@ -80,7 +85,7 @@ export default function BingoSummary({
               )}
             </div>
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-none tracking-tight text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold leading-none tracking-tight text-white">
                 {isWon ? 'Full House!' : 'All Out — Deck Empty'}
               </h2>
               <p className="mt-1 text-xs text-white/85">
@@ -152,6 +157,27 @@ export default function BingoSummary({
             >
               <RotateCcw className="h-3.5 w-3.5" />
               New Bingo Board
+            </button>
+
+            <button
+              type="button"
+              onClick={async () => {
+                const ok = await copyTextToClipboard(
+                  buildBingoShareText({ bingoState, difficulty })
+                );
+                if (ok) {
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000);
+                }
+              }}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D5CCB8] dark:border-white/15 bg-[#FBF8F1] dark:bg-white/5 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 transition hover:bg-[#EFE9DC] dark:hover:bg-white/10 cursor-pointer"
+            >
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              ) : (
+                <Share2 className="h-3.5 w-3.5" />
+              )}
+              {copied ? 'Copied!' : 'Share'}
             </button>
 
             <button

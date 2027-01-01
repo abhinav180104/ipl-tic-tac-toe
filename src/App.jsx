@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { Eye, RefreshCw } from 'lucide-react';
+import { Eye, RefreshCw, Share2, Check } from 'lucide-react';
 import playersData from './data/players.json';
 import { ALL_CRITERIA, buildCriteriaPairIndex, getPairKey } from './data/criteria.js';
 import { generateBoard } from './utils/boardGenerator.js';
@@ -28,7 +28,18 @@ import GameGrid from './components/GameGrid.jsx';
 import SearchModal from './components/SearchModal.jsx';
 import AnswerRevealModal from './components/AnswerRevealModal.jsx';
 import HowToPlayModal from './components/HowToPlayModal.jsx';
+import CommandPalette from './components/CommandPalette.jsx';
 import Footer from './components/Footer.jsx';
+import { buildGridShareText, copyTextToClipboard } from './utils/shareUtils.js';
+
+const VALID_GAMES = new Set(['hub', 'grid', 'bingo', 'tenable', 'contexto', 'careerpath', 'missingxi']);
+
+function readGameFromUrl() {
+  if (typeof window === 'undefined') return 'hub';
+  if (new URLSearchParams(window.location.search).get('room')) return 'grid';
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  return VALID_GAMES.has(hash) ? hash : 'hub';
+}
 
 const TURN_SECONDS = 30;
 
@@ -57,12 +68,7 @@ export default function App() {
     localStorage.setItem('ipl-grid-theme', theme);
   }, [theme]);
 
-  const [activeGame, setActiveGame] = useState(() => {
-    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('room')) {
-      return 'grid';
-    }
-    return 'hub';
-  });
+  const [activeGame, setActiveGame] = useState(readGameFromUrl);
 
   useEffect(() => {
     trackGameView(activeGame);
@@ -105,7 +111,51 @@ export default function App() {
   const [revealMode, setRevealMode] = useState(false);
   const [revealCellIndex, setRevealCellIndex] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [gridCopied, setGridCopied] = useState(false);
+
+  // Sync browser Back/Forward & hash links
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const next = readGameFromUrl();
+      setActiveGame(next);
+      if (next === 'grid' && !new URLSearchParams(window.location.search).get('room')) {
+        setView('home');
+      }
+    };
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
+  }, []);
+
+  // Global keyboard shortcuts: Cmd/Ctrl+K (Quick Switch) and ? (Help)
+  useEffect(() => {
+    const handleGlobalKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+        return;
+      }
+      const tag = document.activeElement?.tagName;
+      if (
+        e.key === '?' &&
+        tag !== 'INPUT' &&
+        tag !== 'TEXTAREA' &&
+        !paletteOpen &&
+        activeCellIndex === null &&
+        revealCellIndex === null
+      ) {
+        e.preventDefault();
+        setHelpOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, [paletteOpen, activeCellIndex, revealCellIndex]);
 
   const [onlineState, setOnlineState] = useState({
     status: 'idle', // 'idle' | 'waiting' | 'joining' | 'connected' | 'disconnected'
@@ -153,20 +203,25 @@ export default function App() {
       setRevealMode(false);
       setRevealCellIndex(null);
       setSoloGuessesLeft(nextSoloMax);
+      setGridCopied(false);
     },
     [pairIndex, preset, soloMaxGuesses]
   );
 
   const handleSelectGame = useCallback((nextGame) => {
+    const url = new URL(window.location.href);
     if (nextGame !== 'grid') {
       onlineSessionRef.current?.destroy();
       onlineSessionRef.current = null;
       setOnlineState({ status: 'idle', role: null, code: '', error: null });
-      const url = new URL(window.location.href);
       if (url.searchParams.has('room')) {
         url.searchParams.delete('room');
-        window.history.replaceState({}, '', url.toString());
       }
+    }
+    const targetHash = nextGame === 'hub' ? '' : `#${nextGame}`;
+    if (window.location.hash !== targetHash || (nextGame !== 'grid' && window.location.search.includes('room='))) {
+      url.hash = targetHash;
+      window.history.pushState(null, '', url.toString());
     }
     setActiveGame(nextGame);
   }, []);
@@ -713,12 +768,17 @@ export default function App() {
             theme={theme}
             onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             onOpenHelp={() => setHelpOpen(true)}
+            onOpenPalette={() => setPaletteOpen(true)}
             activeGame={activeGame}
             onSelectGame={handleSelectGame}
             onOpenSidebar={() => setSidebarOpen(true)}
           />
 
           <main className="flex-1 w-full px-4 sm:px-6 py-5 sm:py-7 flex flex-col gap-4">
+        <div
+          key={activeGame === 'grid' ? `grid-${view}` : activeGame}
+          className="w-full flex-1 flex flex-col gap-4 animate-page-in"
+        >
         {activeGame === 'hub' ? (
           <GameHub onSelectGame={handleSelectGame} />
         ) : activeGame === 'bingo' ? (
@@ -817,10 +877,10 @@ export default function App() {
                 {/* Toast Notification */}
                 {toast && (
                   <div
-                    className={`rounded-lg border px-3.5 py-2 text-center text-xs font-semibold ${
+                    className={`rounded-xl glass-panel border px-3.5 py-2 text-center text-xs font-semibold animate-modal-in ${
                       toast.tone === 'error'
-                        ? 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300'
-                        : 'border-[#D8D5CC] dark:border-[#2A303A] bg-[#FAF9F5] dark:bg-[#171B21] text-slate-800 dark:text-slate-200'
+                        ? 'border-red-300/80 dark:border-red-800/80 bg-red-50/90 dark:bg-red-950/60 text-red-700 dark:text-red-300'
+                        : 'border-[#D6CEBC] dark:border-white/12 text-slate-800 dark:text-slate-200'
                     }`}
                   >
                     {toast.message}
@@ -831,7 +891,7 @@ export default function App() {
                 {gameResult && (
                   <div className="rounded-xl glass-panel border border-[#E2DFD7] dark:border-white/10 p-3.5 flex flex-col gap-2.5 shadow-sm">
                     <div>
-                      <div className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+                      <div className="font-display text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
                         {gameResult.winner === 'X' && 'Player X Wins!'}
                         {gameResult.winner === 'O' && (mode === 'cpu' ? 'CPU (O) Wins!' : 'Player O Wins!')}
                         {gameResult.winner === 'DRAW' && "It's a Draw!"}
@@ -857,6 +917,32 @@ export default function App() {
                       >
                         <Eye className="h-3.5 w-3.5" />
                         <span>{revealMode ? 'Hide Reveal' : 'Reveal'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const text = buildGridShareText({
+                            cells,
+                            mode,
+                            gameResult,
+                            soloCellsFilled,
+                          });
+                          const ok = await copyTextToClipboard(text);
+                          if (ok) {
+                            setGridCopied(true);
+                            setTimeout(() => setGridCopied(false), 2000);
+                          }
+                        }}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#D8D5CC] dark:border-white/15 bg-[#F6F5F0] dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+                        title="Copy result to share"
+                      >
+                        {gridCopied ? (
+                          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        ) : (
+                          <Share2 className="h-3.5 w-3.5" />
+                        )}
+                        <span>{gridCopied ? 'Copied!' : 'Share'}</span>
                       </button>
 
                       <button
@@ -909,6 +995,7 @@ export default function App() {
 
           </>
         )}
+        </div>
       </main>
 
       <Footer onOpenHelp={() => setHelpOpen(true)} />
@@ -916,6 +1003,15 @@ export default function App() {
       </div>
 
       <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} activeGame={activeGame} />
+      <CommandPalette
+        isOpen={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        activeGame={activeGame}
+        onSelectGame={handleSelectGame}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+        onOpenHelp={() => setHelpOpen(true)}
+      />
     </div>
   );
 }

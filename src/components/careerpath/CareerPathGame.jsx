@@ -2,13 +2,17 @@ import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import {
   ArrowLeft,
   Award,
-  Flag,
+  Check,
   Lock,
   RefreshCw,
   Search,
+  Share2,
   Trophy,
+  X,
   XCircle,
 } from 'lucide-react';
+import ConfirmGiveUpButton from '../ConfirmGiveUpButton.jsx';
+import { buildCareerPathShareText, copyTextToClipboard } from '../../utils/shareUtils.js';
 import { TEAMS } from '../../data/teams.js';
 import { searchPlayers } from '../../utils/search.js';
 import {
@@ -43,6 +47,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [shakeInput, setShakeInput] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState(null);
 
   const inputRef = useRef(null);
@@ -138,6 +143,18 @@ export default function CareerPathGame({ players, onBackToHub }) {
     recordOutcome(false);
   };
 
+  useEffect(() => {
+    const handleSlash = (e) => {
+      if (e.key !== '/' || !state || state.status !== 'playing') return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener('keydown', handleSlash);
+    return () => window.removeEventListener('keydown', handleSlash);
+  }, [state]);
+
   if (phase === 'setup') {
     return (
       <CareerPathSetup
@@ -202,14 +219,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
           </div>
 
           {!isFinished && (
-            <button
-              type="button"
-              onClick={handleGiveUp}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 transition hover:border-red-400 hover:text-red-700 dark:hover:text-red-400 cursor-pointer"
-            >
-              <Flag className="h-3.5 w-3.5" />
-              Give Up
-            </button>
+            <ConfirmGiveUpButton onConfirm={handleGiveUp} />
           )}
           <button
             type="button"
@@ -233,7 +243,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
         >
           <div className="min-w-0">
             <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-none text-white">
-              IPL Career Path
+              IPL <span className="italic font-medium text-rose-300">Career Path</span>
             </h1>
             <p className="mt-1 text-xs text-emerald-100/90">
               Identify the cricketer from their chronological IPL franchise journey.
@@ -245,7 +255,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
                 Streak
               </div>
-              <div className="font-display text-xl font-extrabold leading-none tabular-nums">
+              <div className="font-mono text-xl font-bold leading-none tabular-nums">
                 {stats.currentStreak}
               </div>
             </div>
@@ -294,14 +304,33 @@ export default function CareerPathGame({ players, onBackToHub }) {
                     setActiveIndex(
                       (prev) => (prev - 1 + Math.max(1, searchResults.length)) % Math.max(1, searchResults.length)
                     );
-                  } else if (e.key === 'Enter' && dropdownOpen && searchResults[activeIndex]) {
+                  } else if (e.key === 'Enter' && dropdownOpen && searchResults.length > 0) {
                     e.preventDefault();
-                    submitPlayer(searchResults[activeIndex].id);
+                    const chosen = searchResults[activeIndex];
+                    if (chosen && !wrongIds.has(chosen.id)) {
+                      submitPlayer(chosen.id);
+                    } else {
+                      const firstOpen = searchResults.find((r) => !wrongIds.has(r.id));
+                      if (firstOpen) submitPlayer(firstOpen.id);
+                    }
                   }
                 }}
                 placeholder="Type an IPL cricketer's name..."
-                className="w-full rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#E11D48] dark:focus:border-rose-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-10 pr-8 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#E11D48] dark:focus:border-rose-500 focus:outline-none"
               />
+              {query.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    inputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
 
               {dropdownOpen && query.trim().length > 0 && (
                 <div className="absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] shadow-xl z-30 divide-y divide-[#F0EFEA] dark:divide-[#242933]">
@@ -383,7 +412,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
                   {isWon ? <Trophy className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
                   {isWon ? 'Correct!' : 'The player was'}
                 </div>
-                <h2 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+                <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
                   {target.name}
                 </h2>
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
@@ -405,14 +434,40 @@ export default function CareerPathGame({ players, onBackToHub }) {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => startRound(poolMode)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#E11D48] dark:bg-rose-600 hover:bg-[#BE123C] dark:hover:bg-rose-500 px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
-              >
-                <RefreshCw className="h-3.5 w-3.5" />
-                Next Player
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const ok = await copyTextToClipboard(
+                      buildCareerPathShareText({
+                        state,
+                        difficulty: poolMode,
+                        streak: stats?.currentStreak || 0,
+                      })
+                    );
+                    if (ok) {
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2000);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-white/15 bg-[#FBF8F1] dark:bg-white/5 hover:bg-[#EFE9DC] dark:hover:bg-white/10 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
+                >
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  ) : (
+                    <Share2 className="h-3.5 w-3.5" />
+                  )}
+                  {copied ? 'Copied!' : 'Share'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => startRound(poolMode)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#E11D48] dark:bg-rose-600 hover:bg-[#BE123C] dark:hover:bg-rose-500 px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  Next Player
+                </button>
+              </div>
             </div>
           </div>
         )}

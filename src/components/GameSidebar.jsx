@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   Grid3X3,
   LayoutGrid,
@@ -234,6 +235,15 @@ export default function GameSidebar({
   mobileOpen,
   onCloseMobile,
 }) {
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape' && onCloseMobile) onCloseMobile();
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [mobileOpen, onCloseMobile]);
+
   return (
     <>
       {/* Desktop Left Sidebar */}

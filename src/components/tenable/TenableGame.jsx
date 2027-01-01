@@ -1,5 +1,7 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
-import { ArrowLeft, ChevronRight, Flag, RotateCcw, Search, Trophy, XCircle } from 'lucide-react';
+import { ArrowLeft, Check, ChevronRight, RotateCcw, Search, Share2, Trophy, X, XCircle } from 'lucide-react';
+import ConfirmGiveUpButton from '../ConfirmGiveUpButton.jsx';
+import { buildTenableShareText, copyTextToClipboard } from '../../utils/shareUtils.js';
 import { searchPlayers } from '../../utils/search.js';
 import {
   TENABLE_PUZZLES,
@@ -21,6 +23,7 @@ export default function TenableGame({ players, onBackToHub }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [lastFoundId, setLastFoundId] = useState(null);
   const [shakeInput, setShakeInput] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState(null);
 
   const inputRef = useRef(null);
@@ -81,8 +84,27 @@ export default function TenableGame({ players, onBackToHub }) {
     [players]
   );
 
+  useEffect(() => {
+    const handleSlash = (e) => {
+      if (e.key !== '/' || !state || state.status !== 'playing') return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener('keydown', handleSlash);
+    return () => window.removeEventListener('keydown', handleSlash);
+  }, [state]);
+
   const handleNextPuzzle = () => {
     const idx = TENABLE_PUZZLES.findIndex((p) => p.id === selectedPuzzle?.id);
+    for (let step = 1; step <= TENABLE_PUZZLES.length; step++) {
+      const candidate = TENABLE_PUZZLES[(idx + step) % TENABLE_PUZZLES.length];
+      if (!progress?.[candidate.id]?.completed) {
+        startPuzzle(candidate);
+        return;
+      }
+    }
     const next = TENABLE_PUZZLES[(idx + 1) % TENABLE_PUZZLES.length];
     if (next) startPuzzle(next);
   };
@@ -112,6 +134,7 @@ export default function TenableGame({ players, onBackToHub }) {
 
     if (res.outcome === 'duplicate') {
       showToast(`${player.name} already guessed`, 'info');
+      inputRef.current?.focus();
       return;
     }
 
@@ -120,6 +143,7 @@ export default function TenableGame({ players, onBackToHub }) {
       setLastFoundId(player.id);
       showToast(`#${res.rank} ${player.name} (${res.value.toLocaleString()})`, 'success');
       if (res.state.status !== 'playing') recordResult(res.state);
+      else inputRef.current?.focus();
     } else if (res.outcome === 'wrong') {
       setState(res.state);
       setShakeInput(true);
@@ -134,6 +158,7 @@ export default function TenableGame({ players, onBackToHub }) {
         showToast(`${player.name} is not in the Top 10!`, 'error');
       }
       if (res.state.status !== 'playing') recordResult(res.state);
+      else inputRef.current?.focus();
     }
   };
 
@@ -172,14 +197,7 @@ export default function TenableGame({ players, onBackToHub }) {
         </button>
 
         {!isFinished && (
-          <button
-            type="button"
-            onClick={handleGiveUp}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 transition hover:border-red-400 hover:text-red-700 dark:hover:text-red-400 cursor-pointer"
-          >
-            <Flag className="h-3.5 w-3.5" />
-            Give Up
-          </button>
+          <ConfirmGiveUpButton onConfirm={handleGiveUp} />
         )}
       </div>
 
@@ -196,7 +214,7 @@ export default function TenableGame({ players, onBackToHub }) {
           }}
         >
           <div className="min-w-0">
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight leading-none text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-none text-white">
               {selectedPuzzle.title}
             </h1>
             <p className="mt-1 text-xs text-emerald-100/90">
@@ -255,15 +273,33 @@ export default function TenableGame({ players, onBackToHub }) {
                   } else if (e.key === 'ArrowUp') {
                     e.preventDefault();
                     setActiveIndex((prev) => (prev - 1 + Math.max(1, results.length)) % Math.max(1, results.length));
-                  } else if (e.key === 'Enter' && dropdownOpen && results[activeIndex]) {
+                  } else if (e.key === 'Enter' && dropdownOpen && results.length > 0) {
                     e.preventDefault();
                     const chosen = results[activeIndex];
-                    if (!guessedIds.has(chosen.id)) submitPlayer(chosen.id);
+                    if (chosen && !guessedIds.has(chosen.id)) {
+                      submitPlayer(chosen.id);
+                    } else {
+                      const firstOpen = results.find((r) => !guessedIds.has(r.id));
+                      if (firstOpen) submitPlayer(firstOpen.id);
+                    }
                   }
                 }}
                 placeholder="Type an IPL cricketer's name..."
-                className="w-full rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#166534] dark:focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-10 pr-8 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#166534] dark:focus:border-emerald-500 focus:outline-none"
               />
+              {query.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    inputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
 
               {dropdownOpen && query.trim().length > 0 && (
                 <div className="absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] shadow-xl z-30 divide-y divide-[#F0EFEA] dark:divide-[#242933]">
@@ -332,7 +368,7 @@ export default function TenableGame({ players, onBackToHub }) {
                 {isWon ? <Trophy className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
               </div>
               <div>
-                <div className="font-display text-xl font-extrabold uppercase tracking-tight leading-none text-slate-900 dark:text-white">
+                <div className="font-display text-xl font-semibold tracking-tight leading-none text-slate-900 dark:text-white">
                   {isWon ? '10/10 Tenable!' : `All Out — ${state.foundIds.length}/10`}
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -343,7 +379,25 @@ export default function TenableGame({ players, onBackToHub }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  const ok = await copyTextToClipboard(buildTenableShareText({ state }));
+                  if (ok) {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-white/15 bg-[#FBF8F1] dark:bg-white/5 hover:bg-[#EFE9DC] dark:hover:bg-white/10 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
+              >
+                {copied ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Share2 className="h-3.5 w-3.5" />
+                )}
+                {copied ? 'Copied!' : 'Share'}
+              </button>
               <button
                 type="button"
                 onClick={() => startPuzzle(selectedPuzzle)}

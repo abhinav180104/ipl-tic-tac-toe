@@ -198,6 +198,19 @@ export default function BingoGame({ players, onBackToHub }) {
     [phase, bingoState, revealMode, activeDuration, recordOutcome, showToast]
   );
 
+  useEffect(() => {
+    const handleSkipKey = (e) => {
+      if (e.key.toLowerCase() !== 's' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (phase !== 'playing' || bingoState?.status !== 'playing' || revealTileIndex !== null) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault();
+      handleSkip();
+    };
+    window.addEventListener('keydown', handleSkipKey);
+    return () => window.removeEventListener('keydown', handleSkipKey);
+  }, [phase, bingoState?.status, revealTileIndex, handleSkip]);
+
   if (phase === 'setup' || !bingoState) {
     return (
       <BingoSetup
@@ -271,8 +284,8 @@ export default function BingoGame({ players, onBackToHub }) {
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight leading-none text-white">
-                  IPL Bingo
+                <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-none text-white">
+                  IPL <span className="italic font-medium text-violet-300">Bingo</span>
                 </h1>
                 <span className="rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100 capitalize">
                   {difficulty}
@@ -337,6 +350,7 @@ export default function BingoGame({ players, onBackToHub }) {
         />
       ) : (
         <BingoSummary
+          bingoState={bingoState}
           status={phase === 'ready' ? 'ready' : bingoState.status}
           difficulty={bingoState.difficulty}
           remainingCount={remainingCount}

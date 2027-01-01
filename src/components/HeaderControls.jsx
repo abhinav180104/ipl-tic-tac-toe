@@ -209,17 +209,11 @@ export function GridTopBar({
 export function GridHeaderCard({ mode, onModeChange, preset }) {
   return (
       <div className="rounded-2xl glass-panel border border-[#D6CEBC] dark:border-white/10 shadow-sm">
-        <div
-          className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-2 sm:py-3 text-white border-b-2 border-[#C4A26F]"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 24px, transparent 24px, transparent 48px)',
-          }}
-        >
+        <div className="stadium-hero flex flex-wrap items-center justify-between gap-3 rounded-t-2xl px-4 py-2 sm:py-3 text-white">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight leading-none text-white">
-                IPL Grid
+              <h1 className="font-display text-2xl font-semibold tracking-tight leading-none text-white">
+                IPL <span className="italic font-medium text-emerald-300">Grid</span>
               </h1>
               <span className="rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100">
                 {PRESET_SHORT[preset] || 'Mixed'}

@@ -1,13 +1,17 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import {
   ArrowLeft,
+  Check,
   ChevronRight,
-  Flag,
   RotateCcw,
   Search,
+  Share2,
   Trophy,
+  X,
   XCircle,
 } from 'lucide-react';
+import ConfirmGiveUpButton from '../ConfirmGiveUpButton.jsx';
+import { buildMissingXiShareText, copyTextToClipboard } from '../../utils/shareUtils.js';
 import missingXiMatches from '../../data/missingXiMatches.json';
 import { searchPlayers } from '../../utils/search.js';
 import {
@@ -30,6 +34,7 @@ export default function MissingXiGame({ players, onBackToHub }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [lastFoundId, setLastFoundId] = useState(null);
   const [shakeInput, setShakeInput] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState(null);
 
   const inputRef = useRef(null);
@@ -84,12 +89,32 @@ export default function MissingXiGame({ players, onBackToHub }) {
     setActiveIndex(0);
     setDropdownOpen(false);
     setLastFoundId(null);
+    setCopied(false);
     setToast(null);
     setTimeout(() => inputRef.current?.focus(), 50);
   }, []);
 
+  useEffect(() => {
+    const handleSlash = (e) => {
+      if (e.key !== '/' || !state || state.status !== 'playing') return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener('keydown', handleSlash);
+    return () => window.removeEventListener('keydown', handleSlash);
+  }, [state]);
+
   const handleNextMatch = () => {
     const idx = missingXiMatches.findIndex((m) => m.id === selectedMatch?.id);
+    for (let step = 1; step <= missingXiMatches.length; step++) {
+      const candidate = missingXiMatches[(idx + step) % missingXiMatches.length];
+      if (!progress?.[candidate.id]?.completed) {
+        startMatch(candidate);
+        return;
+      }
+    }
     const next = missingXiMatches[(idx + 1) % missingXiMatches.length];
     if (next) startMatch(next);
   };
@@ -119,10 +144,14 @@ export default function MissingXiGame({ players, onBackToHub }) {
 
     if (res.outcome === 'duplicate') {
       showToast(`${player.name} already guessed`, 'info');
+      inputRef.current?.focus();
       return;
     }
 
     setState(res.state);
+    if (res.state.status === 'playing') {
+      inputRef.current?.focus();
+    }
     if (res.outcome === 'correct') {
       setLastFoundId(player.id);
       const tIdx = state.teams.findIndex((t) => t.code === res.teamCode);
@@ -179,14 +208,7 @@ export default function MissingXiGame({ players, onBackToHub }) {
         </button>
 
         {!isFinished && (
-          <button
-            type="button"
-            onClick={handleGiveUp}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 transition hover:border-red-400 hover:text-red-700 dark:hover:text-red-400 cursor-pointer"
-          >
-            <Flag className="h-3.5 w-3.5" />
-            Give Up
-          </button>
+          <ConfirmGiveUpButton onConfirm={handleGiveUp} />
         )}
       </div>
 
@@ -201,7 +223,7 @@ export default function MissingXiGame({ players, onBackToHub }) {
         >
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-2">
-              <h1 className="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight leading-none text-white">
+              <h1 className="font-display text-xl sm:text-2xl font-semibold tracking-tight leading-none text-white">
                 {teams[0].code} vs {teams[1].code}
               </h1>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-200/90">
@@ -264,15 +286,33 @@ export default function MissingXiGame({ players, onBackToHub }) {
                     } else if (e.key === 'ArrowUp') {
                       e.preventDefault();
                       setActiveIndex((prev) => (prev - 1 + Math.max(1, results.length)) % Math.max(1, results.length));
-                    } else if (e.key === 'Enter' && dropdownOpen && results[activeIndex]) {
+                    } else if (e.key === 'Enter' && dropdownOpen && results.length > 0) {
                       e.preventDefault();
                       const chosen = results[activeIndex];
-                      if (!guessedIds.has(chosen.id)) submitPlayer(chosen.id);
+                      if (chosen && !guessedIds.has(chosen.id)) {
+                        submitPlayer(chosen.id);
+                      } else {
+                        const firstOpen = results.find((r) => !guessedIds.has(r.id));
+                        if (firstOpen) submitPlayer(firstOpen.id);
+                      }
                     }
                   }}
                   placeholder={`Guess any player from ${teams[0].code} or ${teams[1].code}…`}
-                  className="w-full rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#4338CA] dark:focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#EFE9DC] dark:bg-[#0F1216] pl-9 pr-8 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#4338CA] dark:focus:border-indigo-500 focus:outline-none"
                 />
+                {query.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('');
+                      inputRef.current?.focus();
+                    }}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
 
                 {dropdownOpen && query.trim().length > 0 && (
                   <div className="absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-[#D5CCB8] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#171B21] shadow-xl z-30 divide-y divide-[#F0EFEA] dark:divide-[#242933]">
@@ -368,7 +408,7 @@ export default function MissingXiGame({ players, onBackToHub }) {
                 {isWon ? <Trophy className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
               </div>
               <div>
-                <div className="font-display text-xl font-extrabold uppercase tracking-tight leading-none text-slate-900 dark:text-white">
+                <div className="font-display text-xl font-semibold tracking-tight leading-none text-slate-900 dark:text-white">
                   {isWon ? '22/22 Complete!' : `All Out — ${state.foundIds.length}/22`}
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -377,7 +417,25 @@ export default function MissingXiGame({ players, onBackToHub }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  const ok = await copyTextToClipboard(buildMissingXiShareText({ state }));
+                  if (ok) {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5CCB8] dark:border-white/15 bg-[#FBF8F1] dark:bg-white/5 hover:bg-[#EFE9DC] dark:hover:bg-white/10 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
+              >
+                {copied ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Share2 className="h-3.5 w-3.5" />
+                )}
+                {copied ? 'Copied!' : 'Share'}
+              </button>
               <button
                 type="button"
                 onClick={() => startMatch(match)}

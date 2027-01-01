@@ -54,7 +54,7 @@ export default function BingoPlayerCard({
       >
         <div className="flex items-center gap-2">
           <CricketBallIcon className="h-4 w-4 shrink-0" />
-          <span className="font-display text-sm font-bold uppercase tracking-wider">
+          <span className="font-sans text-xs font-bold uppercase tracking-wider">
             Card {cardNumber} / {totalDeck}
           </span>
           <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100 tabular-nums">

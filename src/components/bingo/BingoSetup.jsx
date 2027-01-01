@@ -102,14 +102,8 @@ export default function BingoSetup({
         </span>
       </div>
 
-      {/* Mowed-Turf Cricket Stadium Hero Header */}
-      <div
-        className="relative overflow-hidden rounded-2xl border border-[#166534] dark:border-emerald-900/70 bg-[#14532D] dark:bg-[#0F2E1E] px-4 py-3 sm:px-5 sm:py-4 text-white border-b-2 border-b-[#C4A26F] shadow-sm"
-        style={{
-          backgroundImage:
-            'repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 28px, transparent 28px, transparent 56px)',
-        }}
-      >
+      {/* Floodlit Stadium Hero Header */}
+      <div className="stadium-hero relative overflow-hidden rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-white">
           {/* Decorative overhead cricket pitch & boundary arc */}
           <svg
             viewBox="0 0 180 140"
@@ -133,7 +127,7 @@ export default function BingoSetup({
             </div>
 
             <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-none text-white">
-              IPL Bingo
+              IPL <span className="italic font-medium text-violet-300">Bingo</span>
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed hidden sm:block">
               One cricketer at a time from a {activeDifficulty.deckSize}-player deck. Scan the pitch, match them to a square, and complete your innings before the deck runs dry.
@@ -330,7 +324,7 @@ export default function BingoSetup({
       <CollapsibleHowToPlay title="How to Play">
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 text-xs">
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
-            <div className="font-display text-sm font-extrabold uppercase text-[#7C3AED] dark:text-violet-400">
+            <div className="font-display text-sm font-semibold text-[#7C3AED] dark:text-violet-400">
               1. Inspect Pitch
             </div>
             <p className="text-slate-600 dark:text-slate-400 leading-snug">
@@ -338,7 +332,7 @@ export default function BingoSetup({
             </p>
           </div>
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
-            <div className="font-display text-sm font-extrabold uppercase text-[#B91C1C] dark:text-red-400">
+            <div className="font-display text-sm font-semibold text-[#B91C1C] dark:text-red-400">
               2. Skip vs Wrong
             </div>
             <p className="text-slate-600 dark:text-slate-400 leading-snug">
@@ -346,7 +340,7 @@ export default function BingoSetup({
             </p>
           </div>
           <div className="rounded-xl border border-[#E7E4DC] dark:border-[#2A303A] bg-[#FBF8F1] dark:bg-[#0F1216]/70 p-2.5 space-y-0.5">
-            <div className="font-display text-sm font-extrabold uppercase text-[#166534] dark:text-emerald-400">
+            <div className="font-display text-sm font-semibold text-[#166534] dark:text-emerald-400">
               3. Full House
             </div>
             <p className="text-slate-600 dark:text-slate-400 leading-snug">

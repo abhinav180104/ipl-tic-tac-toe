@@ -1,4 +1,10 @@
+import { useMemo } from 'react';
 import { Grid3X3, LayoutGrid, ListOrdered, Target, Route, UsersRound, ArrowRight } from 'lucide-react';
+import { loadBingoStats } from '../utils/bingoEngine.js';
+import { loadTenableProgress } from '../utils/tenableEngine.js';
+import { loadContextoStats } from '../utils/contextoEngine.js';
+import { loadCareerPathStats } from '../utils/careerPathEngine.js';
+import { loadMissingXiProgress } from '../utils/missingXiEngine.js';
 
 function GridMiniPreview() {
   const diag = new Set([0, 4, 8]);
@@ -192,6 +198,7 @@ const HUB_GAMES = [
     preview: GridMiniPreview,
     colClass: 'lg:col-span-2',
     barClass: 'bg-[#166534] dark:bg-emerald-500',
+    auraClass: 'bg-[radial-gradient(circle_at_90%_12%,rgba(22,101,52,0.12),transparent_60%)] dark:bg-[radial-gradient(circle_at_90%_12%,rgba(16,185,129,0.18),transparent_60%)]',
     iconClass: 'text-[#166534] dark:text-emerald-400',
     ctaClass: 'text-[#166534] dark:text-emerald-400',
     playChipHover:
@@ -211,6 +218,7 @@ const HUB_GAMES = [
     preview: BingoMiniPreview,
     colClass: 'lg:col-span-2',
     barClass: 'bg-[#6D28D9] dark:bg-violet-500',
+    auraClass: 'bg-[radial-gradient(circle_at_90%_12%,rgba(109,40,217,0.11),transparent_60%)] dark:bg-[radial-gradient(circle_at_90%_12%,rgba(139,92,246,0.18),transparent_60%)]',
     iconClass: 'text-[#6D28D9] dark:text-violet-400',
     ctaClass: 'text-[#6D28D9] dark:text-violet-400',
     playChipHover:
@@ -230,6 +238,7 @@ const HUB_GAMES = [
     preview: TenableMiniPreview,
     colClass: 'lg:col-span-2',
     barClass: 'bg-[#B45309] dark:bg-amber-500',
+    auraClass: 'bg-[radial-gradient(circle_at_90%_12%,rgba(180,83,9,0.12),transparent_60%)] dark:bg-[radial-gradient(circle_at_90%_12%,rgba(245,158,11,0.17),transparent_60%)]',
     iconClass: 'text-[#B45309] dark:text-amber-400',
     ctaClass: 'text-[#B45309] dark:text-amber-400',
     playChipHover:
@@ -249,6 +258,7 @@ const HUB_GAMES = [
     preview: ContextoMiniPreview,
     colClass: 'lg:col-span-2',
     barClass: 'bg-[#0369A1] dark:bg-sky-500',
+    auraClass: 'bg-[radial-gradient(circle_at_90%_12%,rgba(3,105,161,0.11),transparent_60%)] dark:bg-[radial-gradient(circle_at_90%_12%,rgba(14,165,233,0.18),transparent_60%)]',
     iconClass: 'text-[#0369A1] dark:text-sky-400',
     ctaClass: 'text-[#0369A1] dark:text-sky-400',
     playChipHover:
@@ -268,6 +278,7 @@ const HUB_GAMES = [
     preview: CareerPathMiniPreview,
     colClass: 'lg:col-span-2',
     barClass: 'bg-[#BE123C] dark:bg-rose-500',
+    auraClass: 'bg-[radial-gradient(circle_at_90%_12%,rgba(190,18,60,0.10),transparent_60%)] dark:bg-[radial-gradient(circle_at_90%_12%,rgba(244,63,94,0.17),transparent_60%)]',
     iconClass: 'text-[#BE123C] dark:text-rose-400',
     ctaClass: 'text-[#BE123C] dark:text-rose-400',
     playChipHover:
@@ -287,6 +298,7 @@ const HUB_GAMES = [
     preview: MissingXiMiniPreview,
     colClass: 'lg:col-span-2',
     barClass: 'bg-[#4338CA] dark:bg-indigo-500',
+    auraClass: 'bg-[radial-gradient(circle_at_90%_12%,rgba(67,56,202,0.11),transparent_60%)] dark:bg-[radial-gradient(circle_at_90%_12%,rgba(99,102,241,0.18),transparent_60%)]',
     iconClass: 'text-[#4338CA] dark:text-indigo-400',
     ctaClass: 'text-[#4338CA] dark:text-indigo-400',
     playChipHover:
@@ -300,6 +312,32 @@ const HUB_GAMES = [
 ];
 
 export default function GameHub({ onSelectGame }) {
+  const progressByGame = useMemo(() => {
+    const bingo = loadBingoStats();
+    const bingoWins =
+      (bingo.easy?.wins || 0) + (bingo.medium?.wins || 0) + (bingo.hard?.wins || 0);
+
+    const tenable = loadTenableProgress();
+    const tenableSolved = Object.values(tenable).filter((e) => e?.completed).length;
+
+    const contexto = loadContextoStats();
+    const contextoWins = contexto.totalWins || 0;
+
+    const career = loadCareerPathStats();
+    const careerSolved = career.totalSolved || 0;
+
+    const missing = loadMissingXiProgress();
+    const missingSolved = Object.values(missing).filter((e) => e?.completed).length;
+
+    return {
+      bingo: bingoWins > 0 ? `${bingoWins}W` : null,
+      tenable: tenableSolved > 0 ? `${tenableSolved}/45` : null,
+      contexto: contextoWins > 0 ? `${contextoWins}W` : null,
+      careerpath: careerSolved > 0 ? `${careerSolved} solved` : null,
+      missingxi: missingSolved > 0 ? `${missingSolved}/34` : null,
+    };
+  }, []);
+
   return (
     <section className="w-full max-w-4xl mx-auto my-auto py-1 sm:py-3 space-y-4">
       {/* Open Editorial Masthead */}
@@ -367,32 +405,45 @@ export default function GameHub({ onSelectGame }) {
         {HUB_GAMES.map((game) => {
           const Icon = game.icon;
           const Preview = game.preview;
+          const badge = progressByGame[game.id];
           return (
             <button
               key={game.id}
               type="button"
               onClick={() => onSelectGame(game.id)}
-              className={`group glass-panel card-sheen ${game.colClass} flex flex-col justify-between rounded-xl border border-[#D6CEBC] dark:border-white/10 hover:border-[#B9AE97] dark:hover:border-white/25 p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 cursor-pointer`}
+              className={`group glass-panel card-sheen card-elevate ${game.colClass} flex flex-col justify-between rounded-xl border border-[#D6CEBC] dark:border-white/10 hover:border-[#B9AE97] dark:hover:border-white/25 p-3 sm:p-4 text-left cursor-pointer`}
             >
               {/* Solid 3px top accent bar */}
               <span
-                className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] ${game.barClass}`}
+                className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] z-10 ${game.barClass}`}
+                aria-hidden="true"
+              />
+              {/* Hover ambient corner wash */}
+              <span
+                className={`pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${game.auraClass}`}
                 aria-hidden="true"
               />
 
-              <div>
+              <div className="relative z-10">
                 <div className="flex items-start justify-between gap-3 pt-0.5">
                   <div className="flex items-center gap-2">
                     <div
-                      className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#EFE9DC] dark:bg-[#1C2330] ${game.iconClass}`}
+                      className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#EFE9DC] dark:bg-white/[0.06] ring-1 ring-inset ring-black/5 dark:ring-white/10 ${game.iconClass}`}
                     >
                       <Icon className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
                     </div>
                     <span className="font-mono text-[11px] font-semibold text-slate-400 dark:text-slate-500">
                       {game.num}
                     </span>
+                    {badge && (
+                      <span className="rounded bg-[#EFE9DC] dark:bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+                        {badge}
+                      </span>
+                    )}
                   </div>
-                  <Preview />
+                  <div className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
+                    <Preview />
+                  </div>
                 </div>
 
                 <h2 className="mt-2 sm:mt-3 font-display text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
@@ -404,7 +455,7 @@ export default function GameHub({ onSelectGame }) {
               </div>
 
               {/* Structured Broadcast Footer Bar */}
-              <div className="mt-2.5 pt-2 sm:mt-4 sm:pt-3 border-t border-[#E2DAC9] dark:border-white/10 flex items-center justify-between gap-2">
+              <div className="relative z-10 mt-2.5 pt-2 sm:mt-4 sm:pt-3 border-t border-[#E2DAC9] dark:border-white/10 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
                   {game.meta}
                 </span>
