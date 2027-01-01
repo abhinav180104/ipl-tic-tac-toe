@@ -124,7 +124,7 @@ export default function MissingXiList({
                 Iconic Matches · 5 Wickets
               </span>
             </div>
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+            <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-none text-white">
               IPL Missing XI
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed hidden sm:block">
@@ -252,7 +252,7 @@ export default function MissingXiList({
                                 <span className="text-[10px] font-bold uppercase text-slate-400">vs</span>
                               )}
                               <span
-                                className={`inline-flex h-5 w-10 items-center justify-center rounded font-display text-[11px] font-extrabold border border-black/10 dark:border-white/10 ${
+                                className={`inline-flex h-5 w-10 items-center justify-center rounded font-sans text-[10px] font-extrabold border border-black/10 dark:border-white/10 ${
                                   isLight ? 'text-slate-950' : 'text-white'
                                 }`}
                                 style={{ backgroundColor: bg }}

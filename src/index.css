@@ -11,13 +11,23 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     min-height: 100vh;
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.font-display {
+  font-weight: 600;
 }
 
 /* Warm pavilion beige canvas with subtle sepia grid & sunlit lighting */

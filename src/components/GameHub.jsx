@@ -198,7 +198,7 @@ const HUB_GAMES = [
       'group-hover:bg-[#166534] dark:group-hover:bg-emerald-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
-        Match row &amp; column criteria across <span className="font-semibold text-slate-900 dark:text-white">vs. CPU</span>, <span className="font-semibold text-slate-900 dark:text-white">Online 2P</span>, <span className="font-semibold text-slate-900 dark:text-white">2P Local</span>, and <span className="font-semibold text-slate-900 dark:text-white">Solo Grid</span>.
+        Connect <span className="font-semibold text-slate-900 dark:text-white">row &amp; column clues</span> to claim squares — solo, vs. CPU, or head-to-head online.
       </>
     ),
   },
@@ -217,7 +217,7 @@ const HUB_GAMES = [
       'group-hover:bg-[#6D28D9] dark:group-hover:bg-violet-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
-        Match randomly drawn cricketers to fill all 16 tiles across <span className="font-semibold text-slate-900 dark:text-white">Easy</span>, <span className="font-semibold text-slate-900 dark:text-white">Medium</span>, and <span className="font-semibold text-slate-900 dark:text-white">Hard</span>.
+        Match each drawn cricketer to a fitting square and race to complete a <span className="font-semibold text-slate-900 dark:text-white">16-tile Full House</span>.
       </>
     ),
   },
@@ -236,7 +236,7 @@ const HUB_GAMES = [
       'group-hover:bg-[#B45309] dark:group-hover:bg-amber-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
-        Name all 10 ranked players across <span className="font-semibold text-slate-900 dark:text-white">45 puzzles</span> covering all-time records, countries &amp; franchises.
+        Recall all <span className="font-semibold text-slate-900 dark:text-white">10 ranked leaders</span> across IPL records, franchises, and nations before 3 wickets fall.
       </>
     ),
   },
@@ -255,7 +255,7 @@ const HUB_GAMES = [
       'group-hover:bg-[#0369A1] dark:group-hover:bg-sky-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
-        Hunt down the secret cricketer (<span className="font-semibold text-slate-900 dark:text-white">#1</span>) using similarity ranks across <span className="font-semibold text-slate-900 dark:text-white">Superstars</span>, <span className="font-semibold text-slate-900 dark:text-white">Stars</span>, and <span className="font-semibold text-slate-900 dark:text-white">Hard</span>.
+        Track down the mystery cricketer (<span className="font-semibold text-slate-900 dark:text-white">#1</span>) as every guess ranks closer by shared teammates &amp; era.
       </>
     ),
   },
@@ -274,7 +274,7 @@ const HUB_GAMES = [
       'group-hover:bg-[#BE123C] dark:group-hover:bg-rose-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
-        Guess the cricketer from their franchise timeline — <span className="font-semibold text-slate-900 dark:text-white">years</span> at Wicket 1, <span className="font-semibold text-slate-900 dark:text-white">Country &amp; Role</span> at Wicket 2.
+        Identify the player from their chronological <span className="font-semibold text-slate-900 dark:text-white">IPL franchise journey</span>, with clues as wickets fall.
       </>
     ),
   },
@@ -293,7 +293,7 @@ const HUB_GAMES = [
       'group-hover:bg-[#4338CA] dark:group-hover:bg-indigo-500 group-hover:text-white group-hover:border-transparent',
     description: (
       <>
-        Guess the lineups from 34 iconic IPL matches using batting order, role &amp; match stat clues.
+        Rebuild the lineups from <span className="font-semibold text-slate-900 dark:text-white">34 iconic IPL Finals</span>, Playoffs &amp; classics using match stat clues.
       </>
     ),
   },
@@ -302,66 +302,67 @@ const HUB_GAMES = [
 export default function GameHub({ onSelectGame }) {
   return (
     <section className="w-full max-w-4xl mx-auto my-auto py-1 sm:py-3 space-y-4">
-      {/* Broadcast Pavilion Hero Banner */}
-      <div className="stadium-hero relative overflow-hidden rounded-xl border border-emerald-950/60 px-4 py-3 sm:px-6 sm:py-5 text-white">
-        {/* Decorative subtle cricket pitch vector */}
-        <svg
-          viewBox="0 0 180 140"
-          className="pointer-events-none absolute -right-4 -bottom-6 h-32 w-40 opacity-15 hidden sm:block"
-          aria-hidden="true"
-        >
-          <circle cx="95" cy="70" r="64" fill="none" stroke="#6EE7B7" strokeWidth="1.25" strokeDasharray="4 4" />
-          <rect x="80" y="24" width="30" height="92" rx="2" fill="#D6B88D" fillOpacity="0.6" />
-          <line x1="76" y1="36" x2="114" y2="36" stroke="#FFFFFF" strokeWidth="1.5" />
-          <line x1="76" y1="104" x2="114" y2="104" stroke="#FFFFFF" strokeWidth="1.5" />
-        </svg>
+      {/* Open Editorial Masthead */}
+      <header className="relative pb-3 sm:pb-4 border-b border-[#CFC5B1] dark:border-white/10">
+        <div className="mb-1.5 inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#166534] dark:text-emerald-400">
+          <svg
+            viewBox="0 0 16 16"
+            className="h-3 w-3 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="6" />
+            <path d="M5.2 3.2c1.8 2.6 1.8 7 0 9.6M10.8 3.2c-1.8 2.6-1.8 7 0 9.6" />
+          </svg>
+          <span>IPL Cricket Trivia</span>
+        </div>
 
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
-          <div className="space-y-1 sm:space-y-1.5">
-            <div className="inline-flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 -skew-x-10 bg-emerald-400 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-950">
-                <span className="skew-x-10 inline-flex items-center gap-1">
-                  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-                    <circle cx="8" cy="8" r="6" />
-                    <path d="M5.2 3.2c1.8 2.6 1.8 7 0 9.6M10.8 3.2c-1.8 2.6-1.8 7 0 9.6" />
-                  </svg>
-                  Match Center
-                </span>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-6">
+          <div>
+            <h1 className="font-display font-semibold tracking-[-0.03em] leading-[0.92] text-[clamp(2.75rem,6.5vw,4.75rem)] text-slate-900 dark:text-white">
+              IPL{' '}
+              <span className="italic font-medium text-[#166534] dark:text-emerald-400">
+                Games
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-100/80">
-                IPL Cricket Trivia
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-              <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white leading-none">
-                IPL Games
-              </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/80 hidden sm:block">
-                Six distinct cricket trivia games, updated through IPL 2026.
-              </p>
-            </div>
+            </h1>
+            <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md">
+              Six cricket trivia games — updated through IPL 2026.
+            </p>
           </div>
 
-          {/* Recessed LED Scoreboard Module */}
-          <div className="w-full sm:w-auto self-start sm:self-center shrink-0 grid grid-cols-3 sm:flex items-center divide-x divide-white/10 rounded-lg bg-black/30 border border-white/10 shadow-inner px-0.5 py-1.5 sm:px-1 sm:py-2">
-            <div className="px-2.5 sm:px-3 text-center">
-              <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">06</div>
-              <div className="mt-0.5 sm:mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Modes</div>
+          {/* Hairline Scoreboard Strip */}
+          <div className="shrink-0 inline-flex self-start sm:self-auto items-center divide-x divide-[#CFC5B1] dark:divide-white/10 border-t sm:border-t-0 pt-2 sm:pt-0 border-[#CFC5B1]/70 dark:border-white/10">
+            <div className="pr-4 sm:px-4 sm:first:pl-0 text-left sm:text-right">
+              <div className="font-mono text-lg sm:text-2xl font-semibold leading-none tabular-nums text-slate-900 dark:text-white">
+                06
+              </div>
+              <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                Modes
+              </div>
             </div>
-            <div className="px-2.5 sm:px-3 text-center">
-              <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">808</div>
-              <div className="mt-0.5 sm:mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Players</div>
+            <div className="px-4 text-left sm:text-right">
+              <div className="font-mono text-lg sm:text-2xl font-semibold leading-none tabular-nums text-slate-900 dark:text-white">
+                808
+              </div>
+              <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                Players
+              </div>
             </div>
-            <div className="px-2.5 sm:px-3 text-center">
-              <div className="font-display text-base sm:text-xl font-bold leading-none tabular-nums text-white">19</div>
-              <div className="mt-0.5 sm:mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/70">Seasons</div>
+            <div className="pl-4 sm:pr-0 text-left sm:text-right">
+              <div className="font-mono text-lg sm:text-2xl font-semibold leading-none tabular-nums text-slate-900 dark:text-white">
+                19
+              </div>
+              <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                Seasons
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* 3 + 2 Centered Glass Cards Grid with Bespoke Mini-Previews */}
+      {/* 3×2 Glass Cards Grid with Bespoke Mini-Previews */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
         {HUB_GAMES.map((game) => {
           const Icon = game.icon;
@@ -394,7 +395,7 @@ export default function GameHub({ onSelectGame }) {
                   <Preview />
                 </div>
 
-                <h2 className="mt-2 sm:mt-3 font-display text-lg sm:text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+                <h2 className="mt-2 sm:mt-3 font-display text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
                   {game.title}
                 </h2>
                 <p className="mt-0.5 sm:mt-1 text-xs text-slate-600 dark:text-slate-300 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">

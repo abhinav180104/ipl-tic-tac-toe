@@ -104,7 +104,7 @@ export default function CareerPathSetup({
               Timeline · 3 Wickets
             </span>
           </div>
-          <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+          <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-none text-white">
             IPL Career Path
           </h1>
           <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed hidden sm:block">
@@ -181,7 +181,7 @@ export default function CareerPathSetup({
                 {i > 0 && (
                   <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500">→</span>
                 )}
-                <span className={`rounded px-1.5 py-0.5 font-display text-[11px] font-extrabold tracking-tight ${step.cls}`}>
+                <span className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-bold tracking-tight ${step.cls}`}>
                   {step.code}
                 </span>
               </span>

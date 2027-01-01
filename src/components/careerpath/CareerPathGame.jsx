@@ -232,7 +232,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
           }}
         >
           <div className="min-w-0">
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight leading-none text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-none text-white">
               IPL Career Path
             </h1>
             <p className="mt-1 text-xs text-emerald-100/90">
@@ -468,7 +468,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
 
                 <div className="flex items-center gap-3 min-w-0">
                   <div
-                    className={`flex h-9 w-12 shrink-0 items-center justify-center rounded-lg font-display text-xs font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
+                    className={`flex h-9 w-12 shrink-0 items-center justify-center rounded-lg font-sans text-[11px] font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
                       isLightBg ? 'text-slate-950' : 'text-white'
                     }`}
                     style={{ backgroundColor: team?.primaryColor || '#334155' }}
@@ -488,7 +488,7 @@ export default function CareerPathGame({ players, onBackToHub }) {
                 </div>
 
                 {clues.showYears ? (
-                  <span className="shrink-0 rounded-md border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 font-display text-xs font-extrabold tabular-nums text-amber-900 dark:text-amber-300">
+                  <span className="shrink-0 rounded-md border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 font-mono text-[11px] font-bold tabular-nums text-amber-900 dark:text-amber-300">
                     {stint.yearLabel}
                   </span>
                 ) : (

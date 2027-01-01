@@ -71,7 +71,7 @@ export default function Navbar({
                 <rect x="16.5" y="16.5" width="5.5" height="5.5" rx="1" />
               </svg>
             </span>
-            <span className="font-display text-xl font-extrabold uppercase tracking-tight text-slate-900 dark:text-white">
+            <span className="font-display text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
               IPL Games
             </span>
           </button>

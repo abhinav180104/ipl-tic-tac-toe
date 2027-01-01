@@ -44,7 +44,7 @@ export default function TenableTower({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg font-display text-xs font-extrabold tabular-nums ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold tabular-nums ${
                     isFound
                       ? 'bg-[#166534] dark:bg-emerald-600 text-white'
                       : isMissedReveal

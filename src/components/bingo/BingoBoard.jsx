@@ -28,7 +28,7 @@ function ComboBadge({ tile }) {
                   </span>
                 )}
                 <span
-                  className={`inline-flex h-7 sm:h-8 min-w-[30px] sm:min-w-[36px] items-center justify-center rounded-md px-1 font-display text-[11px] sm:text-xs font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
+                  className={`inline-flex h-7 sm:h-8 min-w-[30px] sm:min-w-[36px] items-center justify-center rounded-md px-1 font-sans text-[10px] sm:text-xs font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
                     isLight ? 'text-slate-950' : 'text-white'
                   }`}
                   style={{ backgroundColor: bg }}
@@ -39,7 +39,7 @@ function ComboBadge({ tile }) {
             );
           })
         ) : (
-          <span className="inline-flex h-8 items-center justify-center rounded-md bg-[#166534] dark:bg-emerald-700 px-2 font-display text-xs font-extrabold tracking-tight text-white border border-black/10 dark:border-white/10">
+          <span className="inline-flex h-8 items-center justify-center rounded-md bg-[#166534] dark:bg-emerald-700 px-2 font-sans text-[11px] font-extrabold tracking-tight text-white border border-black/10 dark:border-white/10">
             {tile.code}
           </span>
         )}

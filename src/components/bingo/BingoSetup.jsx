@@ -132,7 +132,7 @@ export default function BingoSetup({
               </span>
             </div>
 
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+            <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-none text-white">
               IPL Bingo
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed hidden sm:block">

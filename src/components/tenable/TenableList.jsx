@@ -228,7 +228,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
                 Top-10 Trivia · 3 Wickets
               </span>
             </div>
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+            <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-none text-white">
               IPL Tenable
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/90 max-w-md leading-relaxed hidden sm:block">
@@ -410,7 +410,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
                       }
                     >
                       <span
-                        className={`inline-flex h-6 w-11 items-center justify-center rounded px-1 font-display text-xs font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
+                        className={`inline-flex h-6 w-11 items-center justify-center rounded px-1 font-sans text-[11px] font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
                           isLight ? 'text-slate-950' : 'text-white'
                         }`}
                         style={{ backgroundColor: accent }}
@@ -430,7 +430,7 @@ export default function TenableList({ puzzles, progress, onSelectPuzzle, onBackT
                 <div className="pt-2.5 border-t border-[#E7E4DC] dark:border-[#242933] space-y-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-flex h-5 items-center justify-center rounded px-1.5 font-display text-[10px] font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
+                      className={`inline-flex h-5 items-center justify-center rounded px-1.5 font-sans text-[10px] font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
                         LIGHT_BG_TEAMS.has(activeFranchiseGroup.teamCode)
                           ? 'text-slate-950'
                           : 'text-white'

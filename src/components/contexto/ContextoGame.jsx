@@ -377,7 +377,7 @@ export default function ContextoGame({ players, onBackToHub }) {
         >
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight leading-none text-white">
+              <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-none text-white">
                 IPL Contexto
               </h1>
               <span className="rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100">
@@ -645,7 +645,7 @@ export default function ContextoGame({ players, onBackToHub }) {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className={`text-[11px] font-bold ${styles.text}`}>{tier.label}</span>
-                <span className={`rounded-md px-2 py-0.5 font-display text-sm font-extrabold tabular-nums ${styles.badge}`}>
+                <span className={`rounded-md px-2 py-0.5 font-mono text-sm font-bold tabular-nums ${styles.badge}`}>
                   #{latestGuess.rank}
                 </span>
               </div>
@@ -692,7 +692,7 @@ export default function ContextoGame({ players, onBackToHub }) {
                       <span className={`hidden sm:inline text-[11px] font-semibold ${styles.text}`}>
                         {tier.label}
                       </span>
-                      <span className={`rounded-md px-2 py-0.5 font-display text-sm font-extrabold tabular-nums ${styles.badge}`}>
+                      <span className={`rounded-md px-2 py-0.5 font-mono text-sm font-bold tabular-nums ${styles.badge}`}>
                         #{g.rank}
                       </span>
                     </div>
@@ -741,7 +741,7 @@ export default function ContextoGame({ players, onBackToHub }) {
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-7 font-display font-extrabold text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="w-7 font-mono font-bold text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                         #{idx + 1}
                       </span>
                       <span className="truncate font-semibold text-slate-900 dark:text-white">

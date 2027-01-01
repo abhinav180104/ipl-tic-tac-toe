@@ -38,7 +38,7 @@ export default function MissingXiSheet({
         <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-[#D5CCB8] dark:border-[#242933] bg-[#EFE9DC]/80 dark:bg-[#12161C]">
           <div className="flex items-center gap-2 min-w-0">
             <span
-              className={`inline-flex h-6 w-11 shrink-0 items-center justify-center rounded font-display text-xs font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
+              className={`inline-flex h-6 w-11 shrink-0 items-center justify-center rounded font-sans text-[11px] font-extrabold tracking-tight border border-black/10 dark:border-white/10 ${
                 isLight ? 'text-slate-950' : 'text-white'
               }`}
               style={{ backgroundColor: bg }}
@@ -83,7 +83,7 @@ export default function MissingXiSheet({
               >
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded font-display text-[11px] font-extrabold tabular-nums ${
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-[10px] font-bold tabular-nums ${
                       isFound
                         ? 'bg-[#166534] dark:bg-emerald-600 text-white'
                         : isMissedReveal

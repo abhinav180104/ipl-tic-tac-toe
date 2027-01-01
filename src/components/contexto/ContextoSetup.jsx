@@ -143,7 +143,7 @@ export default function ContextoSetup({
               Similarity · Unlimited Guesses
             </span>
           </div>
-          <h1 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-none text-white">
+          <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-none text-white">
             IPL Contexto
           </h1>
           <p className="text-xs sm:text-sm text-emerald-100/90 max-w-lg leading-relaxed hidden sm:block">
@@ -232,7 +232,7 @@ export default function ContextoSetup({
                 <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">{row.name}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className={`text-[10px] font-bold ${row.labelClass}`}>{row.label}</span>
-                  <span className={`rounded px-1.5 py-0.5 font-display text-xs font-extrabold tabular-nums ${row.badgeClass}`}>
+                  <span className={`rounded px-1.5 py-0.5 font-mono text-xs font-bold tabular-nums ${row.badgeClass}`}>
                     {row.rank}
                   </span>
                 </div>
