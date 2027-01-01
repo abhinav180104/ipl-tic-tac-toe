@@ -761,6 +761,10 @@ export default function App() {
           }}
           mobileOpen={sidebarOpen}
           onCloseMobile={() => setSidebarOpen(false)}
+          onOpenPalette={() => setPaletteOpen(true)}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+          onOpenHelp={() => setHelpOpen(true)}
         />
 
         <div className="flex-1 min-w-0 flex flex-col">

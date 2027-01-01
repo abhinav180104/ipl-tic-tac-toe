@@ -223,6 +223,16 @@ body::before {
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+@keyframes drawerIn {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 .animate-shake {
   animation: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
@@ -237,4 +247,12 @@ body::before {
 
 .animate-modal-in {
   animation: modalIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out both;
 }

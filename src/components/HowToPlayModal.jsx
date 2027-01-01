@@ -207,6 +207,10 @@ export default function HowToPlayModal({ isOpen, onClose, activeGame = 'hub' }) 
             Quick Switch
           </span>
           <span className="inline-flex items-center gap-1">
+            <kbd className="rounded border border-[#D5CCB8] dark:border-white/15 bg-[#EFE9DC] dark:bg-white/5 px-1 py-0.5 font-mono text-[9px]">⌘B</kbd>
+            Sidebar
+          </span>
+          <span className="inline-flex items-center gap-1">
             <kbd className="rounded border border-[#D5CCB8] dark:border-white/15 bg-[#EFE9DC] dark:bg-white/5 px-1 py-0.5 font-mono text-[9px]">/</kbd>
             Focus Search
           </span>

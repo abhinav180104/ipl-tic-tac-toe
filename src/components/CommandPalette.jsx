@@ -11,9 +11,12 @@ import {
   Sun,
   Moon,
   HelpCircle,
+  Shuffle,
   Check,
   X,
 } from 'lucide-react';
+
+const GAME_IDS = ['grid', 'bingo', 'tenable', 'contexto', 'careerpath', 'missingxi'];
 
 export default function CommandPalette({
   isOpen,
@@ -106,6 +109,21 @@ export default function CommandPalette({
         iconClass: 'text-[#4338CA] dark:text-indigo-400',
         active: activeGame === 'missingxi',
         run: () => onSelectGame('missingxi'),
+      },
+      {
+        id: 'random',
+        group: 'Actions',
+        label: 'Play Random Game',
+        subtitle: 'Jump to a surprise mode',
+        keywords: 'random shuffle surprise pick game',
+        icon: Shuffle,
+        iconClass: 'text-[#166534] dark:text-emerald-400',
+        active: false,
+        run: () => {
+          const pool = GAME_IDS.filter((id) => id !== activeGame);
+          const chosen = pool[Math.floor(Math.random() * pool.length)] || GAME_IDS[0];
+          onSelectGame(chosen);
+        },
       },
       {
         id: 'theme',
