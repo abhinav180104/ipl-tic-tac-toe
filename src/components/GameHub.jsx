@@ -1,10 +1,4 @@
-import { useMemo } from 'react';
 import { Grid3X3, LayoutGrid, ListOrdered, Target, Route, UsersRound, ArrowRight } from 'lucide-react';
-import { loadBingoStats } from '../utils/bingoEngine.js';
-import { loadTenableProgress } from '../utils/tenableEngine.js';
-import { loadContextoStats } from '../utils/contextoEngine.js';
-import { loadCareerPathStats } from '../utils/careerPathEngine.js';
-import { loadMissingXiProgress } from '../utils/missingXiEngine.js';
 
 function GridMiniPreview() {
   const diag = new Set([0, 4, 8]);
@@ -312,32 +306,6 @@ const HUB_GAMES = [
 ];
 
 export default function GameHub({ onSelectGame }) {
-  const progressByGame = useMemo(() => {
-    const bingo = loadBingoStats();
-    const bingoWins =
-      (bingo.easy?.wins || 0) + (bingo.medium?.wins || 0) + (bingo.hard?.wins || 0);
-
-    const tenable = loadTenableProgress();
-    const tenableSolved = Object.values(tenable).filter((e) => e?.completed).length;
-
-    const contexto = loadContextoStats();
-    const contextoWins = contexto.totalWins || 0;
-
-    const career = loadCareerPathStats();
-    const careerSolved = career.totalSolved || 0;
-
-    const missing = loadMissingXiProgress();
-    const missingSolved = Object.values(missing).filter((e) => e?.completed).length;
-
-    return {
-      bingo: bingoWins > 0 ? `${bingoWins}W` : null,
-      tenable: tenableSolved > 0 ? `${tenableSolved}/45` : null,
-      contexto: contextoWins > 0 ? `${contextoWins}W` : null,
-      careerpath: careerSolved > 0 ? `${careerSolved} solved` : null,
-      missingxi: missingSolved > 0 ? `${missingSolved}/34` : null,
-    };
-  }, []);
-
   return (
     <section className="w-full max-w-4xl mx-auto my-auto py-1 sm:py-3 space-y-4">
       {/* Open Editorial Masthead */}
@@ -405,7 +373,6 @@ export default function GameHub({ onSelectGame }) {
         {HUB_GAMES.map((game) => {
           const Icon = game.icon;
           const Preview = game.preview;
-          const badge = progressByGame[game.id];
           return (
             <button
               key={game.id}
@@ -435,11 +402,6 @@ export default function GameHub({ onSelectGame }) {
                     <span className="font-mono text-[11px] font-semibold text-slate-400 dark:text-slate-500">
                       {game.num}
                     </span>
-                    {badge && (
-                      <span className="rounded bg-[#EFE9DC] dark:bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
-                        {badge}
-                      </span>
-                    )}
                   </div>
                   <div className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
                     <Preview />

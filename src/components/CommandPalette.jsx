@@ -11,10 +11,12 @@ import {
   Sun,
   Moon,
   HelpCircle,
+  History,
   Shuffle,
   Check,
   X,
 } from 'lucide-react';
+import { APP_VERSION } from '../data/version.js';
 
 const GAME_IDS = ['grid', 'bingo', 'tenable', 'contexto', 'careerpath', 'missingxi'];
 
@@ -26,6 +28,7 @@ export default function CommandPalette({
   theme,
   onToggleTheme,
   onOpenHelp,
+  onOpenChangelog,
 }) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -137,6 +140,17 @@ export default function CommandPalette({
         run: () => onToggleTheme(),
       },
       {
+        id: 'changelog',
+        group: 'Actions',
+        label: `Changelog (v${APP_VERSION})`,
+        subtitle: 'Release history & updates',
+        keywords: 'changelog version release notes updates history whats new',
+        icon: History,
+        iconClass: 'text-[#166534] dark:text-emerald-400',
+        active: false,
+        run: () => onOpenChangelog?.(),
+      },
+      {
         id: 'help',
         group: 'Actions',
         label: 'How to Play',
@@ -148,7 +162,7 @@ export default function CommandPalette({
         run: () => onOpenHelp(),
       },
     ];
-  }, [activeGame, theme, onSelectGame, onToggleTheme, onOpenHelp]);
+  }, [activeGame, theme, onSelectGame, onToggleTheme, onOpenHelp, onOpenChangelog]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

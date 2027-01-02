@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Grid3X3,
   LayoutGrid,
@@ -17,11 +17,7 @@ import {
   HelpCircle,
   X,
 } from 'lucide-react';
-import { loadBingoStats } from '../utils/bingoEngine.js';
-import { loadTenableProgress } from '../utils/tenableEngine.js';
-import { loadContextoStats } from '../utils/contextoEngine.js';
-import { loadCareerPathStats } from '../utils/careerPathEngine.js';
-import { loadMissingXiProgress } from '../utils/missingXiEngine.js';
+import { APP_VERSION } from '../data/version.js';
 
 const SIDEBAR_COLLAPSE_KEY = 'ipl-sidebar-collapsed';
 
@@ -147,50 +143,15 @@ function BrandWordmark({ size = 'lg' }) {
   );
 }
 
-function RailTooltip({ label, subtitle, badge }) {
+function RailTooltip({ label, subtitle }) {
   return (
     <div className="pointer-events-none invisible opacity-0 -translate-x-1 group-hover:visible group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:visible group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-150 absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 whitespace-nowrap rounded-xl border border-[#D6CEBC] dark:border-white/15 bg-[#FBF8F1] dark:bg-[#111827] px-3 py-1.5 shadow-xl">
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-slate-900 dark:text-white">{label}</span>
-        {badge && (
-          <span className="rounded bg-[#EFE9DC] dark:bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
-            {badge}
-          </span>
-        )}
-      </div>
+      <div className="text-xs font-bold text-slate-900 dark:text-white">{label}</div>
       {subtitle && (
         <div className="text-[10px] text-slate-500 dark:text-slate-400">{subtitle}</div>
       )}
     </div>
   );
-}
-
-function readProgressSnapshot() {
-  const bingo = loadBingoStats();
-  const bingoWins =
-    (bingo.easy?.wins || 0) + (bingo.medium?.wins || 0) + (bingo.hard?.wins || 0);
-
-  const tenable = loadTenableProgress();
-  const tenableSolved = Object.values(tenable).filter((e) => e?.completed).length;
-
-  const contexto = loadContextoStats();
-  const contextoWins = contexto.totalWins || 0;
-
-  const career = loadCareerPathStats();
-  const careerSolved = career.totalSolved || 0;
-
-  const missing = loadMissingXiProgress();
-  const missingSolved = Object.values(missing).filter((e) => e?.completed).length;
-
-  return {
-    badges: {
-      bingo: bingoWins > 0 ? `${bingoWins}W` : null,
-      tenable: tenableSolved > 0 ? `${tenableSolved}/45` : null,
-      contexto: contextoWins > 0 ? `${contextoWins}W` : null,
-      careerpath: careerSolved > 0 ? `${careerSolved} solved` : null,
-      missingxi: missingSolved > 0 ? `${missingSolved}/34` : null,
-    },
-  };
 }
 
 function SidebarContent({
@@ -199,7 +160,6 @@ function SidebarContent({
   onClose,
   collapsed = false,
   onOpenPalette,
-  progress,
 }) {
   const handlePick = (id) => {
     onSelectGame(id);
@@ -250,7 +210,6 @@ function SidebarContent({
           {SIDEBAR_GAMES.map((game) => {
             const Icon = game.icon;
             const isActive = activeGame === game.id;
-            const badge = progress.badges[game.id];
             return (
               <button
                 key={game.id}
@@ -263,10 +222,7 @@ function SidebarContent({
                 }`}
               >
                 <Icon className="h-4 w-4" />
-                {badge && !isActive && (
-                  <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-current opacity-70" />
-                )}
-                <RailTooltip label={game.label} subtitle={game.subtitle} badge={badge} />
+                <RailTooltip label={game.label} subtitle={game.subtitle} />
               </button>
             );
           })}
@@ -369,7 +325,6 @@ function SidebarContent({
           {SIDEBAR_GAMES.map((game) => {
             const Icon = game.icon;
             const isActive = activeGame === game.id;
-            const badge = progress.badges[game.id];
             return (
               <button
                 key={game.id}
@@ -405,11 +360,6 @@ function SidebarContent({
                   </div>
                   <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
                     {game.subtitle}
-                    {badge && (
-                      <span className="font-mono font-semibold text-slate-600 dark:text-slate-300">
-                        {' '}· {badge}
-                      </span>
-                    )}
                   </div>
                 </div>
                 {isActive ? (
@@ -464,6 +414,7 @@ export default function GameSidebar({
   theme,
   onToggleTheme,
   onOpenHelp,
+  onOpenChangelog,
 }) {
   const [collapsed, setCollapsed] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -502,13 +453,6 @@ export default function GameSidebar({
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
   }, [mobileOpen, onCloseMobile]);
-
-  const progress = useMemo(
-    () => readProgressSnapshot(),
-    // Re-read localStorage whenever active game or drawer visibility changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeGame, mobileOpen]
-  );
 
   const isDark = theme === 'dark';
 
@@ -567,7 +511,6 @@ export default function GameSidebar({
               onSelectGame={onSelectGame}
               collapsed={collapsed}
               onOpenPalette={onOpenPalette}
-              progress={progress}
             />
           </div>
         </div>
@@ -590,9 +533,21 @@ export default function GameSidebar({
             </button>
           ) : (
             <>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                IPL 2026 Data
-              </span>
+              <div className="inline-flex items-center gap-2 min-w-0">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                  IPL 2026
+                </span>
+                {onOpenChangelog && (
+                  <button
+                    type="button"
+                    onClick={onOpenChangelog}
+                    title="View changelog"
+                    className="rounded border border-[#D5CCB8] dark:border-white/12 bg-[#EAE2D1]/70 dark:bg-white/[0.05] hover:bg-[#166534] hover:text-white hover:border-[#166534] dark:hover:bg-emerald-500 dark:hover:text-slate-950 dark:hover:border-emerald-500 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-slate-600 dark:text-slate-300 transition cursor-pointer shrink-0"
+                  >
+                    v{APP_VERSION}
+                  </button>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => setCollapsed(true)}
@@ -641,7 +596,6 @@ export default function GameSidebar({
                 onSelectGame={onSelectGame}
                 onClose={onCloseMobile}
                 onOpenPalette={onOpenPalette}
-                progress={progress}
               />
             </div>
 

@@ -1,7 +1,7 @@
 {
   "name": "ipl-tic-tac-toe",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,11 @@
     "preview": "vite preview",
     "scrape": "node scripts/scrape_ipl.js",
     "validate-data": "node scripts/validate_data.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "version:patch": "node scripts/bump_version.js patch",
+    "version:minor": "node scripts/bump_version.js minor",
+    "version:major": "node scripts/bump_version.js major",
+    "version:sync": "node scripts/bump_version.js sync"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

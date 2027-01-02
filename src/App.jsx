@@ -28,6 +28,7 @@ import GameGrid from './components/GameGrid.jsx';
 import SearchModal from './components/SearchModal.jsx';
 import AnswerRevealModal from './components/AnswerRevealModal.jsx';
 import HowToPlayModal from './components/HowToPlayModal.jsx';
+import ChangelogModal from './components/ChangelogModal.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
 import Footer from './components/Footer.jsx';
 import { buildGridShareText, copyTextToClipboard } from './utils/shareUtils.js';
@@ -111,13 +112,36 @@ export default function App() {
   const [revealMode, setRevealMode] = useState(false);
   const [revealCellIndex, setRevealCellIndex] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [changelogOpen, setChangelogOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.location.hash.replace('#', '').toLowerCase() === 'changelog';
+  });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [gridCopied, setGridCopied] = useState(false);
 
+  const openChangelog = useCallback(() => {
+    setChangelogOpen(true);
+  }, []);
+
+  const closeChangelog = useCallback(() => {
+    setChangelogOpen(false);
+    if (typeof window !== 'undefined' && window.location.hash.replace('#', '').toLowerCase() === 'changelog') {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      window.history.replaceState(null, '', url.toString());
+    }
+  }, []);
+
   // Sync browser Back/Forward & hash links
   useEffect(() => {
     const syncFromUrl = () => {
+      const rawHash = window.location.hash.replace('#', '').toLowerCase();
+      if (rawHash === 'changelog') {
+        setChangelogOpen(true);
+        return;
+      }
+      setChangelogOpen(false);
       const next = readGameFromUrl();
       setActiveGame(next);
       if (next === 'grid' && !new URLSearchParams(window.location.search).get('room')) {
@@ -765,6 +789,7 @@ export default function App() {
           theme={theme}
           onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
           onOpenHelp={() => setHelpOpen(true)}
+          onOpenChangelog={openChangelog}
         />
 
         <div className="flex-1 min-w-0 flex flex-col">
@@ -1002,11 +1027,12 @@ export default function App() {
         </div>
       </main>
 
-      <Footer onOpenHelp={() => setHelpOpen(true)} />
+      <Footer onOpenHelp={() => setHelpOpen(true)} onOpenChangelog={openChangelog} />
         </div>
       </div>
 
       <HowToPlayModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} activeGame={activeGame} />
+      <ChangelogModal isOpen={changelogOpen} onClose={closeChangelog} />
       <CommandPalette
         isOpen={paletteOpen}
         onClose={() => setPaletteOpen(false)}
@@ -1015,6 +1041,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         onOpenHelp={() => setHelpOpen(true)}
+        onOpenChangelog={openChangelog}
       />
     </div>
   );
