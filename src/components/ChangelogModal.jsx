@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { History, Plus, RefreshCw, Wrench, X } from 'lucide-react';
-import { APP_VERSION } from '../data/version.js';
+import { ExternalLink, History, Plus, RefreshCw, Wrench, X } from 'lucide-react';
+import { APP_VERSION, BUILD_SHA, REPO_URL } from '../data/version.js';
 import { CHANGELOG_ENTRIES } from '../data/changelog.js';
 
 const FILTERS = [
@@ -186,6 +186,22 @@ export default function ChangelogModal({ isOpen, onClose }) {
               </article>
             );
           })}
+        </div>
+
+        {/* Footer metadata */}
+        <div className="mt-3 pt-2.5 border-t border-[#E2DAC9] dark:border-white/10 flex items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400">
+          <span className="font-mono tabular-nums">
+            v{APP_VERSION} · build {BUILD_SHA}
+          </span>
+          <a
+            href={`${REPO_URL}/releases`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-slate-600 dark:text-slate-300 hover:text-[#166534] dark:hover:text-emerald-400 transition"
+          >
+            <span>GitHub Releases</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
         </div>
       </div>
     </div>

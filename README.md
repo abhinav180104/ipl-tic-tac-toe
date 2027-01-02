@@ -1,8 +1,8 @@
 # IPL Games — Grid, Bingo, Tenable, Contexto, Career Path & Missing XI
 
-A responsive cricket trivia web app featuring **six standalone IPL games** sharing a single dataset (updated through **IPL 2026**), franchise crests, Light & Dark themes, a desktop left sidebar / mobile slide-out drawer switcher, and an editorial cricket-ground aesthetic.
+A responsive cricket trivia web app featuring **six standalone IPL games** sharing a single dataset (updated through **IPL 2026**), Warm Pavilion Beige Light & Floodlit Dark themes, a collapsible desktop sidebar (`⌘B`) / mobile slide-out drawer, `⌘K` Quick Switch Command Palette, hash URL routing, spoiler-free Share cards, and a built-in SemVer Changelog.
 
-**Live Demo:** https://abhinav180104.github.io/ipl-tic-tac-toe/
+**Live Demo:** https://abhinav180104.github.io/ipl-tic-tac-toe/ · **Version:** `v2.0.0` · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
 
 ---
 
@@ -62,8 +62,8 @@ Data is updated through **IPL 2026** (**808 deduplicated players** from 1,243 [C
 ## Tech Stack
 - **Frontend**: React 18, Vite, Tailwind CSS v4, Lucide Icons
 - **Multiplayer**: PeerJS (WebRTC)
-- **Testing**: Vitest (43 unit tests across 6 suites)
-- **Hosting**: GitHub Pages via GitHub Actions
+- **Testing**: Vitest (51 unit tests across 8 suites)
+- **CI/CD & Hosting**: GitHub Pages with GitHub Actions CI, test-gated deploys & tag-triggered GitHub Releases
 
 ---
 
@@ -83,10 +83,25 @@ Data is updated through **IPL 2026** (**808 deduplicated players** from 1,243 [C
 
 ---
 
+## Versioning & Releases
+This project uses [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`) with `package.json` as the single source of truth, synced automatically with `src/data/version.js`, `src/data/changelog.js`, and [CHANGELOG.md](./CHANGELOG.md):
+
+```bash
+npm run version:check                                # Verify all version & changelog files match
+npm run version:sync                                 # Re-sync version.js and CHANGELOG.md
+npm run version:minor -- --from-git --title "Title"  # Bump version & draft notes from commits
+node scripts/bump_version.js patch --dry-run --from-git  # Preview bump without writing files
+```
+
+Pushing a `vX.Y.Z` tag triggers `.github/workflows/release.yml` to verify checks and publish a GitHub Release automatically. See [CONTRIBUTING.md](./CONTRIBUTING.md) for branching, commit conventions, and the full release checklist.
+
+---
+
 ## Local Development
 ```bash
 npm install
-npm run dev      # Start dev server
-npm test         # Run unit tests
-npm run build    # Production build
+npm run dev            # Start dev server
+npm run version:check  # Verify version & changelog sync
+npm test               # Run unit tests
+npm run build          # Production build
 ```

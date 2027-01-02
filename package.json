@@ -13,7 +13,8 @@
     "version:patch": "node scripts/bump_version.js patch",
     "version:minor": "node scripts/bump_version.js minor",
     "version:major": "node scripts/bump_version.js major",
-    "version:sync": "node scripts/bump_version.js sync"
+    "version:sync": "node scripts/bump_version.js sync",
+    "version:check": "node scripts/bump_version.js check"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

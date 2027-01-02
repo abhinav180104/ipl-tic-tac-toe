@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { APP_VERSION, RELEASE_DATE } from '../../data/version.js';
+import { APP_VERSION, BUILD_SHA, RELEASE_DATE } from '../../data/version.js';
 import { CHANGELOG_ENTRIES } from '../../data/changelog.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -23,6 +23,8 @@ describe('Version tracker & changelog', () => {
     expect(APP_VERSION).toBe(pkg.version);
     expect(APP_VERSION).toMatch(/^\d+\.\d+\.\d+$/);
     expect(RELEASE_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(typeof BUILD_SHA).toBe('string');
+    expect(BUILD_SHA.length).toBeGreaterThan(0);
   });
 
   it('orders changelog entries descending with no duplicates', () => {
@@ -50,8 +52,10 @@ describe('Version tracker & changelog', () => {
     }
   });
 
-  it('keeps root CHANGELOG.md synced with the latest version', () => {
+  it('keeps root CHANGELOG.md synced with the latest version and compare links', () => {
     const md = fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8');
     expect(md).toContain(`## [${APP_VERSION}]`);
+    expect(md).toContain(`[${APP_VERSION}]: https://github.com/abhinav180104/ipl-tic-tac-toe/compare/`);
+    expect(md).toContain('/releases/tag/v1.0.0');
   });
 });

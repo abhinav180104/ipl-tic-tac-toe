@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to **IPL Games** are documented in this file.
-This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`), synced with `package.json`, `src/data/version.js`, and `src/data/changelog.js`.
+This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), synced with `package.json`, `src/data/version.js`, and `src/data/changelog.js`.
 
 ## [2.0.0] - 2027-01-02 — Editorial Redesign, World-Class UX & Collapsible Sidebar
 
@@ -96,3 +96,12 @@ This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PA
 
 ### Fixed
 - Cleaned vandalized and duplicate player names with scripts/validate_data.js hygiene checks
+
+[2.0.0]: https://github.com/abhinav180104/ipl-tic-tac-toe/compare/v1.6.0...v2.0.0
+[1.6.0]: https://github.com/abhinav180104/ipl-tic-tac-toe/compare/v1.5.0...v1.6.0
+[1.5.0]: https://github.com/abhinav180104/ipl-tic-tac-toe/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/abhinav180104/ipl-tic-tac-toe/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/abhinav180104/ipl-tic-tac-toe/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/abhinav180104/ipl-tic-tac-toe/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/abhinav180104/ipl-tic-tac-toe/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/abhinav180104/ipl-tic-tac-toe/releases/tag/v1.0.0
